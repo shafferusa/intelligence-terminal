@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Week Ahead — Week of Nov 30, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+{
+  "date": "2026-11-29",
+  "slot": "sun",
+  "title": "Week Ahead — Week of Nov 30, 2026",
+  "path": "reports/2026/11/2026-11-29-sun.html",
+  "summary": "After the S&P 500's best week since April 2025, a full-volume week brings ISM, job openings and Friday's November payrolls before the Fed's December 9 decision, plus Jensen Huang before Senate Banking, while OPEC+ meets and Spain votes on Sunday.",
+  "headlines": [
+    "Payrolls Fri (~90K expected), ISM and JOLTS Tue: the Fed's path after Dec 9",
+    "Huang testifies to Senate Banking Thu; Marvell, CrowdStrike, Salesforce report",
+    "OPEC+ set to hold output; Spain votes; funding lapses Dec 11"
+  ],
+  "reading_minutes": 35,
+  "generated_at": "2026-11-29T09:40:00-05:00",
+  "timezone": "America/New_York"
+}
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="sun">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Week Ahead</p>
+      <h1>After the best week since April 2025, the rebound meets ISM, payrolls and Huang in Congress</h1>
+      <p class="paper-dateline">
+        Sunday, November 29, 2026 <span class="sep">&middot;</span> Week of Nov 30 &ndash; Dec 4 <span class="sep">&middot;</span> 35 min read
+      </p>
+      <p class="paper-standfirst">
+        The S&amp;P 500 starts a full-volume week at 7,297 after a 5.6% holiday rebound, and the last big data before the Fed&rsquo;s December 9 decision arrives in it: ISM and job openings on Tuesday, November payrolls on Friday, with Jensen Huang testifying alone before Senate Banking on Thursday. Over the weekend OPEC+ was still meeting, Spain was voting in heavy turnout, and bitcoin sat just under $60,000.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Where markets start.</b> The S&amp;P 500 closed Friday&rsquo;s half-day at 7,297.49, the Nasdaq at 24,129.50 and the Dow at 50,774.94. The 10-year Treasury yield is 4.94% and the 2-year 4.69%. The VIX is 23.81 with a nearly flat term structure. Monday is month-end: the S&amp;P is down 3.7% for November and would need a gain of about 3.9% on Monday alone to finish the month higher.</li>
+          <li><b>The data that decides the Fed&rsquo;s path after December.</b> A December 9 rise to 4.00&ndash;4.25% is priced at about 99%. What is not priced is how far it goes after that. ISM manufacturing and October job openings come Tuesday, ISM services Thursday, and November payrolls Friday at 8:30 AM, where forecasts cluster around 90,000 jobs and a 4.1% unemployment rate.</li>
+          <li><b>Nvidia in Washington.</b> Huang is reported to sit for closed-door House interviews on Tuesday. On Thursday at 10 AM he is the only witness at a Senate Banking hearing on export controls. Over the weekend the ransomware group that set a Saturday deadline for Nvidia published nothing we could find.</li>
+          <li><b>Earnings.</b> Marvell and CrowdStrike on Tuesday, Salesforce and Snowflake on Wednesday, Kroger, Dollar General and Ulta on Thursday. Amazon&rsquo;s cloud conference runs all week in Las Vegas, with the main keynote Tuesday.</li>
+          <li><b>Today.</b> OPEC+ ministers were meeting online, with delegates telling Reuters there is agreement in principle to hold output steady into 2027. Spain&rsquo;s turnout was running about five points above 2023 at 2 PM local time; polls close at 2 PM Eastern. A magnitude 5.0 earthquake shook Los Angeles on Saturday without serious damage.</li>
+          <li><b>Washington.</b> Congress returns Monday with government funding lapsing at the end of December 11 and no deal. Senate Democrats choose their leader by secret ballot on Tuesday.</li>
+          <li><b>Home.</b> Rain tonight, then a cold, dry start to the week and a mild finish near 60. Duquesne Light&rsquo;s default electricity price rises about 3% on Tuesday, and the Wabash Tunnel closes to traffic for good after Monday.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-today">
+      <h2 id="s-today">Today&rsquo;s News</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>OPEC+ meets with an agreement in principle to hold output into 2027, delegates say</h3>
+          <p class="story-deck">The decision had not been announced by mid-morning. The fight is over the group&rsquo;s first capacity audit, not this quarter&rsquo;s quotas.</p>
+          <div class="story-body">
+            <p>OPEC+ ministers were holding a series of online meetings on Sunday. Three people familiar with the talks told Reuters there is an &ldquo;agreement in principle&rdquo; to keep current production targets unchanged for the first quarter of 2027, as reported by Business Recorder, Investing.com and Al-Monitor. No communiqu&eacute; had been published when this edition went to press. The harder question is the first independent review of members&rsquo; production capacity, carried out by DeGolyer &amp; MacNaughton and meant to set the baselines for 2027 quotas. Iraq disputes a preliminary figure of about 4.9 million barrels a day; one report says it wants close to 6 million. Kazakhstan also wants a higher number. Russia&rsquo;s Alexander Novak said last week the review would be finished by year-end and that ministers would see on Sunday how far it had got.</p>
+            <p>The meeting follows a week in which the Gulf war reached Saudi refineries directly: the Saudi energy ministry confirmed that a projectile struck Aramco&rsquo;s Jazan refinery on Thursday, killing one worker, and the Houthis claimed a strike on Ras Tanura the day before, where damage remains unconfirmed. Oil did not price it. Brent ended the week near $91 on the February contract and WTI at $83.08, with Rystad among the forecasters expecting a large surplus next year.</p>
+            <div class="story-note">
+              <b>Why it matters for the week</b>
+              A rollover is what the market expects and should change little when futures reopen at 6 PM. A surprise cut, or an open split over the audit, would be the oil story of the week and would feed straight into the inflation outlook the Fed meets on. Our Friday estimate that quotas stay unchanged was 55&ndash;75%; it is graded on the official statement.
+            </div>
+          </div>
+          <p class="story-sourceline">Reuters (three delegate sources) as carried by Business Recorder, Investing.com and Al-Monitor · Qazinform (Kazakhstan) · Saudi Ministry of Energy (Jazan) · Yahoo Finance (futures, EOD official Nov 27). Read through search summaries; the official statement is still awaited.</p>
+        </article>
+
+        <article class="story">
+          <h3>Spain votes in heavy turnout, with the Popular Party favoured but short of a majority</h3>
+          <p class="story-deck">Turnout at 2 PM was about 45.7%, five points above the same point in 2023. Polls close at 8 PM in Madrid, 2 PM Eastern.</p>
+          <div class="story-body">
+            <p>Interior Ministry figures, as reported by Telecinco and Tribune India, put turnout at about 45.7% at 2 PM, against 40.5% at the same hour in July 2023. Madrid and the Basque Country showed the largest rises. The only reported problem was the digital ID card, used for the first time, which failed to read at several polling stations; the ministry said police were fixing it. Pedro S&aacute;nchez said he expected &ldquo;a huge turnout,&rdquo; Alberto N&uacute;&ntilde;ez Feij&oacute;o told voters to vote &ldquo;not with fear, but with memory,&rdquo; and Vox&rsquo;s Santiago Abascal called for voting without any &ldquo;trap or intimidation,&rdquo; without saying what he meant (AP via WISH-TV, democrata.es).</p>
+            <p>The snap election was called after parliament rejected S&aacute;nchez&rsquo;s emergency housing bill. The final polls before the blackout had the PP first at about 31&ndash;32% and needing Vox to govern; the state pollster CIS was the outlier. The ministry plans a results briefing at 10:30 PM Madrid time, 4:30 PM Eastern. Polls are what voters said a week ago, not predictions.</p>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              A PP&ndash;Vox majority would be Spain&rsquo;s first government with the hard right inside it and would mean months of negotiation over its terms; a hung result could mean another election. For markets, Spanish bonds and banks open Monday on the result. Monday&rsquo;s morning edition carries the count.
+            </div>
+          </div>
+          <p class="story-sourceline">Spanish Interior Ministry turnout as reported by Telecinco, Tribune India · AP via WISH-TV · COPE La Rioja (digital ID) · final polls as reported in Saturday&rsquo;s edition.</p>
+        </article>
+
+        <article class="story">
+          <h3>A magnitude 5.0 earthquake shakes Los Angeles without serious damage</h3>
+          <p class="story-deck">The quake struck just off Manhattan Beach on Saturday morning and was followed by dozens of aftershocks.</p>
+          <div class="story-body">
+            <p>The U.S. Geological Survey&rsquo;s preliminary magnitude was 5.0, after early readings of 5.2 and 4.7, for a quake at about 9:30 AM Pacific on Saturday roughly 6 kilometres west of Manhattan Beach, at a depth of about 10 kilometres. A magnitude 4.8 aftershock followed at 11:41 AM; reports put the number of aftershocks between 40 and more than 90. The Los Angeles Fire Department reported no significant damage or injuries. Seismologist Lucy Jones pointed to the Palos Verdes fault zone (NBC Los Angeles, ABC7, NBC San Diego). A shallow quake of this size so close to the city is a reminder rather than an event; the USGS usually puts the chance of a larger quake following one at a few percent.</p>
+          </div>
+          <p class="story-sourceline">USGS preliminary data as reported by NBC Los Angeles, ABC7 and NBC San Diego · LAFD.</p>
+        </article>
+
+        <article class="story">
+          <h3>Iran claims more tanker mine hits in Hormuz; none is confirmed</h3>
+          <p class="story-deck">Its army chief says the strait stays shut until Tehran&rsquo;s conditions are met. U.S. Central Command says shipping continues under escort.</p>
+          <div class="story-body">
+            <p>The Revolutionary Guards navy claimed on Saturday that a tanker hit a mine at the entrance to Oman&rsquo;s Khasab port and that another exploded on an &ldquo;unauthorised route,&rdquo; and on Sunday claimed two more mine strikes. No ships were named, and we found no confirmation from UKMTO, the British maritime agency, for either day; none of the Guards&rsquo; recent mine claims has been independently confirmed (ANI, ABC News). Army commander Amir Hatami said the strait will remain closed until Iran&rsquo;s conditions are met (Tasnim, state-affiliated, via the Jerusalem Post). Central Command rejects the claim that the strait is closed and says the blockade of Iranian ports continues, with six ships disabled and 158 turned back; the latest, the Palau-flagged <i>Pacific Archer</i>, was struck in the stern on Thanksgiving Day with no crew hurt (Fox, ABC). We found no new statement from the president since his Thanksgiving call with troops, when he said he could end the war &ldquo;whenever I want.&rdquo;</p>
+          </div>
+          <p class="story-sourceline">IRGC claims via ANI and ABC News · Tasnim via Jerusalem Post · U.S. Central Command via Fox and ABC · UKMTO (no new advisory found).</p>
+        </article>
+
+        <article class="story">
+          <h3>A second night of mass drone fire over Russia and Ukraine</h3>
+          <p class="story-deck">Russia says it downed more than 1,000 Ukrainian drones again; Ukraine reports strikes on its grid and industry.</p>
+          <div class="story-body">
+            <p>Russia&rsquo;s defence ministry said it destroyed 1,017 Ukrainian drones overnight into Sunday, after claiming 1,246 the night before, about 460 of them aimed at the Moscow region (AP via ABC, Kyiv Independent). Ukrainian outlets reported fires at a chemical plant in Tolyatti and at industrial sites in Nizhnekamsk; those reports are not independently confirmed. Ukraine&rsquo;s air force said Russia launched 140 drones overnight and 101 were stopped. At least four people were killed and more than 20 wounded across both countries, including nine wounded in Kharkiv. The toll from Friday&rsquo;s strike on an industrial plant in Nizhyn rose to seven dead (Ukrinform, Kyiv Post). No talks are scheduled. Politico, as carried by Ukrainska Pravda, reports Ukrainian politicians and European allies want Jared Kushner removed from the U.S. negotiating team after he called Putin a &ldquo;grandmaster of politics&rdquo; in an interview.</p>
+          </div>
+          <p class="story-sourceline">Russian Defence Ministry and Ukrainian Air Force as reported by AP, Kyiv Independent, Ukrinform, Kyiv Post · Politico via Ukrainska Pravda. Battlefield claims cannot be checked independently.</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin steadies just below $60,000, heading for an eighth weekly loss</h3>
+          <p class="story-deck">The only market open all weekend has not joined the equity rebound.</p>
+          <div class="story-body">
+            <p>Bitcoin was $59,678 at about 9:15 AM ET on CoinGecko&rsquo;s aggregate, up 1.0% in 24 hours, after slipping below $59,100 on Saturday. Ether was $1,655 and Solana $71.69. The whole crypto market was worth $2.07 trillion, with bitcoin 57.8% of it. It was about $60,700 a week ago, so the weekly candle that closes tonight is on course for an eighth straight decline. One tracker reports eight straight days of outflows from U.S. spot bitcoin funds through Friday. We found no network or regulatory event behind the drift.</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (live, about 9:15 AM ET Sunday) · Cryptoticker (fund flows, single source).</p>
+        </article>
+
+        <article class="story">
+          <h3>Taiwan&rsquo;s governing party gains in local elections but loses Taipei again</h3>
+          <p class="story-deck">Saturday&rsquo;s vote also backed overturning the island&rsquo;s nuclear-power ban.</p>
+          <div class="story-body">
+            <p>President Lai Ching-te&rsquo;s Democratic Progressive Party roughly doubled the number of cities and counties it holds, but the Kuomintang&rsquo;s Chiang Wan-an was re-elected mayor of Taipei. A referendum supported overturning the ban on nuclear power. Beijing&rsquo;s Taiwan Affairs Office said &ldquo;reunification&rdquo; cannot be stopped (ABC Australia, Al Jazeera). The result comes a week after Reuters published satellite images of a weeks-long Chinese amphibious drill opposite the island.</p>
+          </div>
+          <p class="story-sourceline">ABC (Australia), Al Jazeera, New Straits Times. Read through search summaries.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-themes">
+      <h2 id="s-themes">Top Themes</h2>
+      <p><b>1. Is the rebound real?</b> Last week recovered about 60% of the previous week&rsquo;s 8.6% fall, but half of it came on one day, on one board decision at one company, and Friday&rsquo;s session lasted three and a half hours on about 60% of normal volume. This is the first full week since the bottom. Month-end rebalancing on Monday, the payrolls report on Friday and Huang&rsquo;s testimony in between are the tests. Breadth is the thing to watch: 39% of liquid stocks are above their 50-day average, up from 21%, and a real recovery would push that past half.</p>
+      <p><b>2. The Fed after December.</b> A quarter-point rise on December 9 is settled. October&rsquo;s core PCE at 3.3% and third-quarter growth of 4.3% argued for more after it, and the 2-year yield rose eight basis points on Friday on that thought alone. The Fed is in its quiet period, so this week the data does the talking. A strong payrolls number with firm wages would push markets toward more rises in 2027; a weak one would revive the view that December is the last.</p>
+      <p><b>3. AI spending, the second round.</b> Dell&rsquo;s $132 billion AI backlog settled the demand question for now. This week asks it of the chip and software layers: Marvell for custom AI chips, Salesforce and Snowflake for whether AI agents are adding to software sales or eating them, and Amazon&rsquo;s cloud conference for how much capacity the largest buyer is still adding.</p>
+      <p><b>4. Washington as a market variable.</b> Huang&rsquo;s testimony, the Southeast Asian export licences, the Section 301 tariff proposals and a funding deadline on December 11. Last week the government was the biggest single source of moves in Nvidia; this week it has a hearing room.</p>
+      <p><b>5. Credit has not joined in.</b> High-yield spreads ended last week at 3.77 points, the widest of the sell-off, while stocks rallied. Either credit catches up with stocks or stocks give back ground to credit. A move through 4 points would turn a market correction into a funding question.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-days">
+      <h2 id="s-days">The Week Day by Day</h2>
+      <ul class="timeline">
+        <li><b>Sun Nov 29 (today and tonight).</b> Spain&rsquo;s polls close at 2 PM; results briefing about 4:30 PM. OPEC+ statement expected. U.S. futures reopen at 6 PM. China&rsquo;s official November PMIs at 8:30 PM (manufacturing forecast about 49.4&ndash;49.7, after 49.3). SpaceX&rsquo;s USSF-380 from Vandenberg, scrubbed Saturday, retargets this evening. <i>Sensitivity: medium.</i></li>
+        <li><b>Mon Nov 30.</b> Month-end. Chicago PMI at 9:45 AM. Treasury sells 13- and 26-week bills ($95 billion and $82 billion). Last week&rsquo;s 2-, 5- and 7-year notes settle. Congress returns; the Supreme Court opens its December sitting. AWS re:Invent begins in Las Vegas. Pennsylvania&rsquo;s legislative session ends. <i>Sensitivity: medium-high: the first full-volume session since the bottom, plus rebalancing.</i></li>
+        <li><b>Tue Dec 1.</b> Euro-area November flash inflation at 5 AM. ISM manufacturing at 10 AM (forecasts 55.0&ndash;55.2, after 55.5; prices paid near 71&ndash;72, after 75.2), October job openings (about 7.46 million) and construction spending. Huang&rsquo;s closed-door House interviews, as reported. Senate Democrats&rsquo; leadership ballot. Georgia and Mississippi runoffs. AWS chief executive keynote at 11:30 AM. After the close: Marvell, CrowdStrike, Okta, NetApp, MongoDB. <i>Sensitivity: high.</i></li>
+        <li><b>Wed Dec 2.</b> ADP private payrolls at 8:15 AM (forecast about 80,000). Swiss inflation. After the close: Salesforce and Snowflake. Calendars disagree on whether Macy&rsquo;s reports Wednesday or Thursday. <i>Sensitivity: medium-high after the close.</i></li>
+        <li><b>Thu Dec 3.</b> Challenger job cuts at 7:30 AM; jobless claims at 8:30 AM (about 188,000 expected). Huang before Senate Banking at 10 AM. ISM services at 10 AM (about 54.6) and factory orders. Treasury announces next week&rsquo;s 3-, 10- and 30-year auctions. Kroger and Dollar General before the open, Ulta after; Tesla&rsquo;s annual meeting at 4 PM. <i>Sensitivity: high.</i></li>
+        <li><b>Fri Dec 4.</b> November employment report at 8:30 AM: payrolls forecast near 90,000 (estimates 90,000&ndash;101,000) after 165,000 in October; unemployment 4.1%; hourly earnings +0.2%. Michigan&rsquo;s preliminary December sentiment at 10 AM (forecasts 52.6&ndash;53.8, after 51.5). The Reserve Bank of India decides overnight. <i>Sensitivity: the week&rsquo;s highest.</i></li>
+      </ul>
+      <p>We checked the week against the NYSE holiday table: no holidays or early closes. The Fed&rsquo;s quiet period runs through December 10, so there are no policy speeches.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy Ahead</h2>
+      <p><b>November payrolls, Friday 8:30 AM.</b> The Reuters poll, as reported by the Globe and Mail, has 90,000 jobs and a 4.1% unemployment rate; other forecasts run to 95,000 and 101,000, and prediction markets centre on 90,000&ndash;100,000. October added 165,000, well above its own forecast. Hourly earnings are expected to rise 0.2% on the month and 3.1% on the year, after a 0.4% jump in October. Two readings of the same number are possible. A figure near 90,000 with steady unemployment is a cooling labour market, which the Fed would welcome. A second strong month above 150,000, with earnings at 0.4% again, would make December look like one step of several, and the 2-year yield is the most exposed market. A rise in unemployment to 4.3% or more would do the opposite and could be the first sign of a turn. Claims give no warning yet: initial claims fell to 189,000 last week, and continuing claims to 1.697 million.</p>
+      <p><b>ISM manufacturing, Tuesday 10 AM, and services, Thursday.</b> Manufacturing was 55.5 in October, a strong reading for a factory survey, and forecasts are 55.0&ndash;55.2. Prices paid at 75.2 is the part the Fed watches: forecasts expect it to ease to about 71&ndash;72. Services is expected near 54.6. Last week&rsquo;s flash PMIs slowed but stayed firmly in expansion, so a big miss is unlikely; a jump in prices paid would matter more than the headline.</p>
+      <p><b>Job openings, Tuesday 10 AM.</b> October openings are expected around 7.46 million after 7.52 million. Openings per unemployed worker is the measure the Fed uses for labour-market tightness. A drop toward 7 million would support the cooling story ahead of Friday.</p>
+      <p><b>The Fed.</b> The target range is 3.75&ndash;4.00%, and the next decision is December 9, with new projections. FedWatch had a December rise at about 98.9% on Friday; the chance of a half point is put near 14% in one account. The quiet period means no officials will speak this week. The last on-record steer was John Williams&rsquo;s view that policy must keep acting &ldquo;over time&rdquo; to reach 2%, which he expects only in 2028. The market question this week is the dots: how many rises officials pencil in for 2027.</p>
+      <p><b>Treasury.</b> No coupon auctions this week, only bills: the 13- and 26-week on Monday, the 6-week on Tuesday, and the 4-, 8- and 17-week mid-week. On Thursday Treasury announces sizes for the December 3-, 10- and 30-year auctions, which settle December 15. Last week&rsquo;s $183 billion of 2-, 5- and 7-year notes, including the 5-year with its record direct bid and its lowest indirect share since 2020, settle on Monday. No public events for Secretary Bessent were listed.</p>
+      <p><b>Abroad.</b> Euro-area flash inflation on Tuesday is the big one. October was 4.0%, and previews have 3.9&ndash;4.0%. But France (3.2% against 3.6% expected) and Spain (4.1% against 4.7%) both came in far below forecasts on Friday, so a lower euro-area figure is more likely than the consensus suggests. The ECB&rsquo;s deposit rate is 2.50%, a December 17 rise is reported as fully priced, and a soft print would test that. China&rsquo;s official manufacturing PMI tonight is expected to stay below 50 for a second month, with energy costs from the Gulf war cited as a drag; Caixin&rsquo;s private survey follows Monday night. India&rsquo;s central bank, at 5.50% after an October rise, decides Friday. Australia, Canada and the U.S. all decide the following week; the Bank of Japan on December 18, where a rise to 1.50% is about 80% priced and the yen sits near 159.5 to the dollar.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Earnings &amp; Business</h2>
+      <p><b>Marvell (Tuesday after the close).</b> Finnhub&rsquo;s consensus is $1.11 a share on $3.22 billion of revenue, in line with the company&rsquo;s own guide of $1.10, give or take five cents. Marvell designs custom AI chips for the largest cloud companies and is the closest thing this week to an AI-hardware test after Dell. The stock is $140.54, 57% below its 52-week high, after rising 14.9% last week. One report links it to a pending all-stock purchase of Lumentum; we have found that in one source only and do not rely on it.</p>
+      <p><b>Security and software.</b> CrowdStrike reports Tuesday ($0.32 a share on $1.56 billion, Finnhub). It is the buyer in the $43.9 billion Zscaler deal, and its shares fell 5.3% last week while Zscaler&rsquo;s rose 22.9%; the call is the first chance for investors to hear management defend the price. Okta, MongoDB and NetApp also report Tuesday. Salesforce on Wednesday ($3.47 on $11.57 billion) and Snowflake ($0.61 on $1.69 billion) test the fear that AI agents reduce the number of paid software seats, which hit Workday and Intuit this month. Zscaler&rsquo;s own results date is listed for Wednesday by one calendar and unconfirmed by another.</p>
+      <p><b>The consumer after Black Friday.</b> Adobe counted a record $13.1 billion spent online on Black Friday, up 11.1% and above its own forecast, and expects $15.1 billion on Cyber Monday. Kroger ($1.19 on $35.6 billion) and Dollar General ($1.46 on $11.5 billion) report Thursday morning and Ulta ($5.75 on $3.05 billion) Thursday evening. Macy&rsquo;s (a loss of about 18 cents expected on $4.7&ndash;4.8 billion) and PVH (about $2.68) are listed on different days by different calendars. Last week&rsquo;s rule held across retail: beat and keep the guide and the stock rose. Tariff refunds after February&rsquo;s court ruling are flattering margins this quarter and will not recur.</p>
+      <p><b>Tesla&rsquo;s annual meeting (Thursday 4 PM).</b> Shareholders vote on re-electing Elon Musk, Robyn Denholm and JB Straubel, on pay and on the auditor. There is no merger proposal on the ballot. Tesla rose 15.7% last week to $400.00.</p>
+      <p><b>Deals and Anthropic.</b> Altria has until December 24 to make a firm offer for Imperial Brands or walk away under U.K. takeover rules; Bloomberg reported Japan Tobacco weighing a joint bid. Anthropic (ANT, $91.88) approaches its first lock-up release, reported as about 300 million shares on December 15, with further releases in January; we have not read the prospectus to confirm the schedule. This newspaper is written by an Anthropic model.</p>
+      <p><b>Credit.</b> High-yield spreads ended at 3.77 points on Thursday&rsquo;s data, the widest of the sell-off, while HYG rose only 0.4% in a week the S&amp;P gained 5.6%. Early-December new issuance is usually heavy before the holiday lull. Deals that price easily would say the widening was just caution; deals pulled or priced at big concessions would say it is the start of something.</p>
+      <p class="story-sourceline">Finnhub earnings calendar (estimates, fetched Sunday) · Kiplinger, MarketBeat (dates and estimates as compiled) · Adobe Analytics via Reuters · Tesla proxy via Not a Tesla App · FRED (credit, EOD official Nov 26) · Yahoo Finance (prices, EOD official Nov 27).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-setup">
+      <h2 id="s-setup">Market Setup</h2>
+      <p><b>Index levels to know.</b> The S&amp;P 500 is at 7,297.49, 7.0% below its record of 7,844.52 and 3.9% below its 50-day average. Wednesday&rsquo;s intraday low of 6,970 is the line that tested the rebound; a close below 7,000 would put the correction back in charge. The Nasdaq is 13.0% below its high and 7.0% below its 50-day average. The Russell 2000 is at 2,750.30, only 1.3% below its 50-day average, and equal weight (RSP) is the one major index fund above both its 50- and 200-day averages: the average stock is in better shape than the index.</p>
+      <p><b>Sectors.</b> Technology is still 12% below its 50-day average and 10.8% down for November even after a 7.5% week; the chip fund (SMH) is 18% below its average. Staples, utilities and health care, last month&rsquo;s shelter, sit above theirs. If the rebound broadens, the laggards catch up; if it fades, watch whether chips give back the week first, as they did on Tuesday and Wednesday.</p>
+      <p><b>Company catalysts.</b> Nvidia ($150.49): Huang&rsquo;s testimony, the Southeast Asian shipment pause, S&amp;P&rsquo;s review of its rating, the delayed 10-Q and the SEC inquiry that neither Nvidia nor the SEC has confirmed. Marvell, CrowdStrike and Salesforce on results. Amazon ($254.12) at its cloud conference. SpaceX (SPCX, $133.59): two national-security launches this week while its rivals&rsquo; heavy rockets are grounded. Coinbase and Strategy move with bitcoin. Spanish banks and bonds on the election.</p>
+      <p><b>What we expect.</b> Saturday&rsquo;s edition already put the chance of a Friday close above 7,297.49 at 45&ndash;60% and of a VIX below 25 at 55&ndash;70%; we keep those. To them we add a floor: we put the chance that the S&amp;P closes Friday above 7,000 at 80&ndash;90%. Basis: that is 4.1% below Friday, and the index has not lost that much in a week without a shock on the scale of the November 16&ndash;20 sell-off. We put the chance that November ends higher, which needs a close on Monday above about 7,577, at 3&ndash;8%. For Nvidia, a Friday close above $140 at 60&ndash;72%: it is $150.49, and the hearing is the main downside event. For Marvell, a move of 8% or more either way on Wednesday at 50&ndash;65%, measured close to close, since it moved more than that on its last two reports by most accounts and is 57% below its high.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risks">
+      <h2 id="s-risks">Risk Register</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Probabilities are our estimates for the week to Friday, December 4, with the basis stated in the text. They are logged and graded next Saturday.</caption>
+          <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Trigger &amp; early signs</th><th>Most affected</th><th>Mitigants</th></tr></thead>
+          <tbody>
+            <tr><td><b>A hot jobs report</b>: payrolls above 150,000</td><td>15&ndash;25%</td><td>High</td><td>ADP Wednesday, claims Thursday, ISM employment indexes</td><td>2-year Treasury, growth stocks, the dollar</td><td>Forecasts near 90,000; claims low but hiring surveys soft</td></tr>
+            <tr><td><b>A weak jobs report</b>: unemployment 4.3% or higher</td><td>10&ndash;18%</td><td>High</td><td>Continuing claims, JOLTS hires, Challenger cuts</td><td>Cyclicals, small caps, credit</td><td>Claims at 189,000; GDP growth 4.3%</td></tr>
+            <tr><td><b>Fed pricing slips</b>: FedWatch below 90% for a December rise on Friday</td><td>5&ndash;12%</td><td>Medium-high</td><td>A very weak payrolls report plus a market sell-off</td><td>Bonds, the dollar, gold</td><td>Core PCE 3.3%; the Fed has all but said it</td></tr>
+            <tr><td><b>Huang&rsquo;s testimony goes badly</b>: Nvidia closes Friday below $140</td><td>28&ndash;40%</td><td>High</td><td>New facts on Megaspeed, the SEC inquiry or export licences; leaks from House sessions</td><td>Nvidia, chip suppliers, Taiwan, MAGS</td><td>Board reforms announced; a hearing on export policy, not a trial</td></tr>
+            <tr><td><b>Credit cracks</b>: high-yield spreads above 4.00 points on any day</td><td>8&ndash;15%</td><td>High</td><td>Pulled deals, HYG outflows</td><td>High yield, banks, private credit</td><td>3.77 is low by history; strong growth data</td></tr>
+            <tr><td><b>Rebound fails</b>: S&amp;P closes Friday below 7,000</td><td>10&ndash;20%</td><td>High</td><td>A weak first hour Monday; chips leading lower</td><td>Everything</td><td>VIX curve no longer inverted; breadth improving</td></tr>
+            <tr><td><b>Oil escalation</b>: Brent front month settles Friday outside $82&ndash;98</td><td>18&ndash;30%</td><td>Medium</td><td>A confirmed loss of Saudi capacity, a confirmed tanker loss, an OPEC+ surprise</td><td>Energy, airlines, inflation expectations</td><td>A glut priced; OPEC+ expected to roll over</td></tr>
+            <tr><td><b>Crypto breaks lower</b>: bitcoin below $55,000 at any point</td><td>15&ndash;25%</td><td>Medium</td><td>ETF outflows, equity futures</td><td>COIN, MSTR</td><td>Held $57,000 through last week&rsquo;s plunge</td></tr>
+            <tr><td><b>Euro-area inflation undershoots</b>: flash HICP below 4.0%</td><td>60&ndash;75%</td><td>Medium</td><td>France and Spain already below forecasts</td><td>Euro, Bunds, European banks</td><td>Core is sticky; a December ECB rise is priced</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The funding deadline sits a week out, so we score the stopgap here rather than the shutdown itself. We put the chance that no new stopgap is signed into law by Friday, December 4, at 80&ndash;92%. Basis: no text exists, Democrats have tied talks to Tuesday&rsquo;s leadership vote, and Congress usually acts in the last days before a deadline.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-scen">
+      <h2 id="s-scen">Scenarios</h2>
+      <p><b>Base case: the rebound pauses and holds (45&ndash;55%).</b> The S&amp;P ends the week within 2.5% of 7,297, between about 7,115 and 7,480. <i>Conditions:</i> payrolls within 50,000 of forecasts, ISM near 55, Huang&rsquo;s testimony without new disclosures. <i>Behaviour:</i> rotation from last week&rsquo;s chip winners into laggards, the VIX in the low 20s, the 10-year between 4.85% and 5.05%. <i>Confirmers:</i> breadth above 45% of stocks over their 50-day average, an orderly Monday. <i>Invalidators:</i> a 2% day before Friday.</p>
+      <p><b>Bull case: the recovery extends (15&ndash;25%).</b> A gain of more than 2.5% on the week. <i>Conditions:</i> Marvell and Salesforce beat and raise, payrolls cool without a jump in unemployment, euro-area inflation undershoots. <i>Behaviour:</i> the S&amp;P back above its 50-day average near 7,590, chips leading, high-yield spreads narrowing. <i>Confirmers:</i> volume back to normal on up days, HYG rising with stocks. <i>Invalidators:</i> a rally that leaves credit behind again.</p>
+      <p><b>Bear case: the correction resumes (18&ndash;28%).</b> A fall of more than 2.5%. <i>Conditions:</i> a hot payrolls and wage report that pulls 2027 rate rises forward, a damaging hearing for Nvidia, a Marvell guide-down. <i>Behaviour:</i> the 2-year yield above 4.80%, chips give back last week, the VIX back above 28. <i>Confirmers:</i> high-yield spreads near 4 points, a weak bid for next week&rsquo;s refunding sizes. <i>Invalidators:</i> buyers stepping in near 7,000 as they did on Wednesday.</p>
+      <p><b>Shock (3&ndash;7%).</b> A fall of 6% or more, or disorder in credit. <i>Conditions:</i> a formal SEC action or restatement at Nvidia, a confirmed loss of Gulf oil capacity, or a funding scare in private credit. <i>Indicators:</i> high-yield spreads through 4.25, the VIX above 35, the dollar and yen spiking together.</p>
+      <p><b>What would change the outlook.</b> Friday&rsquo;s wage number more than the payrolls headline, because it speaks to inflation. Then the House and Senate sessions with Huang, and Marvell&rsquo;s guide. OPEC+ matters only if it surprises.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <p><b>The funding deadline.</b> The stopgap expires at the end of Friday, December 11, and a shutdown would begin at 12:01 AM on Saturday, December 12. Congress returns Monday with three of twelve spending bills through the House and none through the Senate. The dispute is still money for the Iran war. Some Democrats want limits on funding for continuing operations; negotiators, as reported, signal they would accept redirecting it to replenishing munitions, which is the compromise Sen. Susan Collins has been drafting. The president wants $350 billion more for defence through a party-line bill, and the Republican conference has not agreed to that route. The length of the next stopgap is disputed: one report has leaders aiming for March 31, another has Rep. Rosa DeLauro wanting February. Majority Leader Thune: &ldquo;The American people don&rsquo;t need another government shutdown.&rdquo; Flood insurance and surface-transportation authority lapse the same day.</p>
+      <p><b>Senate Democrats choose a leader, Tuesday.</b> Chris Van Hollen&rsquo;s challenge to Chuck Schumer goes to a secret ballot; 28 votes win. Public counts give Schumer roughly 15&ndash;17 and Van Hollen 7&ndash;9, with Bernie Sanders among Van Hollen&rsquo;s supporters; Schumer says he has the votes, and prediction markets put him above 90% (The Hill, Fox, Newsweek). Saturday&rsquo;s edition put his re-election at 75&ndash;88%. Thune says Democrats will not negotiate on spending until it is settled.</p>
+      <p><b>The courts.</b> The Supreme Court opens its December sitting on Monday with <i>Crowther v. Board of Regents</i>, on whether Title IX lets school employees sue for job discrimination, and an asylum case, <i>Wassily v. Blanche</i>, on green-card eligibility after asylum ends. The sitting has eight arguments in all. Lower courts continue to handle challenges to August&rsquo;s revised birthright-citizenship orders, blocked classwide last week; the Supreme Court struck down the original order 6&ndash;3 in June.</p>
+      <p><b>Oversight and elections.</b> Huang before Senate Banking on Thursday (AI &amp; Technology Ahead). Georgia and Mississippi hold runoffs on Tuesday. The new Congress, with Democrats in control of both chambers, convenes January 3.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World Ahead</h2>
+      <p><b>Iran and the Gulf.</b> The U.S. blockade of Iranian ports continues. Tehran says the strait stays shut until its conditions are met, Washington says it is open under escort, and the president has said any new strike would hit the Pickaxe Mountain site without ordering one. We found no talks scheduled. The questions for the week: whether Aramco says anything about Ras Tanura, whether attribution for the drones that killed two Italian technicians in Kuwait is established, and whether any of the daily mine claims is confirmed.</p>
+      <p><b>Russia and Ukraine.</b> Two nights of more than a thousand drones each, and repeated strikes on Ukraine&rsquo;s substations, suggest the winter energy campaign has begun on both sides. U.S. envoys want a deal by January, by President Zelensky&rsquo;s account, but no meeting is scheduled, and the row over Kushner&rsquo;s remarks complicates the next one.</p>
+      <p><b>Israel.</b> Gadi Eisenkot&rsquo;s mandate to form a government expires December 6. Unity talks with Benjamin Netanyahu ended without a deal, and reports conflict on whether he will seek a 14-day extension (Al Jazeera, NBC). If he fails, President Herzog can hand the mandate to another member, including Netanyahu.</p>
+      <p><b>Europe and Spain.</b> Spain&rsquo;s coalition arithmetic starts tonight. The EU&rsquo;s 2028&ndash;34 budget fight moves to the December 17&ndash;18 summit, and the Ukraine loan is unresolved. Euro-area inflation on Tuesday shapes the ECB&rsquo;s December 17 decision, the last under Christine Lagarde before Pablo Hern&aacute;ndez de Cos, whose European Parliament hearing is set for December 7.</p>
+      <p><b>China and Asia.</b> China&rsquo;s PMIs tonight and Monday night, and whether the State Council&rsquo;s &ldquo;national team&rdquo; pledge brings more buying after Friday&rsquo;s 3.7% jump in Shanghai. Beijing has not responded concretely to the Section 301 proposals beyond saying it &ldquo;firmly opposes&rdquo; them; the trade truce runs to about January 10. The G20 leaders&rsquo; summit is December 14&ndash;15 in Doral, Florida.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology Ahead</h2>
+      <p><b>Huang in Congress.</b> The Senate Banking hearing, &ldquo;Protecting America&rsquo;s AI Advantage: Oversight of U.S. Export Controls,&rdquo; is on the committee&rsquo;s calendar for Thursday at 10 AM, with Huang the only witness, appearing at Chairman Tim Scott&rsquo;s request. The closed-door House interviews with Foreign Affairs, Intelligence and the China select committee, reported for Tuesday, are not on any committee notice we could find, and one account has general counsel Tim Teter appearing on Wednesday. Expect questions on the Singapore distributor Megaspeed, the president&rsquo;s role in Huang&rsquo;s return, and the Southeast Asian shipment pause the Financial Times reported, which Nvidia has not confirmed. The export rule behind that pause, requiring licences for advanced chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, has a 90-day window to about mid-February for facilities serving large Chinese customers.</p>
+      <p><b>The ransomware countdown passed.</b> The group calling itself The Gentlemen set Saturday as its deadline for Nvidia. Trackers still listed the entry as pending on Sunday, and we found no leaked files. Nvidia says it found no sign its own systems were affected. One outlet reports screenshots said to show chip documents from a supplier the group also listed; they are unverified.</p>
+      <p><b>Amazon&rsquo;s cloud conference.</b> AWS re:Invent runs Monday to Friday in Las Vegas. Chief executive Matt Garman&rsquo;s keynote is Tuesday at 8:30 AM Pacific, and the AI keynote Wednesday. The questions: how much new data-centre capacity Amazon is adding, its own Trainium chips against Nvidia&rsquo;s, and its partnerships with both OpenAI and Anthropic. A pre-conference roundup reports OpenAI models arriving on Amazon&rsquo;s Bedrock service; we have not seen Amazon&rsquo;s announcement.</p>
+      <p><b>OpenAI and Apple.</b> OpenAI filed a countersuit against Apple on Friday alleging theft of trade secrets and pressure on suppliers, and withdrew its motion to dismiss Apple&rsquo;s case. Apple called it &ldquo;a transparent attempt to distract&rdquo; (wire reports via Malay Mail and Manila Times).</p>
+      <p><b>Models.</b> We found no confirmed frontier-model release scheduled. Tracker sites list several, inconsistently; we report releases when the companies make them. This newspaper is written by an Anthropic model.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-sci">
+      <h2 id="s-sci">Science Ahead</h2>
+      <p><b>Ebola in Congo.</b> The World Health Organization counts more than 12,000 cases and about 5,900 deaths in the Bundibugyo-virus outbreak as of November 24, with Ituri province accounting for more than two-thirds. Its emergency committee kept the outbreak a public-health emergency of international concern on Friday. Kenya has reported nine cases and two deaths, and Nigeria one imported case. The UN counts at least 94 attacks on health care since the emergency was declared. Any spread to a large city outside the region would be the news to watch.</p>
+      <p><b>Measles.</b> The CDC counted 6,039 U.S. cases this year as of November 24, across 47 jurisdictions, with 671 hospitalisations and nine deaths in its count; state reports total at least 14 deaths. It is the highest count since 1991, and the country lost its elimination status on November 17. The next CDC update is due December 4, the first to capture Thanksgiving travel.</p>
+      <p><b>The Riemann proof.</b> Mathematicians are now working through the condensed versions of the machine-checked proof certified on November 21. The test that matters is a human-readable account that number theorists can follow, and none exists yet. Anthropic, whose researcher and model produced it, now trades publicly, and this newspaper is written by an Anthropic model.</p>
+      <p><b>Meetings.</b> The radiology society&rsquo;s annual meeting (RSNA) runs in Chicago through Thursday, where AI diagnostic tools dominate the programme. The American Geophysical Union meets December 7&ndash;11 and the American Society of Hematology December 12&ndash;15.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space Ahead</h2>
+      <p><b>Today: Cygnus to the station.</b> Northrop Grumman&rsquo;s Cygnus XL cargo ship (NG-25) is due to launch on a Falcon 9 from Cape Canaveral at 10:47 AM, with a backup on Monday at 10:24 AM. It carries about 11,000 pounds of supplies and science, including a crop-growing system, and is due to be captured by the station&rsquo;s robotic arm on Tuesday (NASA, SpaceX).</p>
+      <p><b>The week&rsquo;s launches.</b> SpaceX&rsquo;s classified USSF-380 from Vandenberg was scrubbed on Saturday evening for reasons not given and is listed for 9:26 PM tonight (Launch Library). NROL-132, another reconnaissance mission from Vandenberg, is listed for Wednesday afternoon but not confirmed, and a Falcon 9 with the CHORUS Earth-imaging satellite for Canada&rsquo;s MDA is listed from Florida for Friday morning. China has a Kinetica 1 sea launch on Monday evening and a Kuaizhou 11 on Wednesday. All times Eastern; listings slip often.</p>
+      <p><b>Grounded.</b> ULA&rsquo;s Vulcan remains grounded after the November 15 failure that destroyed about 40 Amazon Leo satellites; investigators have cleared the BE-4 engines and are looking at the fuel supply. Blue Origin&rsquo;s New Glenn aims for late January. That leaves SpaceX flying every U.S. national-security launch for now. Starship&rsquo;s next flight is targeted for December without a date.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-also">
+      <h2 id="s-also">Also in the News Ahead</h2>
+      <p><b>After the storm and the holiday.</b> Power has largely been restored after Thursday&rsquo;s nor&rsquo;easter, which cut more than a million customers on the East Coast. Sunday is traditionally one of the busiest air-travel days of the year; we found no TSA count yet. Cyber Monday is forecast by Adobe at $15.1 billion online, up 6.2%.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local Week Ahead</h2>
+      <p>Clouds today with a high near 56 and rain from late afternoon; rain tonight, with gusts to about 30 mph and a quarter inch or more. Rain ends Monday morning and temperatures fall through the afternoon toward 42, with a low near 28. Then dry and mostly sunny: 46 on Tuesday, 55 on Wednesday, 60 on Thursday, and rain likely again Friday with a high near 62. No weather alerts are in effect (National Weather Service, Pittsburgh office).</p>
+      <div class="stories">
+        <article class="story">
+          <p class="local-place">Bridgeville &middot; South Fayette &middot; South Hills</p>
+          <h3>Bridgeville&rsquo;s budget is open for inspection ahead of the December 14 vote</h3>
+          <div class="story-body">
+            <p>The borough&rsquo;s proposed 2027 budget and Ordinance 1039, which sets the property-tax rate, can be inspected at the Borough Building; council votes on December 14 at 7 PM (borough website). TribLive reported last week a 1.2-mill rise to 7.5 mills on buildings and 12 on land. A separate figure for the size of the shortfall that circulated online appears to come from a different Bridgeville, in New Jersey, and we do not use it; check the posted ordinance for the exact rates. The Chartiers Valley school board holds its annual reorganisation meeting on Tuesday. We found no South Fayette township or school-board agenda posted for the week.</p>
+          </div>
+          <p class="story-sourceline">Bridgeville Borough notices · TribLive · Chartiers Valley School District board page.</p>
+        </article>
+        <article class="story">
+          <p class="local-place">Pittsburgh &middot; Allegheny County</p>
+          <h3>The county budget faces its December 6 deadline; the Wabash Tunnel closes</h3>
+          <div class="story-body">
+            <p>Allegheny County Council must adopt Executive Sara Innamorato&rsquo;s 2027 budget, about $1.25 billion to operate with no tax rise and no layoffs, by December 6. Its committee added between $1.4 million and $2.9 million in amendments, depending on the count (WESA, TribLive); we found no date for the final vote. Monday is the last day vehicles can use the Wabash Tunnel, which Pittsburgh Regional Transit is decommissioning rather than spending an estimated $43 million on repairs; no scheduled bus uses it, and the Wabash park-and-ride stays open (PRT, WPXI, WTAE). The city&rsquo;s budget hearing is December 10 and the council vote December 17. On the field, the Steelers beat Denver 27&ndash;5 on Friday night, ending the Broncos&rsquo; six-game winning streak (ESPN, AP).</p>
+          </div>
+          <p class="story-sourceline">WESA, TribLive · Pittsburgh Regional Transit notice · WPXI, WTAE · ESPN, AP.</p>
+        </article>
+        <article class="story">
+          <p class="local-place">Pennsylvania</p>
+          <h3>Electricity prices rise Tuesday as the session ends without transit money</h3>
+          <div class="story-body">
+            <p>Duquesne Light&rsquo;s default residential price rises on December 1 from 14.14 to 14.56 cents per kilowatt-hour, about $2.49 a month for a home using 600 kWh; its electric-heating rate rises from 12.70 to 13.12 cents, and West Penn and Penn Power customers also see increases (WESA, Post-Gazette). In Harrisburg, the two-year session ends with no transit operating money and no skill-games deal. Incoming Senate Majority Leader Joe Costa promises a &ldquo;mass transit conversation&rdquo; when Democrats take full control in January, and Governor Shapiro says a $15 minimum wage will be his first bill (Capital-Star, WESA).</p>
+          </div>
+          <p class="story-sourceline">WESA, Pittsburgh Post-Gazette (rates, as reported) · Pennsylvania Capital-Star, KYW, WESA.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><b>Relief rally, not yet a new uptrend; confidence moderate; unchanged from Saturday.</b> Supporting: S&amp;P +5.6% and Nasdaq +6.7% on the week, all eleven sectors higher, VIX down from 35.89 to 23.81 with the term structure nearly flat, equal weight above its 50- and 200-day averages, 39% of liquid stocks above their 50-day average (from 21%). Contradicting: thin holiday volume, S&amp;P 3.9% and Nasdaq 7.0% below their 50-day averages, high-yield spreads at the widest of the sell-off (3.77), 2-year yields up as the post-December path firmed, bitcoin on an eighth weekly decline.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>EOD official, Fri Nov 27, 2026 (1 PM early close; Yahoo Finance). 1W vs Nov 20. Futures reopen Sun 18:00 ET.</caption>
+              <thead><tr><th>Index</th><th>Close</th><th>1W</th><th>52-wk high</th><th>vs 50D</th></tr></thead>
+              <tbody>
+                <tr><td>S&amp;P 500</td><td>7,297.49</td><td class="up">+5.60%</td><td>7,844.52</td><td>&minus;3.9%</td></tr>
+                <tr><td>Nasdaq Composite</td><td>24,129.50</td><td class="up">+6.68%</td><td>27,722.75</td><td>&minus;7.0%</td></tr>
+                <tr><td>Dow Jones</td><td>50,774.94</td><td class="up">+5.46%</td><td>54,744.33</td><td>&minus;1.5%</td></tr>
+                <tr><td>Russell 2000</td><td>2,750.30</td><td class="up">+6.53%</td><td>3,069.71</td><td>&minus;1.3%</td></tr>
+                <tr><td>RSP (equal weight)</td><td>218.38</td><td class="up">+5.27%</td><td>224.20</td><td>+1.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>Whole-market count from Massive grouped-daily bars (EOD official): advancers led decliners on every session last week, 4,712 to 902 on Monday and 3,652 to 863 on Friday&rsquo;s half-day. The share of liquid stocks above their 50-day exponential average rose from 21.2% to 38.6% (Estimated &mdash; EMA proxy). Monday&rsquo;s count is taken in Tuesday&rsquo;s morning edition.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Watchlist: this week&rsquo;s reporters and catalysts</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>EOD official, Fri Nov 27, 2026 (Yahoo Finance).</caption>
+              <thead><tr><th>Symbol</th><th>Close</th><th>1W</th><th>52-wk range</th></tr></thead>
+              <tbody>
+                <tr><td>NVDA</td><td>$150.49</td><td class="up">+19.88%</td><td>$124.50&ndash;243.37</td></tr>
+                <tr><td>MRVL</td><td>$140.54</td><td class="up">+14.93%</td><td>$70.69&ndash;329.88</td></tr>
+                <tr><td>CRWD</td><td>$217.20</td><td class="down">&minus;5.33%</td><td>$85.68&ndash;286.99</td></tr>
+                <tr><td>ZS</td><td>$239.49</td><td class="up">+22.93%</td><td>$114.62&ndash;267.87</td></tr>
+                <tr><td>TSLA</td><td>$400.00</td><td class="up">+15.67%</td><td>$297.38&ndash;498.83</td></tr>
+                <tr><td>AMZN</td><td>$254.12</td><td class="up">+2.96%</td><td>$196.00&ndash;287.20</td></tr>
+                <tr><td>ANT</td><td>$91.88</td><td class="up">+3.3%</td><td>since Nov 19 listing at $83</td></tr>
+                <tr><td>SPCX</td><td>$133.59</td><td class="up">+4.54%</td><td>$104.83&ndash;225.64 (since Jun 12, 2026)</td></tr>
+                <tr><td>COIN</td><td>$107.04</td><td class="up">+4.97%</td><td>$94.88&ndash;284.74</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates &amp; curve</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>U.S. Treasury daily par yield curve, EOD official Fri Nov 27, 2026 (no curve on Thanksgiving). Changes in basis points vs Nov 20.</caption>
+              <thead><tr><th>Tenor</th><th>Yield</th><th>1W</th></tr></thead>
+              <tbody>
+                <tr><td>1M</td><td>4.27%</td><td class="up">+8</td></tr>
+                <tr><td>3M</td><td>4.35%</td><td class="up">+3</td></tr>
+                <tr><td>2Y</td><td>4.69%</td><td class="up">+6</td></tr>
+                <tr><td>5Y</td><td>4.74%</td><td class="up">+3</td></tr>
+                <tr><td>10Y</td><td>4.94%</td><td class="up">+2</td></tr>
+                <tr><td>30Y</td><td>5.33%</td><td class="up">+2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>2s10s +25 bp; 3m10y +59 bp. 10-year real yield 2.73% (FRED DFII10, Nov 25); 10-year breakeven 2.15% (FRED T10YIE, Nov 27); SOFR 3.95% (Nov 25). All EOD official. Fed funds target 3.75&ndash;4.00%. MOVE index: no free source.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA U.S. high-yield option-adjusted spread (FRED BAMLH0A0HYM2, EOD official): 3.63 (Nov 23), 3.72 (Nov 24), 3.77 (Nov 25), 3.77 (Nov 26). No new observation since Saturday&rsquo;s edition. HYG $76.61 (+0.37% on the week), LQD $104.00 (+0.30%), EOD official Nov 27.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Cboe indexes via Yahoo Finance, EOD official.</caption>
+              <thead><tr><th>Index</th><th>Nov 20</th><th>Nov 27</th></tr></thead>
+              <tbody>
+                <tr><td>VIX 9-day</td><td>40.72</td><td>24.10</td></tr>
+                <tr><td>VIX</td><td>35.89</td><td>23.81</td></tr>
+                <tr><td>VIX 3-month</td><td>30.94</td><td>23.82</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Term structure nearly flat after a week of inversion. Dealer gamma is not tracked: there is no legitimate free source.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX &amp; commodities</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>ECB reference rates via Frankfurter (EOD official Nov 27); dollar index and futures via Yahoo Finance (EOD official / last trade Nov 27, front month).</caption>
+              <thead><tr><th>Asset</th><th>Level</th></tr></thead>
+              <tbody>
+                <tr><td>Dollar index (DXY)</td><td>104.01</td></tr>
+                <tr><td>EUR/USD</td><td>1.0957</td></tr>
+                <tr><td>USD/JPY</td><td>159.54</td></tr>
+                <tr><td>USD/CNY</td><td>6.6544</td></tr>
+                <tr><td>Brent crude (Feb)</td><td>$90.84</td></tr>
+                <tr><td>WTI crude (Jan)</td><td>$83.08</td></tr>
+                <tr><td>Gold</td><td>$3,668.50</td></tr>
+                <tr><td>Copper</td><td>$5.60/lb</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The risk register&rsquo;s Brent band is graded on the front-month settlement on Friday, December 4.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Live (CoinGecko aggregate), about 09:15 ET Sun Nov 29, 2026.</caption>
+              <thead><tr><th>Asset</th><th>Price</th><th>24h</th></tr></thead>
+              <tbody>
+                <tr><td>Bitcoin</td><td>$59,678</td><td class="up">+1.0%</td></tr>
+                <tr><td>Ether</td><td>$1,654.66</td><td class="up">+0.8%</td></tr>
+                <tr><td>Solana</td><td>$71.69</td><td class="up">+2.0%</td></tr>
+                <tr><td>Cardano</td><td>$0.1442</td><td class="down">&minus;0.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Total market capitalisation $2.07 trillion; bitcoin dominance 57.8%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Earnings calendar</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Finnhub consensus estimates (EPS / revenue), fetched Sun Nov 29, 2026. Estimate, not reported. Dates as listed by Finnhub; other calendars differ for Macy&rsquo;s and PVH.</caption>
+              <thead><tr><th>Day</th><th>Company</th><th>EPS est.</th><th>Rev. est.</th></tr></thead>
+              <tbody>
+                <tr><td>Tue</td><td>Marvell (after close)</td><td>$1.11</td><td>$3.22B</td></tr>
+                <tr><td>Tue</td><td>CrowdStrike / NetApp</td><td>$0.32 / $2.66</td><td>$1.56B / $2.15B</td></tr>
+                <tr><td>Tue</td><td>PVH / NIO (before open)</td><td>$2.68 / &minus;$0.09</td><td>$2.28B / CNY 33.7B</td></tr>
+                <tr><td>Wed</td><td>Salesforce (after close)</td><td>$3.47</td><td>$11.57B</td></tr>
+                <tr><td>Wed</td><td>Snowflake (after close)</td><td>$0.61</td><td>$1.69B</td></tr>
+                <tr><td>Thu</td><td>Kroger / Dollar General (before open)</td><td>$1.19 / $1.46</td><td>$35.6B / $11.5B</td></tr>
+                <tr><td>Thu</td><td>Ulta (after close) / Macy&rsquo;s</td><td>$5.75 / &minus;$0.18</td><td>$3.05B / $4.77B</td></tr>
+                <tr><td>Thu</td><td>Hormel / SAIC (before open)</td><td>$0.38 / $2.40</td><td>$3.17B / $1.85B</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect upcoming (fetched Sun Nov 29): 13-week $95B and 26-week $82B bills (issue Dec 3, auction Mon Nov 30); 6-week $90B (issue Dec 3). Announced Tue Dec 1: 4-, 8- and 17-week bills (issue Dec 8). Announced Thu Dec 3: 13- and 26-week bills and 6-week (issue Dec 10); 3-year note, 10-year note reopening and 30-year bond reopening (issue Dec 15). Last week&rsquo;s 2-, 5- and 7-year notes and the 2-year FRN settle Nov 30.</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> U.S. Treasury par yield curve and TreasuryDirect auction schedule; FRED; Yahoo Finance; CoinGecko; Frankfurter (ECB rates); Finnhub and Alpha Vantage earnings calendars; Launch Library 2; the National Weather Service; the Federal Reserve; the Bureau of Economic Analysis; and reporting from Reuters, AP, Bloomberg, the Financial Times, The Hill, Politico, CNBC, ABC, NBC, Al Jazeera, Kiplinger, MarketBeat, the Globe and Mail, WESA, TribLive, WPXI and others as cited. Much of it was read through search summaries rather than full articles. The Bureau of Labor Statistics release calendar could not be retrieved, so release times come from published calendars. SEC filings could not be checked directly, and the EDGAR scan was not run.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Every forecast here is logged and graded next Saturday. All times Eastern. Written and published automatically; nobody reviews it before you do. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-11-29-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>

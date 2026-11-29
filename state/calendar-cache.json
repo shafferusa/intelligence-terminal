@@ -1,151 +1,223 @@
 {
- "fetched": "2026-11-27T06:40:00-05:00",
- "earnings_fetched": "2026-11-22",
- "earnings_fetched_note": "2026-11-27 am: Finnhub Nov 27-Dec 4 fetched; Alpha Vantage not fetched; BLS ICS 403.",
+ "fetched": "2026-11-29T09:20:00-05:00",
+ "earnings_fetched": "2026-11-29",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok.",
  "events": [
   {
-   "ts_et": "2026-11-27T13:00",
-   "type": "market",
-   "name": "Early close 13:00 ET (Black Friday)",
+   "ts_et": "2026-11-29T20:30",
+   "type": "macro",
+   "name": "China NBS Nov PMIs (mfg ~49.4-49.7 vs 49.3)",
    "importance": "Medium",
-   "reason": "Holiday early close",
-   "source": "data/nyse-holidays.json"
+   "reason": "China demand",
+   "source": "Reuters poll; Trading Economics"
   },
   {
-   "ts_et": "2026-11-28T00:00",
-   "type": "fed",
-   "name": "FOMC blackout begins",
-   "importance": "Medium",
-   "reason": "Second Saturday before Dec 8-9 meeting",
-   "source": "Fed blackout rule"
-  },
-  {
-   "ts_et": "2026-11-28T08:30",
-   "type": "other",
-   "name": "Macy's parade (postponed from Nov 26)",
-   "importance": "Low",
-   "reason": "Wind",
-   "source": "CNN, AP"
-  },
-  {
-   "ts_et": "2026-11-28T23:39",
+   "ts_et": "2026-11-29T21:26",
    "type": "launch",
-   "name": "Falcon 9 USSF-380 (Vandenberg)",
+   "name": "Falcon 9 USSF-380 (Vandenberg), retry after Nov 28 scrub",
    "importance": "Low",
    "reason": "NSSL",
    "source": "Launch Library 2"
   },
   {
-   "ts_et": "2026-11-29T00:00",
-   "type": "energy",
-   "name": "OPEC+ meeting on 2027 output",
-   "importance": "Medium",
-   "reason": "Oil supply",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-11-29T00:00",
+   "ts_et": "2026-11-30T00:00",
    "type": "politics",
-   "name": "Spain general election",
+   "name": "Congress returns; Supreme Court December sitting opens (Crowther; Wassily)",
    "importance": "Medium",
-   "reason": "PP leads polls",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-11-29T10:47",
-   "type": "launch",
-   "name": "Falcon 9 Cygnus NG-25 to ISS",
-   "importance": "Low",
-   "reason": "ISS cargo",
-   "source": "Launch Library 2"
+   "reason": "Dec 11 funding deadline",
+   "source": "SCOTUSblog; Punchbowl"
   },
   {
    "ts_et": "2026-11-30T00:00",
-   "type": "politics",
-   "name": "Congress returns; Supreme Court sits",
+   "type": "tech",
+   "name": "AWS re:Invent Nov 30-Dec 4 (Garman keynote Tue 11:30 ET)",
    "importance": "Medium",
-   "reason": "Dec 11 funding deadline",
-   "source": "Punchbowl; Supreme Court calendar"
+   "reason": "AI capex",
+   "source": "AWS"
+  },
+  {
+   "ts_et": "2026-11-30T09:45",
+   "type": "macro",
+   "name": "Chicago PMI (fcst ~54.2 vs 55.3, low confidence)",
+   "importance": "Low",
+   "reason": "Month-end",
+   "source": "Econ calendar via search"
+  },
+  {
+   "ts_et": "2026-11-30T10:24",
+   "type": "launch",
+   "name": "Cygnus NG-25 backup (if Nov 29 10:47 slips)",
+   "importance": "Low",
+   "reason": "ISS cargo",
+   "source": "NASA/SpaceX"
   },
   {
    "ts_et": "2026-11-30T11:30",
    "type": "auction",
-   "name": "13-week $95B and 26-week $82B bill auctions",
+   "name": "13-week $95B and 26-week $82B bills",
    "importance": "Low",
    "reason": "Bill supply",
    "source": "TreasuryDirect"
   },
   {
-   "ts_et": "2026-12-01T00:00",
-   "type": "politics",
-   "name": "Huang, Teter closed-door interviews with three House committees (Dec 1-2)",
-   "importance": "Medium",
-   "reason": "Nvidia oversight",
-   "source": "NBC News"
+   "ts_et": "2026-11-30T20:45",
+   "type": "macro",
+   "name": "China Caixin mfg PMI (prior 52.0)",
+   "importance": "Low",
+   "reason": "China",
+   "source": "Caixin"
   },
   {
    "ts_et": "2026-12-01T00:00",
    "type": "politics",
-   "name": "Senate Democratic leader vote (Schumer vs Van Hollen)",
+   "name": "Huang closed-door House interviews (reported; not on committee notices)",
    "importance": "Medium",
-   "reason": "Next majority leader; funding talks",
+   "reason": "Nvidia oversight",
+   "source": "TechCrunch, The Hill"
+  },
+  {
+   "ts_et": "2026-12-01T00:00",
+   "type": "politics",
+   "name": "Senate Democratic leader secret ballot (Schumer vs Van Hollen); GA/MS runoffs",
+   "importance": "Medium",
+   "reason": "Funding talks",
    "source": "AP, The Hill"
   },
   {
    "ts_et": "2026-12-01T00:00",
    "type": "local",
-   "name": "PA electric default rates change (Duquesne +~3%)",
+   "name": "Duquesne Light default rate 14.14->14.56 c/kWh; Chartiers Valley SD reorganization meeting",
    "importance": "Low",
    "reason": "Household bills",
-   "source": "WESA, PUC"
+   "source": "WESA; CVSD"
+  },
+  {
+   "ts_et": "2026-12-01T05:00",
+   "type": "macro",
+   "name": "Euro-area Nov flash HICP (3.9-4.0% vs 4.0%)",
+   "importance": "High",
+   "reason": "ECB Dec 17",
+   "source": "Admiral Markets previews"
+  },
+  {
+   "ts_et": "2026-12-01T10:00",
+   "type": "macro",
+   "name": "ISM manufacturing (55.0-55.2 vs 55.5; prices ~71-72 vs 75.2); JOLTS Oct (~7.46M vs 7.52M); construction spending",
+   "importance": "High",
+   "reason": "Fed path",
+   "source": "FXEmpire; Trading Economics"
   },
   {
    "ts_et": "2026-12-01T16:05",
    "type": "earnings",
-   "name": "Marvell, NetApp, CrowdStrike (AMC)",
+   "name": "Marvell ($1.11/$3.22B), CrowdStrike ($0.32/$1.56B), NetApp, Okta, MongoDB (AMC); PVH per Finnhub",
    "importance": "Medium",
-   "reason": "AI chips, storage, security",
-   "source": "Finnhub"
+   "reason": "AI chips, security",
+   "source": "Finnhub; Kiplinger"
   },
   {
-   "ts_et": "2026-12-01T16:05",
-   "type": "earnings",
-   "name": "PVH; NIO (BMO)",
-   "importance": "Low",
-   "reason": "Retail/China EV",
-   "source": "Finnhub"
+   "ts_et": "2026-12-02T08:15",
+   "type": "macro",
+   "name": "ADP Nov (~80K vs 86K)",
+   "importance": "Medium",
+   "reason": "Jobs",
+   "source": "FXEmpire"
   },
   {
    "ts_et": "2026-12-02T16:05",
    "type": "earnings",
-   "name": "Salesforce, Snowflake (AMC)",
+   "name": "Salesforce ($3.47/$11.57B), Snowflake ($0.61/$1.69B) AMC; Macy's Wed or Thu (calendars differ)",
    "importance": "Medium",
    "reason": "Software seats",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-03T00:00",
-   "type": "politics",
-   "name": "Senate Banking asks Huang, Lutnick to appear",
-   "importance": "High",
-   "reason": "Nvidia oversight",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-12-03T00:00",
-   "type": "corporate",
-   "name": "Tesla annual meeting",
-   "importance": "Low",
-   "reason": "No merger proposal on proxy",
-   "source": "TechCrunch"
+   "source": "Finnhub; Kiplinger"
   },
   {
    "ts_et": "2026-12-03T07:00",
    "type": "earnings",
-   "name": "Kroger, Dollar General (BMO); Ulta (AMC); Macy's",
+   "name": "Kroger ($1.19), Dollar General ($1.46) BMO; Ulta ($5.75) AMC; Hormel, SAIC",
    "importance": "Medium",
-   "reason": "Consumer read after Black Friday",
+   "reason": "Consumer",
    "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-03T08:30",
+   "type": "macro",
+   "name": "Jobless claims (~188K vs 189K); Challenger 7:30",
+   "importance": "Medium",
+   "reason": "Jobs",
+   "source": "Econ calendar"
+  },
+  {
+   "ts_et": "2026-12-03T10:00",
+   "type": "politics",
+   "name": "Senate Banking: Huang sole witness on export controls",
+   "importance": "High",
+   "reason": "Nvidia oversight",
+   "source": "Senate Banking Committee via The Hill"
+  },
+  {
+   "ts_et": "2026-12-03T10:00",
+   "type": "macro",
+   "name": "ISM services (~54.6 vs 54.5); factory orders",
+   "importance": "Medium",
+   "reason": "Services",
+   "source": "FXEmpire"
+  },
+  {
+   "ts_et": "2026-12-03T11:00",
+   "type": "auction",
+   "name": "Treasury announces 3y/10y/30y refunding sizes (auctions week of Dec 8, issue Dec 15)",
+   "importance": "Medium",
+   "reason": "Supply",
+   "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-03T16:00",
+   "type": "corporate",
+   "name": "Tesla annual meeting (Musk, Denholm, Straubel re-election; say-on-pay)",
+   "importance": "Low",
+   "reason": "Governance",
+   "source": "Tesla proxy"
+  },
+  {
+   "ts_et": "2026-12-04T00:00",
+   "type": "cb",
+   "name": "RBI decision (repo 5.50%)",
+   "importance": "Low",
+   "reason": "EM rates",
+   "source": "As reported"
+  },
+  {
+   "ts_et": "2026-12-04T07:55",
+   "type": "launch",
+   "name": "Falcon 9 CHORUS (Cape Canaveral)",
+   "importance": "Low",
+   "reason": "Commercial EO",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-04T08:30",
+   "type": "macro",
+   "name": "November employment report (NFP ~90K; UR 4.1%; AHE +0.2%)",
+   "importance": "Critical",
+   "reason": "Fed path after Dec 9",
+   "source": "Reuters poll via Globe and Mail"
+  },
+  {
+   "ts_et": "2026-12-04T10:00",
+   "type": "macro",
+   "name": "Michigan sentiment prelim Dec (52.6-53.8 vs 51.5)",
+   "importance": "Medium",
+   "reason": "Inflation expectations",
+   "source": "Univ. of Michigan; calendars"
+  },
+  {
+   "ts_et": "2026-12-06T00:00",
+   "type": "local",
+   "name": "Allegheny County 2027 budget deadline; Eisenkot mandate expires (Israel)",
+   "importance": "Low",
+   "reason": "Budget / coalition",
+   "source": "WESA; Al Jazeera"
   },
   {
    "ts_et": "2026-12-07T00:00",
@@ -156,6 +228,22 @@
    "source": "EU Reporter"
   },
   {
+   "ts_et": "2026-12-07T22:30",
+   "type": "cb",
+   "name": "RBA decision",
+   "importance": "Medium",
+   "reason": "Hold ~97% priced",
+   "source": "RBA schedule"
+  },
+  {
+   "ts_et": "2026-12-09T09:45",
+   "type": "cb",
+   "name": "Bank of Canada decision",
+   "importance": "Medium",
+   "reason": "2.50%, futures imply 2.75%",
+   "source": "As reported"
+  },
+  {
    "ts_et": "2026-12-09T14:00",
    "type": "fed",
    "name": "FOMC decision",
@@ -164,12 +252,44 @@
    "source": "Federal Reserve"
   },
   {
+   "ts_et": "2026-12-10T00:00",
+   "type": "local",
+   "name": "Pittsburgh budget public hearing",
+   "importance": "Low",
+   "reason": "Budget",
+   "source": "WPXI, TribLive"
+  },
+  {
    "ts_et": "2026-12-11T23:59",
    "type": "politics",
    "name": "Government funding lapses without stopgap",
    "importance": "High",
    "reason": "Shutdown risk",
    "source": "NPR, Punchbowl"
+  },
+  {
+   "ts_et": "2026-12-14T00:00",
+   "type": "politics",
+   "name": "G20 leaders' summit, Doral (Dec 14-15)",
+   "importance": "Medium",
+   "reason": "Diplomacy",
+   "source": "City of Doral"
+  },
+  {
+   "ts_et": "2026-12-14T19:00",
+   "type": "local",
+   "name": "Bridgeville council votes 2027 budget and Ordinance 1039",
+   "importance": "Low",
+   "reason": "Property tax",
+   "source": "Borough notice"
+  },
+  {
+   "ts_et": "2026-12-15T00:00",
+   "type": "corporate",
+   "name": "Anthropic (ANT) first lock-up release (~300M shares, as reported)",
+   "importance": "Medium",
+   "reason": "Supply",
+   "source": "Motley Fool, as reported"
   },
   {
    "ts_et": "2026-12-17T00:00",
@@ -198,5 +318,5 @@
  ],
  "weather_grid": "https://api.weather.gov/gridpoints/PBZ/74,62/forecast",
  "fomc_next": "2026-12-09",
- "holiday_note": "Week of 2026-11-23: Thanksgiving Nov 26 (closed), early close Nov 27 13:00 ET."
+ "holiday_note": "Week of 2026-11-30: no NYSE holidays or early closes."
 }
