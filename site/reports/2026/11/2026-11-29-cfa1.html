@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  CFA Morning Lesson 14 (2026-11-29). Written from the V2-LM07 and V2-LM08 briefs
+  (refresher from the PRE-FSA-LM02 brief) and the plan; progress from the
+  workbook's status fields.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>A forward rate is set by interest rates, not by anyone's forecast — CFA Morning Lesson, Sun, Nov 29, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-11-29",
+    "slot": "cfa1",
+    "title": "A forward rate is set by interest rates, not by anyone's forecast",
+    "path": "reports/2026/11/2026-11-29-cfa1.html",
+    "summary": "Lesson 14: a refresher on comprehensive income from the income statement module you finished on Nov 22, then the end of Economics Module 7 (why trade and capital flows mirror each other, why governments restrict capital) and Module 8 (cross-rates, triangular arbitrage, forward points and the no-arbitrage forward).",
+    "headlines": [
+      "Lesson 14 · Economics: Capital Flows and the FX Market (printed pp.244–250), then Exchange Rate Calculations (printed pp.251–266)",
+      "Refresher: comprehensive income and the OCI that skips net income",
+      "The higher-interest currency trades at a forward discount, and that is arithmetic, not a forecast"
+    ],
+    "reading_minutes": 7,
+    "generated_at": "2026-11-29T04:52:22-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="cfa1">
+<!--REPORT:START-->
+    <header class="paper-head">
+      <p class="paper-edition">CFA Morning Lesson &middot; Level I</p>
+      <h1>A forward rate is set by interest rates, not by anyone's forecast</h1>
+      <p class="paper-dateline">
+        Sunday, November 29, 2026 <span class="sep">&middot;</span> 7 min read
+      </p>
+      <p class="paper-standfirst">
+        A refresher on comprehensive income, then why capital flows mirror trade and get restricted, how to build a
+        cross-rate, and why the forward rate is pinned by two interest rates.
+      </p>
+    </header>
+
+    <div class="track-head">
+      <p class="track-subject">Economics</p>
+      <span class="track-progress">Lesson 14 &middot; Module 8 of 8 &middot; Exchange Rate Calculations &middot; 167 days to the exam</span>
+    </div>
+
+    <article class="lesson-body">
+
+      <div class="sie-plan">
+        <b>Where you are</b>
+        <ul>
+          <li>Workbook unchanged since yesterday&rsquo;s lesson; last saved Nov 22, 8:28 PM. Progress is as confirmed
+          then: the Nov 22 session Done, with the comprehensive income item of the income statement module still marked
+          Needs work.</li>
+          <li>Interpretation: the Nov 23&ndash;28 Economics sessions postdate the save, so they are unconfirmed, not
+          missed. Nothing moves.</li>
+          <li>Tonight: Level I, Volume 2: Economics, the end of Learning Module 7 from Capital Restrictions, printed
+          pp.244&ndash;250 (PDF 252&ndash;258), then all of Learning Module 8, printed pp.251&ndash;266 (PDF
+          259&ndash;274). The time goes on Module 8&rsquo;s seven practice problems, where scaling and sign slips
+          happen.</li>
+        </ul>
+      </div>
+
+<!--PART1:START-->
+      <h3>1 &middot; Refresher: comprehensive income and the OCI that skips net income</h3>
+      <p>From the income statement module you finished on Nov 22; <a href="./2026-11-23-cfa1.html">Lesson 8</a>
+      gave the plug formula. Here is why the split exists.</p>
+      <p><b>The principle.</b> Some gains and losses are real changes in what shareholders own but are unrealized
+      and swing with markets. Standards keep certain of them out of net income, so profit reflects the business,
+      and route them to <b>other comprehensive income</b> instead. Net income plus OCI is <b>comprehensive
+      income</b>: every change in equity except dealings with owners, meaning share issues, buybacks and dividends
+      (pp.54&ndash;56).</p>
+      <p><b>The four common OCI items.</b> Currency translation of foreign subsidiaries; the effective part of
+      hedging derivatives; unrealized gains and losses on securities measured at fair value through OCI; and certain
+      pension items. Under IFRS a security can sit in <b>FVTPL</b> (fair value changes hit profit) or <b>FVOCI</b>
+      (they go to OCI), so two firms holding the same bond can report different net income (pp.54&ndash;56).</p>
+      <div class="key-terms">
+        <dl>
+          <dt>OCI</dt><dd>equity changes that bypass net income and are not owner transactions (p.54)</dd>
+          <dt>Comprehensive income</dt><dd>net income plus OCI (p.54)</dd>
+          <dt>Comprehensive EPS</dt><dd>EPS plus OCI per share; a price multiple on it catches losses EPS hides (p.57)</dd>
+        </dl>
+      </div>
+      <div class="sie-block traps">
+        <b>Clearing up</b>
+        <p>Think of equity as a bucket. Owners pour in and draw out (issues, buybacks, dividends). Everything else
+        that changes the level is comprehensive income, and the accounting choice is only which of two pipes it
+        flows through: net income or OCI. So when an exam gives opening and closing equity, net income and
+        dividends, whatever is left unexplained must have come through the OCI pipe. OCI is never part of net
+        income and is not &ldquo;non-operating income&rdquo;; it is a separate line below it.</p>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>OCI = ending equity &minus; (beginning equity + net income &minus; dividends), with no issues or buybacks</li>
+          <li>Comprehensive income = net income + OCI</li>
+          <li>Four OCI types: currency translation, effective hedges, FVOCI securities, certain pension items</li>
+        </ul>
+      </div>
+<!--PART1:END-->
+
+      <h3>2 &middot; Today: capital controls, cross-rates and the no-arbitrage forward</h3>
+      <p>Why do governments restrict money moving across borders, and how are exchange rates that nobody quotes
+      directly, or that settle in the future, worked out?</p>
+
+      <p><b>Trade and capital are mirror images.</b> A country that imports more than it exports must pay for the
+      gap by borrowing from foreigners or selling them assets, so a trade deficit comes with a capital account
+      surplus. Capital reacts to expectations within minutes while trade adjusts over years, so capital flows drive
+      currencies in the short to intermediate run (pp.243&ndash;244).</p>
+
+      <p><b>Why governments restrict capital.</b> Free flows send money to its best use. Governments still limit
+      them to protect strategic industries or jobs, to stop money fleeing in a crisis, to defend a peg (yesterday&rsquo;s
+      three-way conflict) and to raise revenue or steer credit. Tools range from taxes and price rules, such as
+      forcing part of foreign deposits to sit idle at the central bank, to quotas, approvals and bans. The costs:
+      administration, loopholes, delayed adjustment and investors who stay away. The evidence is better for broad
+      controls on inflows than on outflows (pp.244&ndash;247).</p>
+
+      <p><b>Cross-rates come from cancelling.</b> Dealers quote most currencies against the dollar. To price yen
+      against francs, multiply two dollar quotes so the dollar cancels, the way units cancel in physics. If the
+      shared currency is on the same side of both quotes, invert one first (pp.252&ndash;253).</p>
+
+      <div class="formula">
+        <p class="expr">A/C = A/B &times; B/C</p>
+        <dl>
+          <dt>A/B, B/C</dt><dd>two quotes sharing currency B; each is price-currency units per one base unit</dd>
+          <dt>A/C</dt><dd>units of A per one C; B cancels (p.252)</dd>
+        </dl>
+      </div>
+
+      <p><b>Triangular arbitrage.</b> If a dealer quotes a cross-rate out of line with the two dollar quotes, a
+      trader can go round the triangle and lock in a riskless profit: buy the base currency where it is cheap, sell
+      it where it is dear, and collect the profit in the price currency. That trading pushes the quotes back into
+      line, which is why cross-rates are consistent (pp.253, 266). A percentage change is always measured on the
+      base; for the price currency, invert and recompute (p.254).</p>
+
+      <p><b>Forwards are spot plus points.</b> A forward is quoted as <b>points</b>: forward minus spot, scaled to the
+      last decimal of the quote, so times 10,000 for a four-decimal pair and times 100 for yen-type pairs. Positive
+      points mean the base currency is at a <b>forward premium</b>; negative, a <b>forward discount</b>. A forward
+      can also be quoted as a percentage of spot (pp.256&ndash;257).</p>
+
+      <p><b>Why the forward is pinned.</b> An investor with money in the base currency has two riskless choices. Deposit
+      it at home, or convert at spot, deposit abroad, and sell the proceeds forward today. Both are riskless, so they
+      must pay the same. If they did not, traders would borrow on the cheap route and lend on the dear one until the
+      gap closed. The forward that equalizes them is set by spot and the two interest rates. The higher-rate
+      currency must trade at a forward discount, or the extra interest would be a free lunch. So a forward discount
+      reflects the rate gap, not a forecast of depreciation, and forwards predict future spot poorly
+      (pp.257&ndash;262).</p>
+
+      <div class="formula">
+        <p class="expr">F<sub>f/d</sub> = S<sub>f/d</sub> &times; (1 + r<sub>f</sub> &times; days/360) &divide; (1 + r<sub>d</sub> &times; days/360)</p>
+        <dl>
+          <dt>S, F</dt><dd>spot and forward, units of f per one d</dd>
+          <dt>d</dt><dd>the quote&rsquo;s base currency; r<sub>d</sub> is its riskless rate, per year</dd>
+          <dt>f</dt><dd>the quote&rsquo;s price currency; r<sub>f</sub> is its riskless rate, per year</dd>
+          <dt>days/360</dt><dd>the horizon as a fraction of a year, actual/360 (pp.258, 260)</dd>
+        </dl>
+      </div>
+
+      <p>Here d and f follow the quote, not where you live: d is always the base. Since the domestic rate sits in the
+      denominator, points grow roughly, not exactly, in proportion to the horizon (pp.258, 260&ndash;261).</p>
+
+      <div class="sie-block traps">
+        <b>Assumptions and exceptions</b>
+        <ul>
+          <li>The forward formula assumes riskless deposits, no transaction costs and no capital controls; controls
+          like those above can let the forward drift from it.</li>
+          <li>The book&rsquo;s solution to practice question 7 prints a multiplication where forward minus spot is
+          meant (p.266); trust forward minus spot.</li>
+        </ul>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Trade deficit = capital account surplus; capital dominates short-run rates</li>
+          <li>A/C = A/B &times; B/C; invert first if the shared currency is on the same side</li>
+          <li>Points = (F &minus; S) &times; 10,000, or &times; 100 for yen-type quotes</li>
+          <li>F/S = (1 + r<sub>f</sub>) &divide; (1 + r<sub>d</sub>), d = base currency</li>
+          <li>Higher-rate currency at a forward discount; not a forecast</li>
+        </ul>
+      </div>
+
+      <h3>References</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Module 7: Capital Flows and the FX Market, and Learning Module 8: Exchange Rate Calculations (printed pages, PDF pages)</caption>
+          <thead><tr><th>Section</th><th>Printed</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Module 7: capital restrictions</td><td>244&ndash;247</td><td>252&ndash;255</td></tr>
+            <tr><td class="txt">Module 7: practice problems (4)</td><td>248</td><td>256</td></tr>
+            <tr><td class="txt">Module 7: solutions</td><td>249&ndash;250</td><td>257&ndash;258</td></tr>
+            <tr><td class="txt">Module 8: learning outcomes and introduction</td><td>251</td><td>259</td></tr>
+            <tr><td class="txt">Cross-rate calculations</td><td>252&ndash;255</td><td>260&ndash;263</td></tr>
+            <tr><td class="txt">Forward rate calculations</td><td>256&ndash;263</td><td>264&ndash;271</td></tr>
+            <tr><td class="txt">Module 8: practice problems (7)</td><td>264&ndash;265</td><td>272&ndash;273</td></tr>
+            <tr><td class="txt">Module 8: solutions</td><td>266</td><td>274</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="recap">
+        <b>Worth opening separately</b>
+        <ul>
+          <li>Exhibit 1, &ldquo;Sample Spot and Forward Quotes&rdquo; (Module 8, printed p.257, PDF 265): how points
+          look on a real quote screen and how they grow with maturity.</li>
+          <li>The arbitrage derivation (Module 8, printed pp.257&ndash;259, PDF 265&ndash;267): the two riskless
+          routes set side by side; read it slowly, since mapping d and f is the main hazard.</li>
+          <li>The trade-balance passage (Module 7, printed pp.243&ndash;244, PDF 251&ndash;252): the only place
+          the trade and capital mirror is taught.</li>
+          <li>Book slips: Module 7&rsquo;s PDF page 258 is blank. Module 8&rsquo;s seven-question cross-rate case runs
+          onto the top of printed p.256 (PDF 264).</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> CFA Institute, CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Modules 7 and 8, with the refresher from the Prerequisite Reading, Volume 2: Financial Statement Analysis, Learning Module 2. Printed pages are the book&rsquo;s own page numbers; PDF pages are the file&rsquo;s page count. The explanations are original; everyday pictures are hypothetical.</p>
+      <p><strong>Progress.</strong> Read from your study workbook&rsquo;s status fields. Your notes are read but never published, and a lesson being sent never counts as studying.</p>
+      <p><strong>Corrections.</strong> None.</p>
+      <p><a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-11-28-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+</body>
+</html>
