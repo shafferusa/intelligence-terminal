@@ -17,7 +17,9 @@ Logan is studying for CFA Level I: exam **Saturday May 15, 2027, 8:30 AM ET**. H
 in the morning on his phone and does the official study that night. Each study day is **one
 module**, then that module's official CFA practice quiz in the evening; he logs his first score
 (Attempted and Correct) and writes freely in his notes about what he missed, guessed or got right
-for the wrong reason. The page is an actual reading in two parts: (1) a brief refresher on what he
+for the wrong reason. A module of four or more hours is split over two days (part 1 and part 2;
+the quiz comes after part 2). Fridays are his off days. He may do more than one module on a weekend
+day, so the lessons follow his actual progress, not the calendar (Step 2). The page is an actual reading in two parts: (1) a brief refresher on what he
 studied the day before, (2) a plain-English teaching of the important parts of tonight's reading,
 with exact printed and PDF pages, then the references. It builds understanding and recall: no
 quizzes, no problem sets, no homework, no substantial worked calculations.
@@ -25,7 +27,8 @@ quizzes, no problem sets, no homework, no substantial worked calculations.
 **Retests and month-end quizzes** are separate Excel workbooks that Claude builds in a session on
 his PC (his `Module Retests` and `Month-End Quizzes` folders), never on this page. After each
 course come `retest` days: a fresh quiz per module, and every module must reach 90% on its own
-before the next course starts (a "Retest round 2" day follows for any module below 90%). The last
+before the next course starts (if a module misses, the next day becomes its round 2, and the
+next Friday off day absorbs the slide). The last
 day of each month, from Dec 31, is a cumulative month-end quiz (kind `mock`, phase "Month-end
 quiz"). On those days the page prepares him; it never contains the questions.
 
@@ -100,6 +103,22 @@ reached with the wrong rule). Label these as inferences. A low first score is no
 pass and is no reason to hold him back or move work: he keeps moving through the modules, and the
 course retests check mastery.
 
+**Follow his actual progress, not the calendar.** Tonight's assignment is the next piece of work
+in plan order that he has not done. `workbook.next_item` computes it from his rows (Done, a score
+or hours), the Lesson Checklist and earlier lessons' `items_done`; its `items_ahead` above 0 means
+he is that many plan days ahead, below 0 behind. `done_ahead` lists later plan days he has already
+done; `recent_plan` and `upcoming` list the neighbouring plan days. A row normally holds that
+calendar day's work, which is what that day's lesson taught; he may also log a module ahead in its
+own row; the code handles both. His notes can show more: he may do more than one module on a
+weekend day ("also did Module 7") without logging it anywhere else. Count a plan day as done from
+his notes only on clear evidence (a note naming the module, or a score for it), list those dates in
+the record's `items_done`, and refresh them; if it is unclear, teach `next_item` and say in one line
+what is unclear. When he is behind, teach the next unfinished item (the next Friday off day absorbs
+the slide). When the lesson teaches something other than today's plan day, set `plan_changes`
+(why: ahead, behind, a round 2) and `plan_item` (the plan date whose work you teach; null for a
+round 2). Do not edit `plan.json` for this. Say in "Where you are" how far ahead or behind he is,
+in modules, and that Claude on his PC re-flows the plan and his Daily Plan when he asks.
+
 If `changed_since_last_lesson` is false, nothing new was synced since the last lesson: say so in one
 line ("No workbook update since yesterday's lesson; last saved DATE TIME") and use the latest
 confirmed progress. Telegram is optional and carries no notes: the inbox keeps only the ids of
@@ -108,8 +127,10 @@ confirmed progress. Telegram is optional and carries no notes: the inbox keeps o
 ## Step 3 — Adjust the plan only when the evidence says so
 
 You may move work without asking when his notes or statuses show an assignment was too much or left
-unfinished. Use the buffer days first, then lighter days; never move new reading
-into Apr 20–May 14 or past Apr 19; never drop a module; completed work stays where it was.
+unfinished, beyond what following his progress (Step 2) absorbs; being a few modules ahead or
+behind is not a reason to edit the plan. Use the Friday off days first, then lighter days; never
+move new reading past the plan's `first_pass_by` (May 6) or into its `review_window` (May 7–14);
+never drop a module; completed work stays where it was.
 Procedure: write the reason with its evidence to `/tmp/cfa1/reason.txt`; run
 `python3 .github/scripts/cfa1.py snapshot --reason-file /tmp/cfa1/reason.txt` (keeps the prior
 plan in `state/cfa1/plan-history/`); edit the affected `days` in `state/cfa1/plan.json` with the
@@ -122,13 +143,16 @@ Plan rows still show the original assignment, which he may edit. Record it in th
 
 **The 90% gate.** A new course starts only when every module of the previous course has reached
 90% on its fresh retest (each module judged on its own, never the course average); main FSA also
-waits for a pass on the FSA prerequisite checkpoint. On the first study day of a new course, read
-the retest days' scores and notes: if they show a module of the previous course still below 90%,
-teach that module's gaps as Part 2 instead of the new course, set `plan_changes` to say so, and say
-in "Where you are" that the new course waits for the gate and that he should ask Claude on his PC
-for a new version of that module's quiz and a shifted plan. Do not edit `plan.json` for the gate.
-If the workbook does not show the retest results, teach the new course as planned and say in one
-line that the gate result is not logged.
+waits for a pass on the FSA prerequisite checkpoint. There is no planned round-2 day. The morning
+after a course retest (after part 2 of a two-part retest; when the next day is a month-end quiz, a
+mock or its review, the retest's assignment names the round-2 day instead), read his scores and
+notes: if a module is below 90%, today is its round 2. Part 1 says what the retest showed (label inferences); Part 2
+re-teaches that module's gaps another way, with pages, and tells him to take version 2 of its quiz
+tonight (Claude builds the versions in advance on his PC; if he has none, he should ask Claude for
+one). Everything after slides by a day, absorbed by the next Friday off day (Step 2); set
+`plan_changes`, `plan_item: null` and the module in `modules`, and do not edit `plan.json`. A new course never starts while a module of the
+previous course is below 90%. If the workbook does not show the retest results, teach the plan's
+item and say in one line that the result is not logged.
 
 ## Step 4 — Write the reading
 
@@ -168,18 +192,21 @@ Read the brief for today's modules and for the refresher module; consult `module
 - **Where you are** (box): the workbook facts per Step 2; tonight's assignment in one line (module
   and pages); any plan change. If the assignment looks heavy, one sentence on where to stop and
   where the rest can go.
-- **1 · Refresher: <topic>** — brief (about 150–250 words): what he studied the day before, from
-  `workbook.refresher` (the latest day with reading that is marked Done or has his first quiz score
-  logged; `basis` says which); when it lists `sections`, refresh only those. Lead with what his
+- **1 · Refresher: <topic>** — brief (about 150–250 words): what he studied since the last lesson,
+  from `workbook.refresher` (its `items` are the plan days he logged since then with Done, a score
+  or hours; `basis` says how they were found), plus anything else his notes say he did (all of it
+  if he did more than one module, leading with the latest; on a part 2 day, part 1); when it lists
+  `sections`, refresh only those. Lead with what his
   score and notes suggest he struggled with, then the few principles, terms and formulas to keep,
   with a short Memorize list. If his notes show confusion, add "Clearing up": the idea explained
   another way, in your own words. Never refresh material the workbook does not show studied; if
   nothing is confirmed yet, refresh the prerequisite ideas today builds on and say so.
 - **2 · Today: <topic>** — a plain-English explanation of the important parts of tonight's module,
   self-contained: he should learn the ideas from your explanation without opening the book to
-  understand you. Not an outline, not a list of topics. Mark each important part with its exact
-  pages from the plan or the brief, in the form "(printed pp.A–B, PDF C–D)", so he knows where to
-  read closely tonight. Principles before terms before equations; why each relationship holds; the
+  understand you. On a part 1 or part 2 day, teach only that part's sections (the plan lists
+  them); the official quiz comes after part 2. Not an outline, not a list of topics. Mark each
+  important part with its exact pages from the plan or the brief, in the form "(printed pp.A–B,
+  PDF C–D)", so he knows where to read closely tonight. Principles before terms before equations; why each relationship holds; the
   relevant cash flows, incentives, assumptions and exceptions; each formula in words with every
   variable and its units. A small business or market example when it helps (a firm, a market, a
   policy episode; a few round numbers are fine, but no problems for him to solve). Cut repetition,
@@ -189,14 +216,14 @@ Read the brief for today's modules and for the refresher module; consult `module
   detailed passages worth reading in the book, and any book slip the brief lists. Say "printed"
   and "PDF" explicitly; printed pages are the book's own numbers, PDF pages the file's.
 
-**Other day kinds** (300–600 words): `buffer` — refresher, then teach whatever `workbook.behind`
-shows unfinished (from its brief) or a light review; `retest` with phase "Course retest" —
+**Other day kinds** (300–600 words): `buffer` (Fridays and holidays, his off days) — a short page:
+the refresher, then, if he is behind (Step 2) or a round 2 is due (the gate), teach that item so he
+can catch up; otherwise a light review of the week's hardest idea, and say the day is his to rest;
+`retest` with phase "Course retest" —
 refresher, then Part 2 prepares him for today's fresh module quizzes: for each module the
 assignment names, the two or three ideas to have ready, weighted toward what his first scores and
-notes showed weak (list those modules in `cited_modules` to cite their pages); `retest` with phase
-"Retest round 2" — Part 1 says what yesterday's retest showed (his scores and notes; label
-inferences), then Part 2 teaches the gaps of each module below 90% another way, with pages; if
-every module passed, a short review of the course's hardest ideas; `checkpoint`, `review`, `mock`
+notes showed weak (list those modules in `cited_modules` to cite their pages); a round-2 day is
+described under the gate (Step 3); `checkpoint`, `review`, `mock`
 (phase "Month-end quiz": what the quiz covers and its mix), `mock_review` — refresher, then the
 plan's assignment explained (what it covers and the key ideas to have ready), no question sets of
 our own; `psm` — the Practical Skills Module materials are not
@@ -214,9 +241,13 @@ page over 1,000 words unless you pass `--long-ok "why"` (up to 1,300).
    `{"lesson": N, "date": "TODAY", "kind": "...", "modules": ["today's modules"],
    "refresher_modules": ["..."], "cited_modules": [], "workbook": "updated|unchanged|unavailable",
    "topics": ["..."], "refresher_topics": ["..."], "references": {"book": "...", "module": M,
-   "printed": "A–B", "pdf": "C–D"}, "plan_changes": null, "run_note": "one or two sentences"}`.
+   "printed": "A–B", "pdf": "C–D"}, "plan_changes": null, "plan_item": "TODAY", "items_done": [],
+   "run_note": "one or two sentences"}`.
    `cited_modules` lists any other module whose pages you cite. `modules` must equal the plan's
-   reading for a study day unless `plan_changes` says why. The record is public: no note text.
+   reading for a study day unless `plan_changes` says why. `plan_item` is the plan date whose work
+   you teach (null for a round 2; `finish` fills in today when you leave it out and follow the
+   plan); `items_done` lists plan dates you judged done from his notes (Step 2). The record is
+   public: no note text.
 2. `python3 .github/scripts/cfa1.py finish --page <page.file> --record /tmp/cfa1/record.json`.
    It stamps the dateline, title, reading time and Previous link, checks the page (template text,
    the two parts, the references, every page number and exhibit, no copied note text, the length,

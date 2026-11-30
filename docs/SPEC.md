@@ -317,6 +317,20 @@ something similar for me"*); its files stay as they are.
   from 2026-12-31, a cumulative month-end Excel quiz (a Quiz sheet, and an Answers & Review sheet
   hidden until he finishes), separate from the 90% gate. The quiz files live in his PC's CFA
   folder, never in this repository.
+- **Revised again 2026-11-29 evening (Logan's follow-up, plan v12; supersedes the bullet above
+  where they differ).** Fridays are off days (and Dec 25, Jan 1). A module estimated at 4 or more
+  hours is split over two days at a section boundary (part 1, then part 2 with the official quiz).
+  No planned round-2 day: the morning after a course retest, a module below 90% gets that day as
+  its round 2 (re-teaching and a new version of its quiz), and the next Friday off day absorbs the
+  slide. The Financial Modeling PSM moves after the exam, with Python. The first pass ends
+  2027-05-06; the final week (May 7-14) keeps two full mocks (May 8, May 11). He may do more than
+  one module on a weekend day, so the lessons follow his actual progress: `today` computes the
+  next plan day he has not done (rows with Done, a score or hours; the Lesson Checklist; earlier
+  lessons' `items_done`), how many plan days ahead or behind he is, and a refresher of what he
+  logged since the last lesson. A row counts for what that day's lesson taught (the lesson
+  record's `plan_item`), unless it was already logged when that lesson ran (he logged a module
+  ahead in its own row). The cloud run never edits the plan for this; Claude on his PC re-flows
+  the plan and his Daily Plan when he asks.
 
 ## 1. Mission
 

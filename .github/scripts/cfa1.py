@@ -60,6 +60,9 @@ BASE = "https://shafferusa.github.io/intelligence-terminal/"
 SLOT = "cfa1"
 PRIVATE_DIR = os.environ.get("CFA1_PRIVATE_DIR", "/tmp/cfa1")   # never inside the repository
 STUDY_KINDS = {"study"}
+# Plan days fixed to their dates (off days, month-end quizzes, mocks, the exam). Every other plan
+# day is a piece of work in plan order, which he may do early or late.
+FIXED_KINDS = {"buffer", "mock", "mock_review", "exam"}
 # Columns he may write in. Text pre-filled down a column (the workbook's own instructions) and the
 # drop-down marks below are not his writing.
 PRIVATE_RE = re.compile(r"notes|instructions|teach back", re.I)
@@ -227,6 +230,16 @@ def open_workbook(key_file=None):
         return None, "the synced workbook could not be opened (%s)" % exc
 
 
+def int_ids(ids):
+    out = set()
+    for x in ids or []:
+        try:
+            out.add(int(x))
+        except (TypeError, ValueError):
+            pass   # "book-pp-..." anchors are book pages with no checklist row
+    return out
+
+
 def unit_key(by_course, course, unit):
     m = re.match(r"(?:Learning\s+)?Module\s+(\d+)\b", unit or "")
     if m:
@@ -272,19 +285,19 @@ def workbook_facts(wb, plan, date, mindex):
     done_sessions = [s for s in past if s["status"] == "Done"]
     last_done = done_sessions[-1] if done_sessions else None
 
-    def logged(s):
-        """He logged a first quiz score for the day: the day's module was studied."""
-        n = s.get("attempted")
+    def positive(n):
         return isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0
 
+    def logged(s):
+        """He logged a first quiz score in the row."""
+        return positive(s.get("attempted"))
+
     def studied(s):
-        return s["status"] == "Done" or logged(s)
-    # The refresher is the latest day with planned reading that he studied (marked Done or a score
-    # logged); retest, quiz and buffer days carry no reading and are skipped.
-    studied_days = [s for s in past if s["plan_modules"] and studied(s)]
-    last_studied = studied_days[-1] if studied_days else None
-    # A module split over several days (plan les_ids) is judged day by day: the items planned for
-    # that day, not the whole module. Kept checklist rows include every row with a status.
+        """The row shows work: marked Done, a score or actual hours logged. Notes alone are flagged
+        for the run to read (they can say he studied, or that he did not)."""
+        return s["status"] == "Done" or logged(s) or positive(s.get("actual_hours"))
+
+    # Kept checklist rows include every row with a status.
     lc_rows = lc.get("rows") or []
     done_ids = set()
     for r in lc_rows:
@@ -294,57 +307,147 @@ def workbook_facts(wb, plan, date, mindex):
             except (TypeError, ValueError):
                 pass
     by_ids = any("ID" in r for r in lc_rows)
-    flags, behind = [], []
+
+    # What each row's work counts for. He normally logs a day's work in that day's row, which is what
+    # that day's lesson taught (the lesson record's plan_item, set at finish); he may instead log a
+    # module ahead in its own row (that lesson's row_logged_ahead), and then the row is its own plan day.
+    lessons = {x.get("date"): x for x in (load(LESSONS, {"lessons": []}) or {}).get("lessons", [])
+               if isinstance(x, dict) and x.get("date")}
+
+    def work_of(day):
+        rec = lessons.get(day)
+        if day < date and rec and "plan_item" in rec and not rec.get("row_logged_ahead"):
+            return rec["plan_item"]          # None: that lesson taught no plan day's work (a round 2)
+        return day
+
+    rows_all = {}                           # every Daily Plan row, future ones too
+    for r in daily_rows:
+        day = r.get("Date")
+        if isinstance(day, str):
+            rows_all[day] = {"status": r.get("Session status") or "", "attempted": r.get("Attempted"),
+                             "actual_hours": r.get("Actual hours"), "correct": r.get("Correct")}
+    studied_rows = sorted(day for day, x in rows_all.items() if studied(x))
+    # Plan days with work, in plan order.
+    seq = [x for x in plan["days"] if x["date"] >= plan["start"] and x.get("kind") not in FIXED_KINDS]
+    seq_dates = {x["date"] for x in seq}
+
+    flags = []
     for s in past:
-        if s["written_in"] and s["status"] in ("", "Not started"):
-            flags.append("%s: something is written (%s) but the session status is %s; read it before "
-                         "deciding what was finished" % (s["date"], ", ".join(s["written_in"]),
-                                                           s["status"] or "empty"))
+        if s["written_in"] and not studied(s):
+            flags.append("%s: something is written (%s) but the row shows no Done, score or hours (status %s); "
+                         "read it before deciding what was finished" % (s["date"], ", ".join(s["written_in"]),
+                                                                       s["status"] or "empty"))
+        if studied(s) and work_of(s["date"]) not in seq_dates and s["date"] >= plan["start"]:
+            flags.append("%s: the row shows work (%s) on a day with no plan item to count it for (an off day, or a "
+                         "lesson that taught a round 2); read his notes: if it was a plan day's work, list that "
+                         "day in the record's items_done" % (s["date"], s["status"] or "score or hours"))
         if isinstance(s.get("accuracy"), str) and s["accuracy"] in ("Check inputs", "Add correct"):
             flags.append("%s: the Accuracy cell says %r (Attempted and Correct do not fit)" % (s["date"], s["accuracy"]))
-        ids = set()
-        for x in (by_date.get(s["date"]) or {}).get("les_ids") or []:
-            try:
-                ids.add(int(x))
-            except (TypeError, ValueError):
-                pass   # "book-pp-..." anchors are book pages with no checklist row
-        if by_ids and ids and s["plan_modules"]:
+        w = by_date.get(work_of(s["date"]) or "") or {}
+        ids = int_ids(w.get("les_ids"))
+        wmods = [x["module"] for x in w.get("reading", [])]
+        if by_ids and ids and wmods:
             n = len(ids & done_ids)
-            mods = ", ".join(s["plan_modules"])
+            mods = ", ".join(wmods)
             if s["status"] == "Done" and n < len(ids):
-                flags.append("%s: the session is marked Done, but the Lesson Checklist has %d of that day's %d "
-                             "items done (%s)" % (s["date"], n, len(ids), mods))
-            elif s["status"] != "Done" and n == len(ids):
+                flags.append("%s: the session is marked Done, but the Lesson Checklist has %d of the %d items "
+                             "planned with it done (%s)" % (s["date"], n, len(ids), mods))
+            elif s["status"] != "Done" and n == len(ids) and w.get("date") == s["date"]:
                 flags.append("%s: the Lesson Checklist has that day's items (%s) complete, but the session status "
                              "is %s" % (s["date"], mods, s["status"] or "empty"))
-            if not studied(s) and n < len(ids) and (d(date) - d(s["date"])).days <= 21:
-                for k in s["plan_modules"]:
-                    behind.append({"date": s["date"], "module": k, "session": s["status"] or "empty",
-                                   "checklist": "%d of that day's %d items done" % (n, len(ids))})
             continue
-        for k in s["plan_modules"]:
+        for k in wmods:
             m = modules.get(k)
             if m is None:
                 continue
             if s["status"] == "Done" and m["state"] != "done":
                 flags.append("%s: the session is marked Done, but the Lesson Checklist has %d of %d items done "
                              "for %s" % (s["date"], m["done"] + m["needs_review"], m["items"], k))
-            elif s["status"] != "Done" and m["state"] == "done":
+            elif s["status"] != "Done" and m["state"] == "done" and w.get("date") == s["date"]:
                 flags.append("%s: the Lesson Checklist has %s complete, but the session status is %s"
                              % (s["date"], k, s["status"] or "empty"))
-            if not studied(s) and m["state"] != "done" and (d(date) - d(s["date"])).days <= 21:
-                behind.append({"date": s["date"], "module": k, "session": s["status"] or "empty",
-                               "checklist": "%d of %d done" % (m["done"] + m["needs_review"], m["items"])})
+
+    # Which plan days the workbook or earlier lessons show done.
+    covered = {}
+    for day in studied_rows:
+        wk = work_of(day)
+        if wk in seq_dates:
+            covered.setdefault(wk, "row %s (%s)" % (day, rows_all[day]["status"] or "score or hours logged"))
+    for x in seq:
+        if x.get("kind") in STUDY_KINDS and by_ids and x["date"] not in covered:
+            ids_ = int_ids(x.get("les_ids"))
+            if ids_ and ids_ <= done_ids:
+                covered[x["date"]] = "Lesson Checklist items done"
+    for rd in sorted(lessons):
+        for i in lessons[rd].get("items_done") or []:
+            if i in seq_dates:
+                covered.setdefault(i, "judged done from his notes in the %s lesson" % rd)
+
+    def brief(x):
+        return {"date": x["date"], "kind": x.get("kind"), "phase": x.get("phase"),
+                "modules": [r["module"] for r in x.get("reading", [])], "assignment": x.get("assignment"),
+                "relative_to_today": (d(x["date"]) - d(date)).days}
+    nxt = next((x for x in seq if x["date"] not in covered), None)
+    pos = {x["date"]: k for k, x in enumerate(seq)}
+    here = next((k for k, x in enumerate(seq) if x["date"] >= date), len(seq))
+    next_item = dict(brief(nxt), items_ahead=pos[nxt["date"]] - here, basis=(
+        "the first plan day in order that his rows (Done, score or hours), the Lesson Checklist and earlier "
+        "lessons' items_done do not show done; his notes can show more")) if nxt else None
+    done_ahead = [dict(brief(x), basis=covered[x["date"]]) for x in seq if x["date"] >= date and x["date"] in covered]
+    behind = []
+    for x in seq:
+        if x["date"] >= date or x["date"] in covered or not x.get("reading") or (d(date) - d(x["date"])).days > 21:
+            continue
+        ids_ = int_ids(x.get("les_ids"))
+        st = (rows_all.get(x["date"]) or {}).get("status") or "empty"
+        for r in x["reading"]:
+            m = modules.get(r["module"])
+            chk = ("%d of that day's %d items done" % (len(ids_ & done_ids), len(ids_)) if by_ids and ids_ else
+                   "%d of %d done" % (m["done"] + m["needs_review"], m["items"]) if m else "no checklist rows")
+            behind.append({"date": x["date"], "module": r["module"], "session": st, "checklist": chk})
+
+    # The refresher: the reading he did since the last lesson (rows that show work now and did not
+    # when the last lesson was recorded), else the latest day he studied.
+    prog = load(PROGRESS, {}) or {}
+    seen_rows = prog.get("rows_studied")
+    if seen_rows is None:               # progress files before v12 kept statuses only
+        seen_rows = [x.get("date") for x in prog.get("sessions") or [] if x.get("status") == "Done"]
+    seen_rows = set(seen_rows)
+    items = []
+    for day in studied_rows:
+        wk = work_of(day)
+        if day not in seen_rows and (by_date.get(wk or "") or {}).get("reading"):
+            items.append((wk, day))
+    basis = "new since the last lesson"
+    if not items:
+        for day in reversed([x for x in studied_rows if x < date]):
+            wk = work_of(day)
+            if (by_date.get(wk or "") or {}).get("reading"):
+                items, basis = [(wk, day)], "nothing new since the last lesson: the latest day he studied"
+                break
     refresher = None
-    if last_studied:
-        ls = last_studied
-        basis = ("session marked Done on %s" % ls["date"] if ls["status"] == "Done" else
-                 "first quiz score logged on %s (session status %s)" % (ls["date"], ls["status"] or "empty"))
-        refresher = {"basis": basis, "date": ls["date"], "modules": ls["plan_modules"],
-                     "score": {"attempted": ls.get("attempted"), "correct": ls.get("correct")},
-                     # the sections that day covered: only part of a module when the plan split it
-                     "sections": {r["module"]: [x.get("title") for x in r.get("sections", [])]
-                                  for r in (by_date.get(ls["date"]) or {}).get("reading", [])}}
+    if items:
+        items.sort()
+        mods, secs, its = [], {}, []
+        for wk, day in items:
+            row = rows_all[day]
+            its.append({"plan_day": wk, "row": day, "row_status": row["status"] or "empty",
+                        "modules": [r["module"] for r in by_date[wk]["reading"]],
+                        "score": {"attempted": row.get("attempted"), "correct": row.get("correct")}})
+            for r in by_date[wk]["reading"]:
+                if r["module"] not in mods:
+                    mods.append(r["module"])
+                lst = secs.setdefault(r["module"], [])
+                for t in [x.get("title") for x in r.get("sections", [])]:
+                    if t not in lst:
+                        lst.append(t)
+        last = its[-1]
+        refresher = {"basis": "%s (%s)" % (basis, "; ".join(
+                         "row %s %s -> plan day %s %s" % (x["row"], x["row_status"], x["plan_day"], "+".join(x["modules"]))
+                         for x in its)),
+                     "date": last["plan_day"], "modules": mods, "score": last["score"],
+                     # the sections those days covered: only part of a module when the plan split it
+                     "sections": secs, "items": its}
     else:
         done_mods = sorted(((m["completed"] or [""])[-1], k) for k, m in modules.items() if m["state"] == "done")
         if done_mods:
@@ -357,11 +460,12 @@ def workbook_facts(wb, plan, date, mindex):
         "last_seen_saved_at": seen.get("saved_at"),
         "sessions_recent": [s for s in sessions if (d(date) - d(s["date"])).days <= 10],
         "last_done_session": last_done, "refresher": refresher, "behind": behind, "flags": flags,
+        "next_item": next_item, "done_ahead": done_ahead,
         "modules_started": {k: m for k, m in modules.items() if m["state"] != "not_started"},
         "dates_with_writing": [s["date"] for s in sessions if s["written_in"]][-14:],
         # he also writes in the Lesson Checklist's notes column; those notes are in notes.json too
         "checklist_items_with_writing": sum(1 for r in lc_rows if his_writing(r, boilerplate(lc_rows))),
-        "_modules_all": modules, "_sessions_all": sessions,
+        "_modules_all": modules, "_sessions_all": sessions, "_studied_rows": studied_rows, "_covered": covered,
     }
 
 
@@ -483,6 +587,13 @@ def key_text(key_file=None):
 
 # ------------------------------------------------------------------ today
 
+def brief_day(x):
+    """One plan day in brief: what it holds, without the section lists."""
+    return {"date": x["date"], "dow": x.get("dow"), "kind": x.get("kind"), "phase": x.get("phase"),
+            "modules": [r["module"] for r in x.get("reading", [])], "assignment": x.get("assignment"),
+            "core_hours": x.get("core_hours"), "questions_target": x.get("questions_target")}
+
+
 def cmd_today(a):
     date = a.date or today_et()
     plan = load(PLAN)
@@ -523,6 +634,7 @@ def cmd_today(a):
     wanted = [r["module"] for r in (day or {}).get("reading", [])]
     ref_mods = ((facts or {}).get("refresher") or {}).get("modules") or []
     wanted += ref_mods + [b["module"] for b in (facts or {}).get("behind", [])]
+    wanted += (((facts or {}).get("next_item") or {}).get("modules") or [])
     minfo = {k: module_info(mindex, k) for k in dict.fromkeys(wanted) if k in mindex}
 
     cursor = (load(CURSOR, {"last_update_id": 0}) or {}).get("last_update_id", 0) or 0
@@ -550,6 +662,8 @@ def cmd_today(a):
         "paused": bool(control.get("paused")),
         "today": day,
         "yesterday_plan": prev_day,
+        "recent_plan": [brief_day(x) for x in days[max(0, (idx or 0) - 7):(idx or 0)]] if day else [],
+        "upcoming": [brief_day(x) for x in days[(idx or 0) + 1:(idx or 0) + 11]] if day else [],
         "last_lesson": before[-1] if before else None,
         "workbook": workbook,
         "modules_info": minfo,
@@ -573,6 +687,10 @@ def cmd_today(a):
             facts["saved_at"], facts["extracted_at"], facts["changed_since_last_lesson"]))
         print("  last session marked Done: %s; refresher candidate: %s" % (
             (facts["last_done_session"] or {}).get("date"), json.dumps(facts["refresher"])))
+        ni = facts.get("next_item") or {}
+        print("  next item in plan order not shown done: %s %s %s (%+d plan items from today's; %+d days); "
+              "done ahead: %s" % (ni.get("date"), ni.get("kind"), ni.get("modules"), ni.get("items_ahead") or 0,
+                                  ni.get("relative_to_today") or 0, [x["date"] for x in facts.get("done_ahead") or []]))
         print("  flags: %d, behind: %d, dates with writing (last 14): %s, checklist items with notes: %d" % (
             len(facts["flags"]), len(facts["behind"]), facts["dates_with_writing"],
             facts["checklist_items_with_writing"]))
@@ -1019,9 +1137,51 @@ def record_problems(rec, date, day):
     planned = [r["module"] for r in (day or {}).get("reading", [])]
     if day and day.get("kind") in STUDY_KINDS and sorted(rec.get("modules") or []) != sorted(planned) \
             and not rec.get("plan_changes"):
-        out.append("record modules %s differ from the plan's %s; a change needs plan_changes and a new plan "
-                   "version" % (rec.get("modules"), planned))
+        out.append("record modules %s differ from the plan's %s; say why in plan_changes (he is ahead or "
+                   "behind, or a round 2) and set plan_item" % (rec.get("modules"), planned))
     return out
+
+
+def plan_item_problems(rec, date, plan):
+    """plan_item: the plan day whose work the lesson taught (null: none, e.g. a round 2); items_done:
+    plan days judged done from his notes. Both optional; finish fills plan_item when it is missing."""
+    out = []
+    if not rec or not plan:
+        return out
+    days = {x["date"]: x for x in plan["days"]}
+    if "plan_item" in rec:
+        pi = rec["plan_item"]
+        x = days.get(pi) if isinstance(pi, str) else None
+        if pi is not None and pi != date and (x is None or x.get("kind") in FIXED_KINDS):
+            out.append("record plan_item %r is not a plan day with work (a date, or null for none)" % (pi,))
+        elif x and x.get("kind") in STUDY_KINDS and sorted(rec.get("modules") or []) != sorted(
+                r["module"] for r in x.get("reading", [])):
+            out.append("record modules %s are not plan day %s's %s" % (
+                rec.get("modules"), pi, [r["module"] for r in x.get("reading", [])]))
+        if pi != date and not rec.get("plan_changes"):
+            out.append("record plan_item is %r, not today: say why in plan_changes" % (pi,))
+    done = rec.get("items_done")
+    if done is not None and not isinstance(done, list):
+        out.append("record items_done must be a list of plan dates")
+    for i in done if isinstance(done, list) else []:
+        if i not in days or days[i].get("kind") in FIXED_KINDS:
+            out.append("record items_done names %r, not a plan day with work" % (i,))
+    return out
+
+
+def derive_plan_item(plan, rec, date, facts):
+    """The plan day whose work this lesson taught: today's when it followed the plan, else the first
+    plan day not yet done whose modules are the ones taught (None: no plan day, e.g. a round 2)."""
+    if not rec.get("plan_changes"):
+        return date
+    mods = sorted(rec.get("modules") or [])
+    covered = (facts or {}).get("_covered") or {}
+    for x in plan["days"]:
+        if x["date"] < plan["start"] or x.get("kind") in FIXED_KINDS or x["date"] in covered:
+            continue
+        if mods and sorted(r["module"] for r in x.get("reading", [])) == mods:
+            return x["date"]
+    return None
 
 
 # Words in the reading (Lesson 1's calculator setup not counted): (target low, target high,
@@ -1041,6 +1201,8 @@ def record_progress(facts, wb, date):
         "modules": {k: {"state": m["state"], "items": m["items"], "done": m["done"] + m["needs_review"]}
                     for k, m in sorted(facts["_modules_all"].items()) if m["state"] != "not_started"},
         "sessions": [{"date": s["date"], "status": s["status"]} for s in facts["_sessions_all"] if s["status"]],
+        # dates of the rows that showed work (Done, a score or hours) when this lesson was recorded
+        "rows_studied": facts["_studied_rows"],
     }
     save(PROGRESS, progress)
 
@@ -1061,6 +1223,7 @@ def cmd_finish(a):
         print(note)
     rec = load(a.record)
     probs = check_report.problems(a.page) + lesson_problems(a.page, date, plan) + record_problems(rec, date, day)
+    probs += plan_item_problems(rec, date, plan)
     if rec:
         probs += reference_problems(a.page, cited_keys(rec))
     raw = open(a.page, encoding="utf-8").read()
@@ -1133,6 +1296,10 @@ def cmd_finish(a):
     ls = [x for x in lessons.get("lessons", []) if x.get("date") != date]
     rec["path"] = meta["path"]
     rec["published"] = now_utc
+    if plan and "plan_item" not in rec:
+        rec["plan_item"] = derive_plan_item(plan, rec, date, facts)
+    if facts is not None:
+        rec["row_logged_ahead"] = date in facts["_studied_rows"]
     ls.append(rec)
     lessons["lessons"] = sorted(ls, key=lambda x: x["date"])
     save(LESSONS, lessons)
