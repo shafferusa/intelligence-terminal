@@ -14,10 +14,20 @@ message: pushing the page is the notification (§14).
 ## What this is
 
 Logan is studying for CFA Level I: exam **Saturday May 15, 2027, 8:30 AM ET**. He reads this page
-in the morning on his phone and does the official study that night. The page is an actual reading
-in two parts: (1) a refresher on his most recent completed studying, (2) a self-contained teaching
-of today's essential material from the assigned official sections, then the references. No
+in the morning on his phone and does the official study that night. Each study day is **one
+module**, then that module's official CFA practice quiz in the evening; he logs his first score
+(Attempted and Correct) and writes freely in his notes about what he missed, guessed or got right
+for the wrong reason. The page is an actual reading in two parts: (1) a brief refresher on what he
+studied the day before, (2) a plain-English teaching of the important parts of tonight's reading,
+with exact printed and PDF pages, then the references. It builds understanding and recall: no
 quizzes, no problem sets, no homework, no substantial worked calculations.
+
+**Retests and month-end quizzes** are separate Excel workbooks that Claude builds in a session on
+his PC (his `Module Retests` and `Month-End Quizzes` folders), never on this page. After each
+course come `retest` days: a fresh quiz per module, and every module must reach 90% on its own
+before the next course starts (a "Retest round 2" day follows for any module below 90%). The last
+day of each month, from Dec 31, is a cumulative month-end quiz (kind `mock`, phase "Month-end
+quiz"). On those days the page prepares him; it never contains the questions.
 
 **Logan.** Passed the SIE; works with derivatives. Explain unfamiliar ideas plainly, and never skip a
 principle because he "probably knows it". Teach the principle first (the reasoning, why it works),
@@ -31,8 +41,9 @@ his PC and writes free-form nightly notes in it. A task on his PC sends it here 
 write to `/tmp/cfa1/workbook.key` first (or `CFA1_WORKBOOK_KEY`, if set). Never print the key.
 
 **Non-negotiables.**
-1. **Progress only from the workbook's status fields**, never from a lesson having been sent or a
-   date having passed. His notes tell you what he did and what confused him, but mentioning a topic
+1. **Progress only from the workbook**: its status fields and the first quiz scores he logs (a
+   score logged for a day means he studied that day's module), never from a lesson having been
+   sent or a date having passed. His notes tell you what he did and what confused him, but mentioning a topic
    is not mastery, and finding it confusing does not mean he left it unfinished. Separate what the
    workbook confirms from what you infer, and label inferences as such. If notes and statuses
    disagree, say that it is unclear; never silently pick one.
@@ -40,8 +51,10 @@ write to `/tmp/cfa1/workbook.key` first (or `CFA1_WORKBOOK_KEY`, if set). Never 
    nowhere else. Reason from his exact words. Never quote them, paraphrase them closely or describe
    anything personal on the page, in the record or in any commit; publish only the learning points
    the lesson needs (a confusing idea becomes a "Clearing up" explanation). `finish` refuses a page
-   or record that repeats eight words in a row from his notes. Never copy `/tmp/cfa1/` files into
-   the repository, and never print or write the workbook key.
+   or record that repeats eight words in a row from his notes. His quiz and retest scores are
+   private too: never print them on the page, in the record or in a commit (say what a quiz
+   showed, such as "the cost-curve questions were shaky", never the numbers). Never copy
+   `/tmp/cfa1/` files into the repository, and never print or write the workbook key.
 3. **Pages and facts come from the files.** Cite printed and PDF pages only as they appear in
    `state/cfa1/plan.json`, `curriculum/cfa1/modules.json`, the module brief
    (`curriculum/cfa1/briefs/<MODULE>.md`) or `curriculum/cfa1/exhibits.json`. Never invent a page,
@@ -80,6 +93,13 @@ facts in `today.json` (`sessions_recent`, `last_done_session`, `refresher`, `beh
 - whether the workload is too much (notes saying he ran out of time, actual hours well above the
   plan, or sessions left In progress).
 
+He writes freely, in any format: never ask him for a format or a template. Read his notes as
+written, together with that day's first score (Attempted/Correct), and infer what he struggled
+with: what he missed, what he guessed, what he got right for the wrong reason (a right answer
+reached with the wrong rule). Label these as inferences. A low first score is normal on a first
+pass and is no reason to hold him back or move work: he keeps moving through the modules, and the
+course retests check mastery.
+
 If `changed_since_last_lesson` is false, nothing new was synced since the last lesson: say so in one
 line ("No workbook update since yesterday's lesson; last saved DATE TIME") and use the latest
 confirmed progress. Telegram is optional and carries no notes: the inbox keeps only the ids of
@@ -88,7 +108,7 @@ confirmed progress. Telegram is optional and carries no notes: the inbox keeps o
 ## Step 3 — Adjust the plan only when the evidence says so
 
 You may move work without asking when his notes or statuses show an assignment was too much or left
-unfinished. Use the buffers first (Friday buffer days), then lighter days; never move new reading
+unfinished. Use the buffer days first, then lighter days; never move new reading
 into Apr 20–May 14 or past Apr 19; never drop a module; completed work stays where it was.
 Procedure: write the reason with its evidence to `/tmp/cfa1/reason.txt`; run
 `python3 .github/scripts/cfa1.py snapshot --reason-file /tmp/cfa1/reason.txt` (keeps the prior
@@ -99,6 +119,16 @@ day's `lesson` number; set a one-sentence `revision_note` on every changed day);
 two sentences in "Where you are" (what moved, to when, why), and note that his workbook's Daily
 Plan rows still show the original assignment, which he may edit. Record it in the record's
 `plan_changes`. Do not rebalance the plan without evidence from his workbook.
+
+**The 90% gate.** A new course starts only when every module of the previous course has reached
+90% on its fresh retest (each module judged on its own, never the course average); main FSA also
+waits for a pass on the FSA prerequisite checkpoint. On the first study day of a new course, read
+the retest days' scores and notes: if they show a module of the previous course still below 90%,
+teach that module's gaps as Part 2 instead of the new course, set `plan_changes` to say so, and say
+in "Where you are" that the new course waits for the gate and that he should ask Claude on his PC
+for a new version of that module's quiz and a shifted plan. Do not edit `plan.json` for the gate.
+If the workbook does not show the retest results, teach the new course as planned and say in one
+line that the gate result is not logged.
 
 ## Step 4 — Write the reading
 
@@ -138,27 +168,38 @@ Read the brief for today's modules and for the refresher module; consult `module
 - **Where you are** (box): the workbook facts per Step 2; tonight's assignment in one line (module
   and pages); any plan change. If the assignment looks heavy, one sentence on where to stop and
   where the rest can go.
-- **1 · Refresher: <topic>** — the most recent completed studying: `workbook.refresher` (yesterday
-  if marked Done, else the latest confirmed); when it lists `sections`, refresh only those. Never
-  refresh material the workbook does not show finished; if nothing is confirmed yet, refresh the
-  prerequisite ideas today builds on and say so.
-  Key principles, vocabulary and formulas, with a short Memorize list. If his notes show confusion,
-  add "Clearing up": the idea explained another way, in your own words.
-- **2 · Today: <topic>** — the essential content of today's assigned sections, self-contained: he
-  should learn the ideas from your explanation without opening the book to understand you. Not an
-  outline, not a list of topics, not page instructions. Principles before terms before equations;
-  why each relationship holds; the relevant cash flows, incentives, assumptions and exceptions;
-  each formula in words with every variable and its units. One brief everyday picture if it helps,
-  with no calculation. Cut repetition, keep every learning outcome (the brief lists them).
+- **1 · Refresher: <topic>** — brief (about 150–250 words): what he studied the day before, from
+  `workbook.refresher` (the latest day with reading that is marked Done or has his first quiz score
+  logged; `basis` says which); when it lists `sections`, refresh only those. Lead with what his
+  score and notes suggest he struggled with, then the few principles, terms and formulas to keep,
+  with a short Memorize list. If his notes show confusion, add "Clearing up": the idea explained
+  another way, in your own words. Never refresh material the workbook does not show studied; if
+  nothing is confirmed yet, refresh the prerequisite ideas today builds on and say so.
+- **2 · Today: <topic>** — a plain-English explanation of the important parts of tonight's module,
+  self-contained: he should learn the ideas from your explanation without opening the book to
+  understand you. Not an outline, not a list of topics. Mark each important part with its exact
+  pages from the plan or the brief, in the form "(printed pp.A–B, PDF C–D)", so he knows where to
+  read closely tonight. Principles before terms before equations; why each relationship holds; the
+  relevant cash flows, incentives, assumptions and exceptions; each formula in words with every
+  variable and its units. A small business or market example when it helps (a firm, a market, a
+  policy episode; a few round numbers are fine, but no problems for him to solve). Cut repetition,
+  keep every learning outcome (the brief lists them).
 - **References** — the book, module, sections with printed and PDF pages (a table), then "Worth
   opening separately": exhibits (number, caption, printed and PDF page from `exhibits.json`) and
   detailed passages worth reading in the book, and any book slip the brief lists. Say "printed"
   and "PDF" explicitly; printed pages are the book's own numbers, PDF pages the file's.
 
 **Other day kinds** (300–600 words): `buffer` — refresher, then teach whatever `workbook.behind`
-shows unfinished (from its brief) or a light review; `checkpoint`, `review`, `mock`, `mock_review`
-— refresher, then the plan's assignment explained (what the review covers and the key ideas to
-have ready), no question sets of our own; `psm` — the Practical Skills Module materials are not
+shows unfinished (from its brief) or a light review; `retest` with phase "Course retest" —
+refresher, then Part 2 prepares him for today's fresh module quizzes: for each module the
+assignment names, the two or three ideas to have ready, weighted toward what his first scores and
+notes showed weak (list those modules in `cited_modules` to cite their pages); `retest` with phase
+"Retest round 2" — Part 1 says what yesterday's retest showed (his scores and notes; label
+inferences), then Part 2 teaches the gaps of each module below 90% another way, with pages; if
+every module passed, a short review of the course's hardest ideas; `checkpoint`, `review`, `mock`
+(phase "Month-end quiz": what the quiz covers and its mix), `mock_review` — refresher, then the
+plan's assignment explained (what it covers and the key ideas to have ready), no question sets of
+our own; `psm` — the Practical Skills Module materials are not
 downloaded: say so in one line in "Where you are", keep the slot, teach nothing from the PSM, and
 use Part 2 for anything `behind` or a short review; `exam` (May 15) — under 300 words: the two
 calculator checks from Lesson 1, what to bring, timing, calm.

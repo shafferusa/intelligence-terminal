@@ -303,6 +303,20 @@ something similar for me"*); its files stay as they are.
 - **Writes:** `site/reports/`, `site/reports/index.json`, `state/cfa1/`, `state/last-run.json` and
   the run log, one commit per run, like every routine. `state/cfa1/inbox.jsonl` is written only by
   the `sie-inbox` Action, and `state/cfa1/workbook.enc` only by the sync task on Logan's PC.
+- **Revised 2026-11-29 (Logan's request, plan v11; supersedes the bullets above where they
+  differ).** Each study day is one module, then its official CFA practice quiz that evening; he
+  logs the first score (Attempted/Correct) and writes freely in his notes what he missed, guessed
+  or got right for the wrong reason, in any format. The morning reading: a brief refresher on what
+  he studied the day before (the latest day marked Done or with a first score logged), inferring
+  from his notes and score what he struggled with; then a plain-English teaching of the important
+  parts of tonight's module with exact printed and PDF pages, and a small business or market
+  example when it helps. No quiz in the lesson. After each course come `retest` days: a fresh
+  CFA-style quiz per module (new scenarios, never the official questions), built by Claude in a
+  session on his PC; every module must reach 90% on its own before the next course starts, with a
+  "Retest round 2" day for re-teaching and a new version. On the last calendar day of each month
+  from 2026-12-31, a cumulative month-end Excel quiz (a Quiz sheet, and an Answers & Review sheet
+  hidden until he finishes), separate from the 90% gate. The quiz files live in his PC's CFA
+  folder, never in this repository.
 
 ## 1. Mission
 

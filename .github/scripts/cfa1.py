@@ -271,6 +271,18 @@ def workbook_facts(wb, plan, date, mindex):
     past = [s for s in sessions if s["date"] < date]
     done_sessions = [s for s in past if s["status"] == "Done"]
     last_done = done_sessions[-1] if done_sessions else None
+
+    def logged(s):
+        """He logged a first quiz score for the day: the day's module was studied."""
+        n = s.get("attempted")
+        return isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0
+
+    def studied(s):
+        return s["status"] == "Done" or logged(s)
+    # The refresher is the latest day with planned reading that he studied (marked Done or a score
+    # logged); retest, quiz and buffer days carry no reading and are skipped.
+    studied_days = [s for s in past if s["plan_modules"] and studied(s)]
+    last_studied = studied_days[-1] if studied_days else None
     # A module split over several days (plan les_ids) is judged day by day: the items planned for
     # that day, not the whole module. Kept checklist rows include every row with a status.
     lc_rows = lc.get("rows") or []
@@ -290,7 +302,12 @@ def workbook_facts(wb, plan, date, mindex):
                                                            s["status"] or "empty"))
         if isinstance(s.get("accuracy"), str) and s["accuracy"] in ("Check inputs", "Add correct"):
             flags.append("%s: the Accuracy cell says %r (Attempted and Correct do not fit)" % (s["date"], s["accuracy"]))
-        ids = set((by_date.get(s["date"]) or {}).get("les_ids") or [])
+        ids = set()
+        for x in (by_date.get(s["date"]) or {}).get("les_ids") or []:
+            try:
+                ids.add(int(x))
+            except (TypeError, ValueError):
+                pass   # "book-pp-..." anchors are book pages with no checklist row
         if by_ids and ids and s["plan_modules"]:
             n = len(ids & done_ids)
             mods = ", ".join(s["plan_modules"])
@@ -300,7 +317,7 @@ def workbook_facts(wb, plan, date, mindex):
             elif s["status"] != "Done" and n == len(ids):
                 flags.append("%s: the Lesson Checklist has that day's items (%s) complete, but the session status "
                              "is %s" % (s["date"], mods, s["status"] or "empty"))
-            if s["status"] != "Done" and n < len(ids) and (d(date) - d(s["date"])).days <= 21:
+            if not studied(s) and n < len(ids) and (d(date) - d(s["date"])).days <= 21:
                 for k in s["plan_modules"]:
                     behind.append({"date": s["date"], "module": k, "session": s["status"] or "empty",
                                    "checklist": "%d of that day's %d items done" % (n, len(ids))})
@@ -315,16 +332,19 @@ def workbook_facts(wb, plan, date, mindex):
             elif s["status"] != "Done" and m["state"] == "done":
                 flags.append("%s: the Lesson Checklist has %s complete, but the session status is %s"
                              % (s["date"], k, s["status"] or "empty"))
-            if s["status"] != "Done" and m["state"] != "done" and (d(date) - d(s["date"])).days <= 21:
+            if not studied(s) and m["state"] != "done" and (d(date) - d(s["date"])).days <= 21:
                 behind.append({"date": s["date"], "module": k, "session": s["status"] or "empty",
                                "checklist": "%d of %d done" % (m["done"] + m["needs_review"], m["items"])})
     refresher = None
-    if last_done:
-        refresher = {"basis": "session marked Done on %s" % last_done["date"], "date": last_done["date"],
-                     "modules": last_done["plan_modules"],
+    if last_studied:
+        ls = last_studied
+        basis = ("session marked Done on %s" % ls["date"] if ls["status"] == "Done" else
+                 "first quiz score logged on %s (session status %s)" % (ls["date"], ls["status"] or "empty"))
+        refresher = {"basis": basis, "date": ls["date"], "modules": ls["plan_modules"],
+                     "score": {"attempted": ls.get("attempted"), "correct": ls.get("correct")},
                      # the sections that day covered: only part of a module when the plan split it
                      "sections": {r["module"]: [x.get("title") for x in r.get("sections", [])]
-                                  for r in (by_date.get(last_done["date"]) or {}).get("reading", [])}}
+                                  for r in (by_date.get(ls["date"]) or {}).get("reading", [])}}
     else:
         done_mods = sorted(((m["completed"] or [""])[-1], k) for k, m in modules.items() if m["state"] == "done")
         if done_mods:
