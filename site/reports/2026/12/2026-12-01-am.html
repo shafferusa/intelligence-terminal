@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Morning Brief — Tue, Dec 1, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+{
+  "date": "2026-12-01",
+  "slot": "am",
+  "title": "Morning Brief — Tue, Dec 1, 2026",
+  "path": "reports/2026/12/2026-12-01-am.html",
+  "summary": "U.S. futures rose about 0.7% into December after Korea's November chip exports nearly quadrupled to a record $63 billion and euro-area inflation fell more than expected to 3.7%, as Jensen Huang faces closed-door House questioning, Senate Democrats choose their leader and ISM manufacturing and Marvell's results test the rebound.",
+  "headlines": [
+    "S&P futures +0.66%, Nasdaq-100 +0.94%; Korea chip exports +265% to record $63B",
+    "Euro-area inflation 3.7% (forecast 3.8-3.9%); ECB Dec 17 rise still priced",
+    "Huang's closed-door House session; ISM at 10 AM, Marvell after the close"
+  ],
+  "reading_minutes": 28,
+  "generated_at": "2026-12-01T06:45:21-05:00",
+  "timezone": "America/New_York"
+}
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="am">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Morning Edition</p>
+      <h1>Korea&rsquo;s chip exports nearly quadruple and euro inflation cools as futures rise into December</h1>
+      <p class="paper-dateline">
+        Tuesday, December 1, 2026 <span class="sep">&middot;</span> 28 min read
+      </p>
+      <p class="paper-standfirst">
+        U.S. futures are up about two-thirds of a percent on the first day of December after Korea reported chip exports of $63 billion in November, nearly four times a year ago, and euro-area inflation fell more than expected to 3.7%, while Jensen Huang faces six hours of closed-door questions in the House, Senate Democrats pick their leader, and ISM manufacturing and job openings land at 10 AM.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>The tape.</b> At 6:27 AM, S&amp;P 500 futures were 0.66% above Monday&rsquo;s settlement at 7,399.25 and Nasdaq-100 futures 0.94% higher. The VIX was 20.44, down from 21.96 at Monday&rsquo;s close. Monday&rsquo;s close: S&amp;P 500 7,344.73, Nasdaq 24,479.21.</li>
+          <li><b>The AI-hardware signal.</b> South Korea&rsquo;s exports doubled from a year earlier to a record $121.6 billion in November; chip exports rose 265% to $63.0 billion, more than half the total. The Kospi rose as much as 3.3% before closing up 1.2%.</li>
+          <li><b>Rates and central banks.</b> Euro-area inflation fell to 3.7% in November from 4.0%, below forecasts of 3.8&ndash;3.9%, and core to 2.4%; an ECB rise on December 17 is still priced. The U.S. 2-year yield was 4.74% and the 10-year 4.93% at Monday&rsquo;s official close. The Fed is in its quiet period before December 9.</li>
+          <li><b>Biggest risk.</b> The rebound still leans on chips. Huang&rsquo;s closed-door House session today and his public Senate hearing on Thursday, then Friday&rsquo;s payrolls, are the tests. The high-yield spread, 3.68 points, has only just begun to narrow.</li>
+          <li><b>What to watch.</b> ISM manufacturing and October job openings at 10 AM; AWS chief Matt Garman&rsquo;s keynote at 11:30; Marvell, CrowdStrike, Okta and MongoDB after the close.</li>
+          <li><b>Beyond markets.</b> Senate Democrats vote by secret ballot between Chuck Schumer and Chris Van Hollen this morning, ten days before government funding runs out. Israel&rsquo;s unity talks have collapsed. At home, a calm, partly sunny day with a high near 44&deg;.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Korea&rsquo;s chip exports nearly quadruple, and futures extend the rebound into December</h3>
+          <p class="story-deck">The strongest hard evidence yet that AI hardware demand survived November&rsquo;s sell-off arrived overnight; Asia took it calmly, Europe and U.S. futures more warmly.</p>
+          <div class="story-body">
+            <p>South Korea&rsquo;s exports rose 100.2% from a year earlier to a record $121.64 billion in November, government data showed. Semiconductor exports rose 264.9% to a record $62.98 billion, more than half of all exports (CNBC; Business Recorder, citing the trade ministry). The first 20 days had pointed this way, up 101.5%, but the full month confirms it. These are nominal dollar values: memory prices have risen steeply this year, so part of the jump is price rather than volume, and the data do not separate the two.</p>
+            <p>The market took profits rather than chasing. The Kospi rose as much as 3.3% before closing up 1.21% at 5,284.58, a fourth straight gain, with SK Hynix up 6.5% and Samsung 3.1%, though more Korean stocks fell than rose (Yahoo Finance; Business Recorder). Japan&rsquo;s Nikkei added 0.47% to 60,355.85, another record close, and Taiwan&rsquo;s Taiex 1.02% to 41,540.04. China lagged: the Shanghai Composite fell 0.58% and the Hang Seng 0.44% (Yahoo Finance; one regional summary gives Taiwan a larger gain).</p>
+            <p>At 6:27 AM, S&amp;P 500 futures were at 7,399.25, up 0.66% from Monday&rsquo;s settlement, Nasdaq-100 futures at 27,356.25, up 0.94%, Dow futures up 0.25% and Russell 2000 futures up 0.53% (Yahoo Finance, delayed). Earlier reports put the gains nearer 0.3%, so futures have firmed through the European morning. Europe was up 0.4&ndash;0.8% at 6:23 AM, with the DAX up 0.79%. Futures are not a guaranteed open.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              November&rsquo;s sell-off was a bet that AI chip spending had peaked. Korea&rsquo;s numbers say orders kept arriving through the month. That supports Micron, SK Hynix, Samsung and the equipment makers; it says nothing about whether Nvidia&rsquo;s own sales are hurt by the export-control investigation, which is this week&rsquo;s other question.
+            </div>
+          </div>
+          <p class="story-sourceline">Korea trade ministry data via CNBC and Business Recorder &middot; Yahoo Finance (index closes; futures, delayed) &middot; regional market summaries. News read through search summaries.</p>
+        </article>
+
+        <article class="story">
+          <h3>Euro-area inflation falls to 3.7%, below forecasts, but a December ECB rise is still expected</h3>
+          <p class="story-deck">Core inflation eased to 2.4%; markets kept pricing a third rise this year on December 17 and trimmed what comes after.</p>
+          <div class="story-body">
+            <p>Eurostat&rsquo;s flash estimate put annual inflation in the euro area at 3.7% in November, down from 4.0% in October and below forecasts of 3.8&ndash;3.9%. Core inflation, excluding energy, food, alcohol and tobacco, fell to 2.4% from 2.6% (as reported by Reuters-carrying outlets and Pound Sterling Live; we did not open the Eurostat release). It follows lower-than-expected readings last week in France and Spain and Monday&rsquo;s 2.6% in Germany. Money markets had priced a quarter-point rise on December 17 at 96&ndash;98% beforehand and still price one; the bank has already raised from 2% to 2.5% this year. UniCredit&rsquo;s Marco Valli said the decline is &ldquo;unlikely to mark the beginning of a disinflationary trend.&rdquo;</p>
+            <p>The euro was at $1.0921 at 6:38 AM, little changed (Yahoo Finance, delayed). Inflation is a rate of change: a fall from 4.0% to 3.7% means prices are rising more slowly, not falling, and 3.7% is still nearly twice the ECB&rsquo;s 2% target.</p>
+          </div>
+          <p class="story-sourceline">Eurostat flash estimate as reported (WHTC/Reuters, Global Banking and Finance, Pound Sterling Live) &middot; Yahoo Finance (FX, delayed).</p>
+        </article>
+
+        <article class="story">
+          <h3>Jensen Huang sits for six hours of closed-door questions in the House</h3>
+          <p class="story-deck">The House Intelligence Committee was dropped from the session at the last minute; Nvidia&rsquo;s general counsel follows on Wednesday and Huang testifies in public on Thursday.</p>
+          <div class="story-body">
+            <p>Huang is due at 9 AM for a transcribed interview with the House Foreign Affairs Committee and the Select Committee on China, attended only by the chairs, ranking members and one lawyer from each panel, and expected to run up to six hours (NPR, ABC Australia, Euronews). Lawmakers are expected to ask how Nvidia complied with export-control law and what sensitive information Huang may have shared with a woman alleged in press reports to be a Chinese intelligence asset; China calls that allegation &ldquo;purely unsubstantiated.&rdquo; Huang resigned as chief executive over the reports and was reinstated 11 days later. No transcript is expected today. House Democratic leader Hakeem Jeffries accused Republicans of shielding Huang by holding the session in private; a Republican spokesperson said the change was made &ldquo;to allow for the best use of the limited time.&rdquo;</p>
+            <p>On Monday Nvidia announced chip-location tracking for some overseas cloud customers and a new chief compliance officer. Its shares rose 1.4% to $152.55, still about 25% lower than a month ago.</p>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              Tim Teter, Nvidia&rsquo;s general counsel, faces the same panels on Wednesday; Huang appears before Senate Banking on Thursday at 10 AM. Democrats take control of both chambers in January and have promised more inquiries.
+            </div>
+          </div>
+          <p class="story-sourceline">NPR (KUNR) &middot; ABC Australia &middot; Euronews &middot; RT&Eacute; &middot; NBC News &middot; Yahoo Finance (close).</p>
+        </article>
+
+        <article class="story">
+          <h3>Marvell reports tonight, the first big test of custom AI-chip demand since the sell-off</h3>
+          <p class="story-deck">Forecasts call for revenue up about 52% to $3.15&ndash;3.22 billion; CrowdStrike, Okta, MongoDB and NetApp also report after the close.</p>
+          <div class="story-body">
+            <p>Analysts expect Marvell to report adjusted earnings of $1.10&ndash;1.11 a share on revenue of $3.15&ndash;3.22 billion for its fiscal third quarter (Finnhub, TipRanks, FXStreet). Oppenheimer says the custom-chip business is tracking above $2 billion this year, with Amazon&rsquo;s Trainium and Microsoft&rsquo;s Maia programmes on schedule; Susquehanna cut its price target over the timing of custom-chip ramps. Options imply a move of about 16% either way. The stock is 56% below its 52-week high after its $115 billion all-stock agreement to buy Lumentum on November 2, which the companies expect to close in the first half of 2028.</p>
+            <p>CrowdStrike reports its first quarter since agreeing to buy Zscaler (forecast 32 cents a share on $1.56 billion); its shares rose 8.3% on Monday in a cybersecurity rally whose cause is disputed (see Business &amp; Earnings).</p>
+          </div>
+          <p class="story-sourceline">Finnhub estimates &middot; TipRanks, FXStreet, TradingKey previews &middot; Lumentum 8-K as reported &middot; Yahoo Finance (closes).</p>
+        </article>
+
+        <article class="story">
+          <h3>Senate Democrats choose between Schumer and Van Hollen this morning</h3>
+          <p class="story-deck">The first contested race for the post in decades; the winner leads a new 56-seat majority in January and negotiates a funding deal now.</p>
+          <div class="story-body">
+            <p>Democratic senators and senators-elect vote by secret ballot behind closed doors; the winner needs 28 votes. Public counts favour Schumer, leader since 2017, by 16&ndash;6 to 18&ndash;8; Van Hollen, who has campaigned on a more populist agenda and on ending the filibuster, has been endorsed by senators-elect Abdul El-Sayed, Peggy Flanagan and Troy Jackson, while returning Ohio senator Sherrod Brown backs Schumer (Washington Post, CBS, ABC). Majority Leader John Thune says he wants to sit down with whoever wins to settle a stopgap funding bill, with text needed by the weekend (Punchbowl, as reported).</p>
+          </div>
+          <p class="story-sourceline">Washington Post &middot; CBS News &middot; ABC News &middot; Punchbowl News (as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>We wrongly cast doubt on CrowdStrike&rsquo;s Zscaler deal last night</h3>
+          <p class="story-deck">The $43.9 billion all-stock agreement was announced by both companies on November 23 and reported in this paper at the time.</p>
+          <div class="story-body">
+            <p>Monday&rsquo;s Closing Brief said one outlet had reported &ldquo;a CrowdStrike deal for Zscaler that no one else carries.&rdquo; That was wrong. CrowdStrike agreed on November 23 to buy Zscaler for 1.135 CrowdStrike shares per Zscaler share, about $43.9 billion, in a deal both boards approved and both companies announced, with an 8-K filed (CrowdStrike and Zscaler releases, TechCrunch). At Monday&rsquo;s closes the offer is worth about $267 a Zscaler share. The deal needs regulatory approval; one analysis expects it to close between August 2027 and January 2028. The same edition said most stocks slipped on Monday; the full-market file published overnight shows 2,951 advancers and 2,674 decliners, so it was the equal-weight S&amp;P 500, not the market as a whole, that fell.</p>
+          </div>
+          <p class="story-sourceline">CrowdStrike and Zscaler press releases &middot; SEC 8-K exhibit as indexed &middot; TechCrunch &middot; Massive whole-market file (breadth). See Corrections.</p>
+        </article>
+
+        <article class="story">
+          <h3>Cyber Monday heads for a record above $15 billion</h3>
+          <p class="story-deck">Adobe&rsquo;s raised forecast was $15.2&ndash;15.6 billion; the final count is due today.</p>
+          <div class="story-body">
+            <p>By 5 PM Monday, U.S. shoppers had spent $8.7 billion online, up 8.7% from a year earlier, and Adobe raised its full-day forecast to $15.2&ndash;15.6 billion from $15.1 billion, which would be the first day above $15 billion and beat Black Friday&rsquo;s record $13.1 billion (Adobe Analytics as reported). Buy-now-pay-later was forecast at $1.09 billion. These are nominal sums; with consumer prices up 3.8% a year on the PCE measure, real growth is roughly 3&ndash;6%. Read-through: Amazon, Walmart, Shopify and the card networks, and the case that U.S. consumers are still spending as the Fed raises rates.</p>
+          </div>
+          <p class="story-sourceline">Adobe Analytics as reported by the Boston Globe, Yahoo Finance and others.</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin rebounds above $61,000</h3>
+          <p class="story-deck">Up 2.7% in 24 hours after its worst month since 2018, along with ether and solana.</p>
+          <div class="story-body">
+            <p>At about 6:40 AM, bitcoin was $61,227 on CoinGecko&rsquo;s aggregate, up 2.74% in 24 hours; ether was $1,709.59 (+2.9%) and solana $73.67 (+3.3%). The crypto market is worth about $2.09 trillion, with bitcoin 58.8% of it. Bitcoin is still more than a third below its 52-week high; the Grayscale Bitcoin Mini Trust closed Monday 1.8% above its 52-week low. We found no specific catalyst; the bounce came alongside the rise in equity futures.</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (live aggregate) &middot; Yahoo Finance (fund close).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-overnight">
+      <h2 id="s-overnight">Overnight &amp; Since the Close</h2>
+      <div class="story-body">
+        <p><b>Since Monday&rsquo;s close.</b> Three releases came out overnight: Korea&rsquo;s trade figures, euro-area inflation and the whole-market breadth file for Monday. Monday&rsquo;s session was broader than the equal-weight fund suggested: 2,951 U.S. stocks rose and 2,674 fell, on 10.7 billion shares of rising volume against 8.5 billion falling. The share of stocks above their 50-day average, though, slipped to 36.1% from 38.6%. After the close, Rubrik beat forecasts and raised its outlook but fell about 8% in late trading. China&rsquo;s Caixin manufacturing index was due overnight; we did not find the figure (October 52.0).</p>
+        <p><b>Asia and Europe.</b> Korea and Taiwan rose on the export figures, Japan edged to another record, and China and Hong Kong slipped. Europe opened higher: at 6:23 AM the Euro Stoxx 50 was up 0.65%, the DAX 0.79%, the CAC 0.58%, Spain&rsquo;s IBEX 0.52% and the FTSE 100 0.37% (Yahoo Finance, delayed). Japan&rsquo;s 10-year government bond yield rose to about 2.67% as markets weighed Governor Ueda&rsquo;s remarks; a December rise to 1.5% is priced at about 75% after he said his speech was not a signal (Fixed Income News Australia, as reported).</p>
+        <p><b>Rates, currencies and commodities.</b> Treasury cash markets reopen from Monday&rsquo;s official curve, with the 2-year at 4.74% and the 10-year at 4.93%. The dollar index was 104.20 at 6:28 AM, down 0.19% from Monday&rsquo;s 20-month high of 104.59. WTI crude was $83.43, up 1.3%; gold futures $3,690, up 0.7%; silver up 3.6% and copper up 3.2%. Bitcoin is back above $61,000.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-open">
+      <h2 id="s-open">Before the Open</h2>
+      <div class="story-body">
+        <p><b>Futures and what they price.</b> At 6:27 AM, S&amp;P 500 futures were at 7,399.25 (+0.66%), Nasdaq-100 futures 27,356.25 (+0.94%), Dow futures 50,978 (+0.25%) and Russell 2000 futures 2,768.1 (+0.53%), all against Monday&rsquo;s settlements (Yahoo Finance, delayed). They price a third day of technology-led gains, now with the Korean export data behind them, and a small-cap gain roughly in line with the S&amp;P rather than ahead of it. A cash open near these levels would put the S&amp;P about 0.7% above Monday&rsquo;s close of 7,344.73 and still 3% below its 50-day average. Futures are not a guaranteed open, and the 10 AM data can move them.</p>
+        <p><b>The Treasury curve.</b> Monday&rsquo;s official par curve: 3-month 4.32%, 2-year 4.74%, 5-year 4.76%, 10-year 4.93%, 30-year 5.31%. The 2-to-10-year spread narrowed to 19 basis points from 25 on Friday; 3-month to 10-year is 61 and 5-to-30-year 55. With the Fed&rsquo;s target at 3.75&ndash;4.00% and a rise to 4.00&ndash;4.25% priced for December 9, the 2-year at 4.74% implies further rises in 2027. The 10-year breakeven inflation rate was 2.15% on Monday and the real yield 2.79% on Friday (FRED): most of the 10-year yield is real return.</p>
+        <p><b>The dollar, volatility and credit.</b> The dollar index slipped to 104.20 from a 20-month high, helped by a firmer euro after the inflation data; the yen was near 159.8 to the dollar, close to levels where Japan has intervened before. The VIX was 20.44 at 6:23 AM. Monday&rsquo;s closes had the 9-day VIX at 22.89 and the 3-month at 22.63, above the 30-day&rsquo;s 21.96: a mild inversion that says traders still pay more for protection over the next nine days, which hold ISM, Huang&rsquo;s hearings and payrolls. The high-yield spread (ICE BofA) was 3.68 points on Friday, down from 3.77; Monday&rsquo;s reading is not yet published.</p>
+        <p><b>Oil, gold and bitcoin.</b> WTI $83.43; Brent&rsquo;s February contract about $89.4. Gold futures $3,690, about a third below their 52-week high of $5,586. Bitcoin $61,227.</p>
+        <p><b>The most fragile assumption.</b> The tape assumes the Korean data settle the question of AI demand. They show that memory and chip orders held up, at rising prices; they do not show whether Nvidia&rsquo;s sales are damaged by the export-control inquiries, or whether the economy can absorb a Fed still raising rates. It would be invalidated by a damaging account of Huang&rsquo;s House session or Thursday&rsquo;s hearing, by a soft Marvell outlook tonight, or by an ISM prices index well above forecasts that pulls more 2027 rises into the 2-year yield.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><b>Today.</b> At 10 AM: the ISM manufacturing index for November, forecast at 55.0&ndash;55.2 after 55.5, with prices paid near 71&ndash;72 after 75.2; job openings for October, forecast at 7.3&ndash;7.46 million after 7.52 million; and construction spending. Monday&rsquo;s Chicago PMI rose to 57.4 with backlogs up sharply but new orders down about 10 points, which argues for a firm headline and a softer orders component today. A prices-paid reading near 70 would still mean most manufacturers are paying more, only fewer of them than in October.</p>
+        <p><b>Where the data stand.</b> The latest official figures on FRED: unemployment 4.1% in October; payrolls up 165,000 in October; initial jobless claims 189,000 in the week to November 21. Consumer prices rose 0.35% in October and core prices 0.30%; those are monthly rates of change, roughly 4.3% and 3.6% annualised. The Fed is raising rates because inflation is running well above target with unemployment low.</p>
+        <p><b>The Fed.</b> In its quiet period until December 10; the meeting is December 8&ndash;9 and a quarter-point rise to 4.00&ndash;4.25% is priced near certainty. The Fed&rsquo;s press feed has nothing new since November 25. Friday&rsquo;s November payrolls report (forecast near 90,000, unemployment 4.1%) is the last big input; ADP comes Wednesday and ISM services and jobless claims Thursday.</p>
+        <p><b>Treasury.</b> Treasury auctions $90 billion of 6-week bills today and announces this week&rsquo;s 4-, 8- and 17-week bill sales. On Thursday it announces the 3-year note and the 10- and 30-year reopenings that auction next week and settle December 15 (TreasuryDirect). Monday&rsquo;s 13- and 26-week bills cleared at 4.220% and 4.370%. SOFR was 3.98% on Friday. Government funding runs out after December 11; a lapse would delay federal statistics.</p>
+        <p><b>Global central banks.</b> ECB: a rise on December 17 is still expected after today&rsquo;s softer inflation. Bank of Japan: December 18, a rise to 1.5% priced at about 75%. Reserve Bank of Australia decides on December 8 (Eastern time, the evening of the 7th), the Bank of Canada on December 9 and the Reserve Bank of India on Friday.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><b>The cyber rally.</b> Monday&rsquo;s 8&ndash;12% gains in Cloudflare, Palo Alto, Zscaler and CrowdStrike remain without a confirmed cause. Several outlets tie them to a viral social-media claim that an AI lab had broken RSA-2048 encryption, which no one has substantiated; Reuters, citing three people, reports that Anthropic plans an announcement on the security of post-quantum encryption that is unrelated to RSA-2048 (as relayed by several outlets). Other explanations each rest on a single source. If the rally rests on a rumour, it is vulnerable to a denial; if Anthropic&rsquo;s announcement turns out to be substantive, the read-through is to encryption and identity vendors.</p>
+        <p><b>Tonight&rsquo;s reports.</b> After the close: Marvell, CrowdStrike, Okta (forecast 95 cents a share), MongoDB ($1.63), NetApp ($2.66), Credo ($1.31), GitLab, Asana and Box; before the open, Copart and NIO (Finnhub). Wednesday: Salesforce ($3.47 on $11.57 billion) and Snowflake. Thursday: Kroger, Dollar General, DocuSign, Samsara and Ulta.</p>
+        <p><b>AWS re:Invent.</b> Garman&rsquo;s keynote is at 11:30 AM Eastern, with OpenAI&rsquo;s Sam Altman listed as a guest; OpenAI has agreed to use about 2 gigawatts of Amazon&rsquo;s Trainium capacity, and Bloomberg has reported that Amazon plans to sell Trainium to outside customers from late 2027. Nothing has been announced yet; any figure circulating before the keynote is unconfirmed.</p>
+        <p><b>Tesla and SpaceX.</b> No company has confirmed the reported all-stock merger talks. Tesla&rsquo;s annual meeting is Thursday at 4 PM, and some coverage ties the timing of any announcement to it. Tesla closed Monday at $413.73 and SpaceX at $137.92.</p>
+        <p><b>Filings.</b> SEC filings were not checked directly this morning; company news here comes from releases and wire reports.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-cal">
+      <h2 id="s-cal">Today&rsquo;s Calendar</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Time</th><th class="txt">Event</th><th>Consensus</th><th>Previous</th></tr></thead>
+          <tbody>
+            <tr><td>05:00</td><td class="txt">Euro-area flash inflation (released)</td><td>3.8&ndash;3.9%</td><td>4.0% &rarr; <b>3.7%</b></td></tr>
+            <tr><td>Morning</td><td class="txt">Senate Democratic leader ballot</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>09:00</td><td class="txt">Huang closed-door House interview (up to 6 hours)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>10:00</td><td class="txt"><strong>ISM manufacturing (November)</strong></td><td>55.0&ndash;55.2</td><td>55.5</td></tr>
+            <tr><td>10:00</td><td class="txt">ISM prices paid</td><td>~71&ndash;72</td><td>75.2</td></tr>
+            <tr><td>10:00</td><td class="txt">Job openings (October)</td><td>7.3&ndash;7.46M</td><td>7.52M</td></tr>
+            <tr><td>11:30</td><td class="txt">6-week bill auction; AWS keynote (Garman)</td><td>$90B</td><td>&mdash;</td></tr>
+            <tr><td>After close</td><td class="txt">Marvell, CrowdStrike, Okta, MongoDB, NetApp, Credo</td><td>MRVL $1.11</td><td>&mdash;</td></tr>
+            <tr><td>Evening</td><td class="txt">Georgia and Mississippi state runoffs</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the day&rsquo;s most consequential release. Wednesday: ADP; Nvidia general counsel before the House panels; Salesforce, Snowflake. Thursday: Huang before Senate Banking (10 AM); ISM services; jobless claims; Treasury refunding announcement; Tesla annual meeting; a Falcon 9 with NROL-132 at about 3:16 PM. Friday: November payrolls (8:30 AM).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><b>The S&amp;P 500 closes today above Monday&rsquo;s 7,344.73.</b> Probability 60&ndash;72%. Basis: futures are 0.66% higher at 6:27 AM on strong export data; the 10 AM releases and Huang headlines could erase a cushion of that size, and Monday&rsquo;s gains faded from the open.</p>
+        <p><b>Marvell&rsquo;s fiscal third-quarter revenue, reported tonight, is at least $3.15 billion.</b> Probability 75&ndash;88%. Basis: forecasts cluster at $3.15&ndash;3.22 billion near the company&rsquo;s own guidance, which it has usually met or beaten; Korea&rsquo;s chip exports show strong November demand.</p>
+        <p><b>The ECB raises its deposit rate on December 17.</b> Probability 82&ndash;93%. Basis: markets priced it at 96&ndash;98% before today and the October account said another rise would likely prove necessary; today&rsquo;s 3.7% is a reason to doubt what follows, less so December.</p>
+        <p><b>Congress enacts a stopgap and government funding does not lapse after December 11.</b> Probability 60&ndash;75%. Basis: both parties expect a stopgap, Thune wants text by the weekend, but Democrats are split over limits on Iran-war funding and 60 Senate votes are needed.</p>
+        <p><b>The Gulf.</b> Iran still claims tankers have been mined near Hormuz and the United States still says the main routes are clear. A confirmed loss of Gulf export capacity would move oil far more than anything else on this list; we have no basis for a probability.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><b>Funding.</b> Funding expires at the end of December 11 and no compromise text has been released. Both parties increasingly expect a short-term extension; reports differ on its length, from February to March or later. The obstacle is the Iran war: several Democratic senators want language restricting the use of appropriated money to continue it, Senate Appropriations Chair Susan Collins is &ldquo;open to imposing some reasonable restrictions on the use of funding for offensive purposes,&rdquo; and House Appropriations Chair Tom Cole says the president would never accept that; House Democratic leaders Rosa DeLauro and Hakeem Jeffries are reported to favour a plain extension. Thune&rsquo;s office calls talks &ldquo;very fluid.&rdquo; The defence authorisation bill is stalled over military funding, the war and AI-chip export controls (WJLA, Newsweek, U.S. News, as reported).</p>
+        <p><b>Senate Democratic leader.</b> See Top Stories. The vote takes place this morning; results are expected later in the day.</p>
+        <p><b>Runoffs.</b> Georgia and Mississippi hold general-election runoffs today for a handful of state legislative and local seats (Georgia Secretary of State, Ballotpedia). None changes control of Congress.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><b>Iran.</b> Foreign Minister Abbas Araghchi says talks with Washington have produced no new progress, and that Iran&rsquo;s offer stands: reopen the Strait of Hormuz to commercial shipping within 48 hours if the United States first lifts its naval blockade and sanctions (Al Jazeera). Iran&rsquo;s navy says three tankers have hit mines and blames them for using &ldquo;unauthorised&rdquo; routes on U.S. assurances; Central Command says the main routes remain clear of mines and that it destroyed a second Iranian mine-laying drone boat on November 29. Neither the mine claims nor the ships&rsquo; names have been confirmed independently. Qatar says it is working to revive the U.S.&ndash;Iran track. Market read-through: tanker rates, insurers and the oil risk premium, which fell through November.</p>
+        <p><b>Ukraine.</b> Russia launched 105 drones overnight, 86 of them jet-powered, Ukraine&rsquo;s air force said; a strike damaged a building under construction and a nearby kindergarten in Kyiv&rsquo;s Solomianskyi district, and one in Zaporizhzhia killed one person and wounded four. Six people were killed and 49 injured across Ukraine over the past day (Kyiv Independent, AP via ABC). Zelensky says intelligence shows Russia is preparing larger strikes &ldquo;as soon as the next few nights&rdquo;; Kyiv closed its bridges during a missile alert. No talks are scheduled.</p>
+        <p><b>Israel.</b> Unity talks between Benjamin Netanyahu and Gadi Eisenkot have collapsed after nearly three weeks; Eisenkot called Netanyahu&rsquo;s offer unacceptable, and Likud&rsquo;s Amir Ohana says Netanyahu would hand over the premiership immediately to make unity work and blames Eisenkot. Eisenkot&rsquo;s bloc, which controls the Knesset, took a first step on Monday to repeal the judicial overhaul. His mandate runs to December 6, with a possible 14-day extension. Netanyahu, now caretaker, has called a rally with his allies for today and warned Eisenkot might rely on Arab parties (JNS, Jerusalem Post, AFP via Free Malaysia Today).</p>
+        <p><b>Europe.</b> Euro-area inflation fell to 3.7% (Top Stories). In Spain, talks between Alberto N&uacute;&ntilde;ez Feij&oacute;o&rsquo;s Popular Party and Vox continue ahead of an investiture vote expected around mid-January; we found nothing new overnight.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><b>Nvidia in Congress.</b> See Top Stories. The House Intelligence Committee was dropped from today&rsquo;s session, which Democrats criticised.</p>
+        <p><b>The encryption scare.</b> The claim that an AI lab cracked RSA-2048, which spread on social media on Sunday, is unsubstantiated: no paper, no named lab, no demonstration. Breaking a 2048-bit RSA key would be one of the largest results in computing history and would need far more than a post to be believed. Reuters reports that Anthropic plans an announcement on post-quantum encryption security that is unrelated to RSA-2048 (as relayed). We will report it when it is published.</p>
+        <p><b>AWS and OpenAI.</b> Garman&rsquo;s keynote today is the week&rsquo;s main product event; Sam Altman&rsquo;s appearance follows OpenAI&rsquo;s agreement to use about 2 gigawatts of Trainium capacity. AWS&rsquo;s chief Trainium architect speaks on Thursday.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-sci">
+      <h2 id="s-sci">Science</h2>
+      <div class="story-body">
+        <p><b>Mapping proteins inside single cells.</b> A paper in <i>Nature Methods</i> describes a way to map how proteins sit next to one another inside individual cells, profiling 155 proteins and about 12,000 protein pairs per cell. Our source is the release from Pixelgen Technologies, the company behind the method, which describes it as establishing &ldquo;a new dimension&rdquo; of single-cell biology; we have not read the paper, and its value will depend on whether independent labs reproduce it. It was otherwise a thin morning for research news, and we have not padded this section.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><b>Cygnus at the station.</b> The NG-25 Cygnus XL cargo ship launched on Sunday was scheduled to be captured by the station&rsquo;s robotic arm at about 2:35 AM, with NASA&rsquo;s Jessica Watkins and Luke Delaney at the controls, then installed on the Unity module; we have not yet seen confirmation of capture. It carries about 11,000 pounds of supplies and research, including the Ohalo III crop-growth system, and stays until May 2027 (NASA, Space.com).</p>
+        <p><b>Launches.</b> A Chinese Kinetica-1 launched from a sea platform in the South China Sea overnight (Launch Library 2). The Falcon 9 carrying the classified NROL-132 has moved to Thursday at about 3:16 PM Eastern from Vandenberg, and MDA&rsquo;s CHORUS radar satellite is set for Friday at 7:55 AM from Cape Canaveral.</p>
+        <p><b>SpaceX the stock.</b> SPCX closed Monday at $137.92, up 3.2% and back above its $135 IPO price, on the unconfirmed Tesla merger report.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <div class="weather">
+        <div class="weather-now">
+          <p class="weather-place">Bridgeville &middot; South Hills</p>
+          <p class="weather-temp">44&deg;<small>high today</small></p>
+          <p class="weather-desc">Partly sunny and calm, with a light south wind; clear and cold tonight, milder Wednesday</p>
+        </div>
+        <div class="weather-days">
+          <div class="weather-day">
+            <b>Today</b>
+            <span class="hi">44&deg;</span> <span class="lo">&mdash;</span>
+            <span class="sky">Partly sunny</span>
+          </div>
+          <div class="weather-day">
+            <b>Tonight</b>
+            <span class="hi">&mdash;</span> <span class="lo">28&deg;</span>
+            <span class="sky">Mostly clear</span>
+          </div>
+          <div class="weather-day">
+            <b>Wednesday</b>
+            <span class="hi">52&deg;</span> <span class="lo">&mdash;</span>
+            <span class="sky">Mostly sunny</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="local-item">
+        <p class="local-place">Pennsylvania</p>
+        <h3>Duquesne Light&rsquo;s default price rises today; transit money waits for the new legislature</h3>
+        <div class="story-body">
+          <p>From today, Duquesne Light&rsquo;s default electricity price rises to 14.56 cents a kilowatt-hour from 14.14, about $2.49 a month on a 600-kilowatt-hour bill; customers on a supplier contract are not affected (Pennsylvania PUC). The General Assembly&rsquo;s 2025&ndash;26 session ended on Monday without recurring transit operating money; Governor Josh Shapiro has again shifted about $400 million from the Public Transportation Trust Fund to keep service running, and Democrats will control the governorship and both chambers when the new session begins in January (Philadelphia Inquirer, Streetsblog). Pittsburgh Regional Transit&rsquo;s budget depends on what that session does.</p>
+        </div>
+        <p class="story-sourceline">Pennsylvania PUC price-to-compare release &middot; Philadelphia Inquirer &middot; Streetsblog. Via search summaries.</p>
+      </article>
+
+      <article class="local-item">
+        <p class="local-place">Pittsburgh &middot; Allegheny County</p>
+        <h3>The county budget vote is due by Sunday; the Wabash Tunnel is now closed to cars</h3>
+        <div class="story-body">
+          <p>Allegheny County Council must pass County Executive Sara Innamorato&rsquo;s 2027 budget, about $1.25 billion in operating spending with no tax increase and no layoffs, by December 6; its budget committee has added amendments including money for EMS agencies and volunteer fire departments (WESA, TribLive; reported amendment totals differ by outlet). Pittsburgh Regional Transit&rsquo;s permanent closure of the Wabash Tunnel to private vehicles took effect after Monday; the park-and-ride stays open.</p>
+        </div>
+        <p class="story-sourceline">WESA &middot; TribLive &middot; Allegheny County. Via search summaries.</p>
+      </article>
+
+      <p class="small muted">Bridgeville &middot; South Fayette: nothing new. The borough&rsquo;s proposed 2027 budget and Ordinance 1039 remain open for inspection before council&rsquo;s vote on December 14 at 7 PM, and Chartiers Valley&rsquo;s school board holds its reorganisation meeting tonight.</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Risk-off, rebounding</span> <b>For a turn:</b> futures up for a third session; the VIX at 20.44, down from 21.96; Monday&rsquo;s whole-market advancers outnumbered decliners; the high-yield spread narrowed 9 basis points on Friday; Korea&rsquo;s chip exports confirm demand; bitcoin bounced. <b>Against:</b> SPY 3.1% below its 50-day average and 0.1% below its 200-day, QQQ 6.6% and 3.8% below, SMH 16.2% and 14.6% below; only 36.1% of liquid stocks are above their 50-day average, down from 38.6%; the curve is flattening as the 2-year rises; the near-term VIX curve is still inverted. Confidence: low to moderate. Change from Monday&rsquo;s close: slightly more constructive on the export data.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities &amp; global</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; US <em>Previous close</em> Nov 30; futures <em>Delayed (+10 min)</em> 6:27 AM Dec 1 vs Nov 30 settlement; Asia <em>EOD official</em> Dec 1; Europe <em>Delayed</em> 6:23 AM Dec 1.</caption>
+<thead><tr><th class="txt">Index / contract</th><th>Level</th><th>Change %</th><th>vs 50d</th><th>vs 200d</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500 (Nov 30)</td><td>7,344.73</td><td class="up">+0.65</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Nasdaq Composite (Nov 30)</td><td>24,479.21</td><td class="up">+1.45</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Dow (Nov 30)</td><td>50,823.73</td><td class="up">+0.10</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Russell 2000 (Nov 30)</td><td>2,751.26</td><td class="flat">+0.03</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">SPY</td><td>732.92</td><td class="up">+0.63</td><td>&minus;3.1%</td><td>&minus;0.1%</td></tr>
+<tr><td class="txt">QQQ</td><td>658.15</td><td class="up">+1.10</td><td>&minus;6.6%</td><td>&minus;3.8%</td></tr>
+<tr><td class="txt">IWM</td><td>273.60</td><td class="down">&minus;0.07</td><td>&minus;1.1%</td><td>&minus;2.2%</td></tr>
+<tr><td class="txt">DIA</td><td>507.43</td><td class="down">&minus;0.03</td><td>&minus;1.4%</td><td>&minus;0.1%</td></tr>
+<tr><td class="txt">RSP (equal weight)</td><td>217.70</td><td class="down">&minus;0.31</td><td>+1.2%</td><td>+3.9%</td></tr>
+<tr><td class="txt">SMH</td><td>449.22</td><td class="up">+2.08</td><td>&minus;16.2%</td><td>&minus;14.6%</td></tr>
+<tr><td class="txt">S&amp;P 500 futures</td><td>7,399.25</td><td class="up">+0.66</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Nasdaq-100 futures</td><td>27,356.25</td><td class="up">+0.94</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Dow futures</td><td>50,978</td><td class="up">+0.25</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Russell 2000 futures</td><td>2,768.1</td><td class="up">+0.53</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Nikkei 225</td><td>60,355.85</td><td class="up">+0.47</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Kospi</td><td>5,284.58</td><td class="up">+1.21</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Taiex</td><td>41,540.04</td><td class="up">+1.02</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Hang Seng</td><td>22,800.89</td><td class="down">&minus;0.44</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Shanghai Composite</td><td>3,653.22</td><td class="down">&minus;0.58</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">Euro Stoxx 50</td><td>6,131.76</td><td class="up">+0.65</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">DAX</td><td>25,574.71</td><td class="up">+0.79</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">FTSE 100</td><td>10,734.31</td><td class="up">+0.37</td><td>&mdash;</td><td>&mdash;</td></tr>
+</tbody></table></div>
+          <p>Averages are simple 50- and 200-session averages of daily closes through Nov 30. SPCX history begins 2026-06-12, so it has no 200-session average; it is 5.5% below its 50-day.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>Massive whole-market grouped file, <em>EOD official</em> Nov 30 (stocks with price &ge; $1 and volume &ge; 100,000; 5,825 names): 2,951 advancers, 2,674 decliners, 200 unchanged; up volume 10.7B shares, down volume 8.5B. Share above the 50-session EMA: 36.1% (from 38.6% on Nov 27). The 200-session measure is <em>Estimated &mdash; EMA proxy, accumulating history (90/200 sessions)</em> and not yet reported. The cumulative advance&ndash;decline line across our 90 recorded sessions stands at &minus;20,192. FINRA consolidated daily short-sale volume for Nov 30 was 48.8% of reported volume (<em>EOD official</em>); daily short volume is not short interest, which is settlement-dated and 2&ndash;3 weeks stale.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Sectors</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>SPDR sector funds &middot; Yahoo Finance &middot; <em>Previous close</em> Nov 30, ranked by 1-day change.</caption>
+<thead><tr><th class="txt">Sector</th><th>Close</th><th>1D %</th></tr></thead><tbody>
+<tr><td class="txt">Communication (XLC)</td><td>109.26</td><td class="up">+1.66</td></tr>
+<tr><td class="txt">Technology (XLK)</td><td>161.85</td><td class="up">+1.06</td></tr>
+<tr><td class="txt">Energy (XLE)</td><td>62.22</td><td class="up">+0.89</td></tr>
+<tr><td class="txt">Industrials (XLI)</td><td>166.95</td><td class="up">+0.84</td></tr>
+<tr><td class="txt">Cons. discretionary (XLY)</td><td>120.29</td><td class="up">+0.27</td></tr>
+<tr><td class="txt">Utilities (XLU)</td><td>43.56</td><td class="down">&minus;0.39</td></tr>
+<tr><td class="txt">Health care (XLV)</td><td>183.30</td><td class="down">&minus;0.49</td></tr>
+<tr><td class="txt">Financials (XLF)</td><td>56.87</td><td class="down">&minus;0.51</td></tr>
+<tr><td class="txt">Materials (XLB)</td><td>51.84</td><td class="down">&minus;0.59</td></tr>
+<tr><td class="txt">Real estate (XLRE)</td><td>43.69</td><td class="down">&minus;1.02</td></tr>
+<tr><td class="txt">Cons. staples (XLP)</td><td>91.21</td><td class="down">&minus;1.59</td></tr>
+</tbody></table></div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Watchlists</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; <em>Previous close</em> Nov 30 &middot; free-tier quotes, single venue.</caption>
+<thead><tr><th class="txt">Ticker</th><th>Close</th><th>1D %</th><th>52-wk range</th></tr></thead><tbody>
+<tr><td class="txt">AAPL</td><td>354.00</td><td class="down">&minus;1.27</td><td>243.42&ndash;360.83</td></tr>
+<tr><td class="txt">MSFT</td><td>487.20</td><td class="down">&minus;1.15</td><td>349.20&ndash;559.15</td></tr>
+<tr><td class="txt">NVDA</td><td>152.55</td><td class="up">+1.37</td><td>124.50&ndash;243.37</td></tr>
+<tr><td class="txt">AMZN</td><td>258.74</td><td class="up">+1.82</td><td>196.00&ndash;287.20</td></tr>
+<tr><td class="txt">GOOGL</td><td>295.16</td><td class="up">+7.35</td><td>262.73&ndash;408.61</td></tr>
+<tr><td class="txt">META</td><td>633.47</td><td class="up">+0.72</td><td>520.26&ndash;779.82</td></tr>
+<tr><td class="txt">TSLA</td><td>413.73</td><td class="up">+3.43</td><td>297.38&ndash;498.83</td></tr>
+<tr><td class="txt">SPCX</td><td>137.92</td><td class="up">+3.24</td><td>104.83&ndash;225.64</td></tr>
+<tr><td class="txt">AMD</td><td>427.78</td><td class="up">+0.76</td><td>188.22&ndash;658.52</td></tr>
+<tr><td class="txt">AVGO</td><td>324.30</td><td class="up">+3.83</td><td>278.00&ndash;495.00</td></tr>
+<tr><td class="txt">TSM</td><td>365.37</td><td class="up">+3.40</td><td>275.08&ndash;487.47</td></tr>
+<tr><td class="txt">MU</td><td>690.46</td><td class="up">+6.73</td><td>221.69&ndash;1,255.00</td></tr>
+<tr><td class="txt">MRVL</td><td>144.93</td><td class="up">+3.12</td><td>70.69&ndash;329.88</td></tr>
+<tr><td class="txt">CRWD</td><td>235.24</td><td class="up">+8.31</td><td>85.68&ndash;286.99</td></tr>
+<tr><td class="txt">OKTA</td><td>216.20</td><td class="up">+4.21</td><td>62.66&ndash;235.00</td></tr>
+<tr><td class="txt">MDB</td><td>327.89</td><td class="up">+2.43</td><td>215.68&ndash;473.10</td></tr>
+<tr><td class="txt">NTAP</td><td>169.20</td><td class="down">&minus;2.01</td><td>93.69&ndash;240.87</td></tr>
+<tr><td class="txt">JPM</td><td>322.31</td><td class="down">&minus;0.20</td><td>279.10&ndash;366.50</td></tr>
+<tr><td class="txt">GS</td><td>830.53</td><td class="up">+2.17</td><td>772.74&ndash;1,153.99</td></tr>
+<tr><td class="txt">XOM</td><td>161.50</td><td class="up">+0.82</td><td>114.61&ndash;188.50</td></tr>
+</tbody></table></div>
+          <p class="small muted">SPCX trading history begins 2026-06-12. Anthropic (ANT) closed at 106.45 (+15.9%); its listing is reported by the press and not checked against SEC records.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S. Treasury daily par yield curve &middot; <em>EOD official</em> 2026-11-30 &middot; changes in basis points vs 2026-11-27.</caption>
+<thead><tr><th class="txt">Tenor</th><th>Yield</th><th>1D</th></tr></thead><tbody>
+<tr><td class="txt">1M</td><td>4.28%</td><td class="up">+1</td></tr>
+<tr><td class="txt">3M</td><td>4.32%</td><td class="down">&minus;3</td></tr>
+<tr><td class="txt">6M</td><td>4.50%</td><td class="up">+4</td></tr>
+<tr><td class="txt">1Y</td><td>4.64%</td><td class="up">+3</td></tr>
+<tr><td class="txt">2Y</td><td>4.74%</td><td class="up">+5</td></tr>
+<tr><td class="txt">5Y</td><td>4.76%</td><td class="up">+2</td></tr>
+<tr><td class="txt">10Y</td><td>4.93%</td><td class="down">&minus;1</td></tr>
+<tr><td class="txt">30Y</td><td>5.31%</td><td class="down">&minus;2</td></tr>
+</tbody></table></div>
+          <p>Curve: 2s10s +19bp, 3m10y +61bp, 5s30s +55bp. FRED: 10-year breakeven 2.15% (<em>EOD official</em> Nov 30), 10-year real yield 2.79% and SOFR 3.98% (<em>EOD official</em> Nov 27). Fed funds target 3.75&ndash;4.00%. The 10-year futures-implied yield (Yahoo ^TNX) was 4.92% at Monday&rsquo;s 3 PM settlement.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Nov 27): 3.68 percentage points, down from 3.77; Monday&rsquo;s reading not yet published. HYG $76.62 (+0.01%), 0.6% above its 52-week low and 3.2% below its 200-day average; LQD $103.97 (&minus;0.03%) (Yahoo Finance, <em>Previous close</em>).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance v8: VIX 20.44 at 6:23 AM Dec 1 (<em>Delayed</em>), from 21.96 at Monday&rsquo;s close; VIX9D 22.89 and VIX3M 22.63 (<em>EOD official</em> Nov 30). The 9-day above the 30-day is a mild near-term inversion. The MOVE index has no allowlisted free source and is not available. Put/call ratios are not tracked. Dealer gamma is not tracked (no legitimate free source).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>ECB reference rates via Frankfurter (<em>EOD official</em>, Nov 30; USD base): EUR 0.91794, JPY 159.64, GBP 0.76639, CNY 6.6525, CHF 0.84019, CAD 1.4278, AUD 1.5127, MXN 19.6989, BRL 5.5593, INR 92.31. Yahoo Finance (<em>Delayed</em>, 6:28&ndash;6:38 AM): dollar index 104.20 (&minus;0.19%; 52-week high 104.59 on Monday), EUR/USD 1.0921, GBP/USD 1.3070, USD/JPY about 159.8.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Yahoo Finance (<em>Delayed (+10 min)</em>, 6:27&ndash;6:28 AM Dec 1, vs Nov 30 settlement): WTI $83.43 (+1.25%), gold $3,690.00 (+0.66%), silver $44.48 (+3.64%), copper $5.634 (+3.15%), natural gas $3.426 (+1.27%). Brent February about $89.39; Yahoo&rsquo;s Brent series rolled from the expired January contract, so its daily change is not meaningful.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live, CoinGecko aggregate</em>, about 6:40 AM ET Dec 1): BTC $61,227 (+2.74% 24h), ETH $1,709.59 (+2.86%), SOL $73.67 (+3.31%), ADA $0.1513 (+4.76%). Total market cap $2.09T; bitcoin dominance 58.8%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Earnings</summary>
+          <p>Finnhub estimates (EPS / revenue). Tuesday after the close: MRVL 1.11 / $3.22B, CRWD 0.32 / $1.56B, MDB 1.63 / $0.77B, OKTA 0.95 / $0.83B, NTAP 2.66 / $2.15B, CRDO 1.31 / $0.54B, BOX 0.39, GTLB 0.20, ASAN 0.08; PVH 2.68; before the open CPRT 0.41, NIO &minus;0.09. Wednesday: CRM 3.47 / $11.57B, SNOW 0.61 / $1.69B, AEO, FIVE, C3.ai. Thursday: KR 1.19, DG 1.46, HRL, SAIC before the open; ULTA 5.75, DOCU 1.20, IOT, S after. Rubrik (reported Monday): revenue $461.5M (+32%), adjusted EPS $0.27, full-year outlook raised; about &minus;8% after hours.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect: today, $90B 6-week bills (issue Dec 3) and announcement of 4-, 8- and 17-week bills (issue Dec 8). Thursday: announcement of 13- and 26-week bills, the 3-year note and the 10- and 30-year reopenings (issue Dec 15). Monday&rsquo;s results: 13-week $95B at 4.220% (bid-to-cover 2.70), 26-week $82B at 4.370% (2.97). SOFR 3.98% (Nov 27).</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> U.S. Treasury daily par yield curve; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve press feed; ECB reference rates via Frankfurter; Yahoo Finance (closes, futures, volatility, overseas indexes); Massive whole-market daily file; FINRA daily short-sale volume; Finnhub earnings calendar; CoinGecko; Launch Library 2; the National Weather Service; Korea&rsquo;s trade ministry via CNBC and Business Recorder; Eurostat via Reuters-carrying outlets and Pound Sterling Live; NPR, ABC News (Australia), Euronews, RT&Eacute;, NBC News, the Washington Post, CBS News, ABC News, Punchbowl News, WJLA, Newsweek, U.S. News, Al Jazeera, the Kyiv Independent, JNS, the Jerusalem Post, AFP, TipRanks, FXStreet, TradingKey, TechCrunch, CrowdStrike and Zscaler releases, Adobe Analytics as reported, Fixed Income News Australia, NASA, Space.com, the Pennsylvania PUC, the Philadelphia Inquirer, Streetsblog, WESA and TribLive. News research relied on search-result summaries; SEC filings were not consulted directly.</p>
+      <p><strong>Corrections.</strong> Monday&rsquo;s Closing Brief said a CrowdStrike deal for Zscaler had been reported by only one outlet. In fact both companies announced the $43.9 billion all-stock agreement on November 23, and this paper reported it then. The same edition said most stocks slipped on Monday; the whole-market file shows more advancers (2,951) than decliners (2,674); it was the equal-weight S&amp;P 500 fund that fell. Both are explained in Top Stories.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-01-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>

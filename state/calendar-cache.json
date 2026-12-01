@@ -1,72 +1,8 @@
 {
- "fetched": "2026-11-30T06:40:00-05:00",
+ "fetched": "2026-12-01T06:45:21-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched.",
  "events": [
-  {
-   "ts_et": "2026-11-30T00:00",
-   "type": "politics",
-   "name": "Congress returns; Supreme Court December sitting opens (Crowther; Wassily)",
-   "importance": "Medium",
-   "reason": "Dec 11 funding deadline",
-   "source": "SCOTUSblog; Punchbowl"
-  },
-  {
-   "ts_et": "2026-11-30T00:00",
-   "type": "tech",
-   "name": "AWS re:Invent Nov 30-Dec 4 (Garman keynote Tue 11:30 ET)",
-   "importance": "Medium",
-   "reason": "AI capex",
-   "source": "AWS"
-  },
-  {
-   "ts_et": "2026-11-30T08:00",
-   "type": "macro",
-   "name": "Germany Nov flash HICP (2.7% vs 2.8%)",
-   "importance": "Medium",
-   "reason": "ECB Dec 17",
-   "source": "Reuters poll"
-  },
-  {
-   "ts_et": "2026-11-30T09:45",
-   "type": "macro",
-   "name": "Chicago PMI (fcst ~54.2 vs 55.3, low confidence)",
-   "importance": "Low",
-   "reason": "Month-end",
-   "source": "Econ calendar via search"
-  },
-  {
-   "ts_et": "2026-11-30T10:24",
-   "type": "launch",
-   "name": "Cygnus NG-25 backup (if Nov 29 10:47 slips)",
-   "importance": "Low",
-   "reason": "ISS cargo",
-   "source": "NASA/SpaceX"
-  },
-  {
-   "ts_et": "2026-11-30T11:30",
-   "type": "auction",
-   "name": "13-week $95B and 26-week $82B bills",
-   "importance": "Low",
-   "reason": "Bill supply",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-11-30T19:00",
-   "type": "macro",
-   "name": "Korea Nov exports (+96.8% y/y poll)",
-   "importance": "Medium",
-   "reason": "AI hardware demand",
-   "source": "Reuters poll"
-  },
-  {
-   "ts_et": "2026-11-30T20:45",
-   "type": "macro",
-   "name": "China Caixin mfg PMI (prior 52.0)",
-   "importance": "Low",
-   "reason": "China",
-   "source": "Caixin"
-  },
   {
    "ts_et": "2026-12-01T00:00",
    "type": "politics",
@@ -94,7 +30,7 @@
   {
    "ts_et": "2026-12-01T05:00",
    "type": "macro",
-   "name": "Euro-area Nov flash HICP (3.9-4.0% vs 4.0%)",
+   "name": "Euro-area Nov flash HICP: 3.7% (fcst 3.8-3.9%, prior 4.0%); core 2.4%",
    "importance": "High",
    "reason": "ECB Dec 17",
    "source": "Admiral Markets previews"
@@ -108,6 +44,14 @@
    "source": "FXEmpire; Trading Economics"
   },
   {
+   "ts_et": "2026-12-01T11:30",
+   "type": "auction",
+   "name": "6-week bill $90B; 4/8/17-week sizes announced",
+   "importance": "Low",
+   "reason": "Bill supply",
+   "source": "TreasuryDirect"
+  },
+  {
    "ts_et": "2026-12-01T16:05",
    "type": "earnings",
    "name": "Marvell ($1.11/$3.22B), CrowdStrike ($0.32/$1.56B), NetApp, Okta, MongoDB (AMC); PVH per Finnhub",
@@ -116,20 +60,20 @@
    "source": "Finnhub; Kiplinger"
   },
   {
+   "ts_et": "2026-12-02T00:00",
+   "type": "politics",
+   "name": "Nvidia GC Tim Teter before House Foreign Affairs and Select China committees",
+   "importance": "Medium",
+   "reason": "Nvidia oversight",
+   "source": "Euronews, NPR"
+  },
+  {
    "ts_et": "2026-12-02T08:15",
    "type": "macro",
    "name": "ADP Nov (~80K vs 86K)",
    "importance": "Medium",
    "reason": "Jobs",
    "source": "FXEmpire"
-  },
-  {
-   "ts_et": "2026-12-02T15:30",
-   "type": "launch",
-   "name": "Falcon 9 NROL-132 (Vandenberg), TBC",
-   "importance": "Low",
-   "reason": "NRO",
-   "source": "Launch Library 2"
   },
   {
    "ts_et": "2026-12-02T16:05",
@@ -178,6 +122,14 @@
    "importance": "Medium",
    "reason": "Supply",
    "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-03T15:16",
+   "type": "launch",
+   "name": "Falcon 9 NROL-132 (Vandenberg)",
+   "importance": "Low",
+   "reason": "NRO",
+   "source": "Launch Library 2"
   },
   {
    "ts_et": "2026-12-03T16:00",
