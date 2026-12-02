@@ -1,68 +1,12 @@
 {
- "fetched": "2026-12-01T06:45:21-05:00",
+ "fetched": "2026-12-02T06:45:06-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-01T00:00",
-   "type": "politics",
-   "name": "Huang closed-door House interviews (reported; not on committee notices)",
-   "importance": "Medium",
-   "reason": "Nvidia oversight",
-   "source": "TechCrunch, The Hill"
-  },
-  {
-   "ts_et": "2026-12-01T00:00",
-   "type": "politics",
-   "name": "Senate Democratic leader secret ballot (Schumer vs Van Hollen); GA/MS runoffs",
-   "importance": "Medium",
-   "reason": "Funding talks",
-   "source": "AP, The Hill"
-  },
-  {
-   "ts_et": "2026-12-01T00:00",
-   "type": "local",
-   "name": "Duquesne Light default rate 14.14->14.56 c/kWh; Chartiers Valley SD reorganization meeting",
-   "importance": "Low",
-   "reason": "Household bills",
-   "source": "WESA; CVSD"
-  },
-  {
-   "ts_et": "2026-12-01T05:00",
-   "type": "macro",
-   "name": "Euro-area Nov flash HICP: 3.7% (fcst 3.8-3.9%, prior 4.0%); core 2.4%",
-   "importance": "High",
-   "reason": "ECB Dec 17",
-   "source": "Admiral Markets previews"
-  },
-  {
-   "ts_et": "2026-12-01T10:00",
-   "type": "macro",
-   "name": "ISM manufacturing (55.0-55.2 vs 55.5; prices ~71-72 vs 75.2); JOLTS Oct (~7.46M vs 7.52M); construction spending",
-   "importance": "High",
-   "reason": "Fed path",
-   "source": "FXEmpire; Trading Economics"
-  },
-  {
-   "ts_et": "2026-12-01T11:30",
-   "type": "auction",
-   "name": "6-week bill $90B; 4/8/17-week sizes announced",
-   "importance": "Low",
-   "reason": "Bill supply",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-01T16:05",
-   "type": "earnings",
-   "name": "Marvell ($1.11/$3.22B), CrowdStrike ($0.32/$1.56B), NetApp, Okta, MongoDB (AMC); PVH per Finnhub",
-   "importance": "Medium",
-   "reason": "AI chips, security",
-   "source": "Finnhub; Kiplinger"
-  },
   {
    "ts_et": "2026-12-02T00:00",
    "type": "politics",
-   "name": "Nvidia GC Tim Teter before House Foreign Affairs and Select China committees",
+   "name": "Nvidia GC Tim Teter closed-door interview, House Foreign Affairs and Select China committees (Dec 2)",
    "importance": "Medium",
    "reason": "Nvidia oversight",
    "source": "Euronews, NPR"
@@ -74,6 +18,22 @@
    "importance": "Medium",
    "reason": "Jobs",
    "source": "FXEmpire"
+  },
+  {
+   "ts_et": "2026-12-02T10:30",
+   "type": "macro",
+   "name": "EIA crude inventories (~-0.4M; API -1.19M)",
+   "importance": "Low",
+   "reason": "Oil",
+   "source": "Trading Economics"
+  },
+  {
+   "ts_et": "2026-12-02T11:30",
+   "type": "auction",
+   "name": "17-week bill $75B",
+   "importance": "Low",
+   "reason": "Bill supply",
+   "source": "TreasuryDirect"
   },
   {
    "ts_et": "2026-12-02T16:05",
@@ -124,14 +84,6 @@
    "source": "TreasuryDirect"
   },
   {
-   "ts_et": "2026-12-03T15:16",
-   "type": "launch",
-   "name": "Falcon 9 NROL-132 (Vandenberg)",
-   "importance": "Low",
-   "reason": "NRO",
-   "source": "Launch Library 2"
-  },
-  {
    "ts_et": "2026-12-03T16:00",
    "type": "corporate",
    "name": "Tesla annual meeting (Musk, Denholm, Straubel re-election; say-on-pay)",
@@ -172,6 +124,14 @@
    "source": "Univ. of Michigan; calendars"
   },
   {
+   "ts_et": "2026-12-04T15:02",
+   "type": "launch",
+   "name": "Falcon 9 NROL-132 (Vandenberg; moved from Dec 3 per SpaceX/LL2)",
+   "importance": "Low",
+   "reason": "NRO",
+   "source": "Launch Library 2"
+  },
+  {
    "ts_et": "2026-12-06T00:00",
    "type": "local",
    "name": "Allegheny County 2027 budget deadline; Eisenkot mandate expires (Israel)",
@@ -186,6 +146,14 @@
    "importance": "Low",
    "reason": "ECB leadership",
    "source": "EU Reporter"
+  },
+  {
+   "ts_et": "2026-12-07T00:00",
+   "type": "local",
+   "name": "South Fayette SD reorganization; South Fayette commissioners Dec 9",
+   "importance": "Low",
+   "reason": "Local",
+   "source": "southfayette.org"
   },
   {
    "ts_et": "2026-12-07T22:30",
