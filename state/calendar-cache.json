@@ -1,48 +1,8 @@
 {
- "fetched": "2026-12-02T06:45:06-05:00",
+ "fetched": "2026-12-03T06:47:42-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-02T00:00",
-   "type": "politics",
-   "name": "Nvidia GC Tim Teter closed-door interview, House Foreign Affairs and Select China committees (Dec 2)",
-   "importance": "Medium",
-   "reason": "Nvidia oversight",
-   "source": "Euronews, NPR"
-  },
-  {
-   "ts_et": "2026-12-02T08:15",
-   "type": "macro",
-   "name": "ADP Nov (~80K vs 86K)",
-   "importance": "Medium",
-   "reason": "Jobs",
-   "source": "FXEmpire"
-  },
-  {
-   "ts_et": "2026-12-02T10:30",
-   "type": "macro",
-   "name": "EIA crude inventories (~-0.4M; API -1.19M)",
-   "importance": "Low",
-   "reason": "Oil",
-   "source": "Trading Economics"
-  },
-  {
-   "ts_et": "2026-12-02T11:30",
-   "type": "auction",
-   "name": "17-week bill $75B",
-   "importance": "Low",
-   "reason": "Bill supply",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-02T16:05",
-   "type": "earnings",
-   "name": "Salesforce ($3.47/$11.57B), Snowflake ($0.61/$1.69B) AMC; Macy's Wed or Thu (calendars differ)",
-   "importance": "Medium",
-   "reason": "Software seats",
-   "source": "Finnhub; Kiplinger"
-  },
   {
    "ts_et": "2026-12-03T07:00",
    "type": "earnings",
@@ -58,6 +18,14 @@
    "importance": "Medium",
    "reason": "Jobs",
    "source": "Econ calendar"
+  },
+  {
+   "ts_et": "2026-12-03T09:00",
+   "type": "fx",
+   "name": "Bessent-Katayama video call (Nikkei, as relayed)",
+   "importance": "High",
+   "reason": "Yen intervention risk",
+   "source": "Nikkei via Seoul Economic Daily"
   },
   {
    "ts_et": "2026-12-03T10:00",
@@ -84,12 +52,28 @@
    "source": "TreasuryDirect"
   },
   {
+   "ts_et": "2026-12-03T11:30",
+   "type": "auction",
+   "name": "4-week $100B and 8-week $95B bills",
+   "importance": "Low",
+   "reason": "Bill supply",
+   "source": "TreasuryDirect"
+  },
+  {
    "ts_et": "2026-12-03T16:00",
    "type": "corporate",
    "name": "Tesla annual meeting (Musk, Denholm, Straubel re-election; say-on-pay)",
    "importance": "Low",
    "reason": "Governance",
    "source": "Tesla proxy"
+  },
+  {
+   "ts_et": "2026-12-03T16:05",
+   "type": "earnings",
+   "name": "Ulta ($5.79), DocuSign ($1.20), Samsara, UiPath, SentinelOne, Guidewire AMC",
+   "importance": "Medium",
+   "reason": "Consumer/software",
+   "source": "Finnhub"
   },
   {
    "ts_et": "2026-12-04T00:00",
@@ -114,6 +98,14 @@
    "importance": "Critical",
    "reason": "Fed path after Dec 9",
    "source": "Reuters poll via Globe and Mail"
+  },
+  {
+   "ts_et": "2026-12-04T09:00",
+   "type": "politics",
+   "name": "Paris shadow-fleet ministerial (France/UK)",
+   "importance": "Medium",
+   "reason": "Russia oil enforcement",
+   "source": "Reuters via Japan Times"
   },
   {
    "ts_et": "2026-12-04T10:00",
@@ -162,6 +154,14 @@
    "importance": "Medium",
    "reason": "Hold ~97% priced",
    "source": "RBA schedule"
+  },
+  {
+   "ts_et": "2026-12-09T09:00",
+   "type": "politics",
+   "name": "House Intelligence classified hearing request on Nvidia (Crawford)",
+   "importance": "Medium",
+   "reason": "Nvidia oversight",
+   "source": "CNBC"
   },
   {
    "ts_et": "2026-12-09T09:45",
