@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  CFA Morning Lesson 18 (2026-12-03), written in advance at Logan's request: an FX
+  framework for the Economics mastery exam that evening, in place of the plan's
+  Module 5 part 2 (finished Dec 1). At run time the routine writes the Where-you-are
+  facts (the WORKBOOK FACTS line; finish refuses the page until it is replaced) and
+  sets the record's workbook and run_note. Everything else is checked and stays as
+  written. The reading runs past 1,000 words because he asked for the whole FX toolkit
+  in one page, so finish needs --long-ok. Page numbers cite Modules 7 and 8, which the
+  record names. This comment must never contain a literal tag written with angle brackets.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>FX in one framework: find the base, call the direction, then calculate — CFA Morning Lesson, Thu, Dec 3, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-03",
+    "slot": "cfa1",
+    "title": "FX in one framework: find the base, call the direction, then calculate",
+    "path": "reports/2026/12/2026-12-03-cfa1.html",
+    "summary": "Lesson 18: the FX framework you asked for before tonight's Economics mastery exam: reading quotes the curriculum's way, a direction table, then each calculation with its direction called first and a worked example, cross rates by cancelling units, why forwards sit at a premium or discount, covered interest parity as a borrow-invest-hedge trade, and a short review of regimes, capital flows and controls.",
+    "headlines": [
+      "Lesson 18 · Economics: Exchange Rate Calculations (printed pp.251–266)",
+      "Refresher: reading quotes the curriculum’s way",
+      "Find the base first: it comes first on a screen and sits underneath in the curriculum, and when the quote rises, the base has strengthened"
+    ],
+    "reading_minutes": 7,
+    "generated_at": "2026-12-03T04:50:00-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="cfa1">
+<!--REPORT:START-->
+    <header class="paper-head">
+      <p class="paper-edition">CFA Morning Lesson &middot; Level I</p>
+      <h1>FX in one framework: find the base, call the direction, then calculate</h1>
+      <p class="paper-dateline">
+        Thursday, December 3, 2026 <span class="sep">&middot;</span> 7 min read
+      </p>
+      <p class="paper-standfirst">
+        The FX framework you asked for before tonight&rsquo;s exam: how to read a quote the curriculum&rsquo;s way,
+        which way every number moves, then each calculation with its direction called first, and a
+        short review of currency regimes, capital flows and controls.
+      </p>
+    </header>
+
+    <div class="track-head">
+      <p class="track-subject">Economics</p>
+      <span class="track-progress">Lesson 18 &middot; Module 8, ahead of plan &middot; Exchange Rate Calculations &middot; 163 days to the exam</span>
+    </div>
+
+    <article class="lesson-body">
+
+      <div class="sie-plan">
+        <b>Where you are</b>
+        <ul>
+          <li>WORKBOOK FACTS: written at run time from the synced workbook.</li>
+          <li>You asked for this FX framework instead of the plan&rsquo;s Module 5 part 2, finished Dec 1.</li>
+          <li>Today: official quiz retakes, then the Economics mastery exam at 6 PM: 18 of 20 needed per
+          module.</li>
+        </ul>
+      </div>
+
+<!--PART1:START-->
+      <h3>1 &middot; Refresher: reading quotes the curriculum&rsquo;s way</h3>
+      <p><b>The one idea.</b> A quote prices one unit of the <b>base</b> currency in units of the <b>price</b>
+      currency. Screens name the base first; the curriculum writes price over base, so USD/EUR is dollars per
+      euro. Same number, opposite order (printed pp.227&ndash;230, PDF 235&ndash;238).</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Same rate, two notations (hypothetical)</caption>
+          <thead><tr><th>Screen</th><th>Curriculum</th><th>Means</th><th>Number up</th></tr></thead>
+          <tbody>
+            <tr><td>EUR/USD 1.1000</td><td>USD/EUR 1.1000</td><td><b>&euro;1</b> = $1.10</td><td class="txt">euro stronger</td></tr>
+            <tr><td>USD/JPY 150.00</td><td>JPY/USD 150.00</td><td><b>$1</b> = &yen;150</td><td class="txt">dollar stronger</td></tr>
+            <tr><td>GBP/USD 1.2500</td><td>USD/GBP 1.2500</td><td><b>&pound;1</b> = $1.25</td><td class="txt">pound stronger</td></tr>
+            <tr><td>USD/CAD 1.4000</td><td>CAD/USD 1.4000</td><td><b>$1</b> = C$1.40</td><td class="txt">dollar stronger</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Six-letter codes (EURJPY) and two-currency names (dollar&ndash;yen) also lead with the base. A bare code
+      (EUR, JPY) is that currency against the dollar, base set by convention: Exhibit 5 (printed p.228, PDF
+      236). Everything below uses curriculum notation.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Call the direction first</caption>
+          <thead><tr><th>When</th><th>Direction</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">The quote rises</td><td class="txt">base stronger, price currency weaker</td></tr>
+            <tr><td class="txt">The quote falls</td><td class="txt">base weaker, price currency stronger</td></tr>
+            <tr><td class="txt">Direct quote (home on top) rises</td><td class="txt">home weaker: foreign costs more</td></tr>
+            <tr><td class="txt">Indirect quote (home underneath) rises</td><td class="txt">home stronger</td></tr>
+            <tr><td class="txt">You invert</td><td class="txt">base and price swap, as do bid and offer: CAD/USD 1.4000 (C$ per US$) becomes USD/CAD 0.7143 (US$ per C$)</td></tr>
+            <tr><td class="txt">One move, two % changes</td><td class="txt">the gainer&rsquo;s % is larger</td></tr>
+            <tr><td class="txt">Forward above spot (points +)</td><td class="txt">base at a premium, price currency at a discount</td></tr>
+            <tr><td class="txt">Higher interest rate</td><td class="txt">that currency trades at a forward discount</td></tr>
+            <tr><td class="txt">Real rate (home per foreign) rises</td><td class="txt">foreign goods dearer: your purchasing power falls</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-terms">
+        <dl>
+          <dt>Direct / indirect</dt><dd>home currency as price / as base (p.227)</dd>
+          <dt>Premium / discount</dt><dd>the base&rsquo;s forward above / below spot (p.256)</dd>
+        </dl>
+      </div>
+      <div class="sie-block traps">
+        <b>Clearing up</b>
+        <p>The common trap is reading a curriculum ratio in screen order. Read its slash as &ldquo;per&rdquo;: CAD/USD
+        is Canadian dollars per one US dollar, the base. On a screen the slash is not &ldquo;per&rdquo;:
+        USD/CAD 1.40 means $1 costs C$1.40.</p>
+      </div>
+<!--PART1:END-->
+
+      <h3>2 &middot; Today: the FX toolkit, direction first</h3>
+      <p>Four moves: name the base, call the direction, apply the equation, check against the call.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>The toolkit (curriculum notation)</caption>
+          <thead><tr><th>Call first</th><th>Equation, example</th></tr></thead>
+          <tbody>
+            <tr><td class="txt"><b>Base % change.</b> Quote up, base up.</td><td>new &divide; old &minus; 1<br>CAD/USD 1.4000 &rarr; 1.4700: USD +5.00%</td></tr>
+            <tr><td class="txt"><b>Other currency.</b> Opposite sign; the loser&rsquo;s % is smaller.</td><td>old &divide; new &minus; 1<br>1.4000 &divide; 1.4700 &minus; 1: CAD &minus;4.76%</td></tr>
+            <tr><td class="txt"><b>Initial rate.</b> Base rose, so it started lower. Given the price currency&rsquo;s %, convert: base % = 1 &divide; (1 + %) &minus; 1.</td><td>start = end &divide; (1 + base %)<br>USD/EUR ends 1.1550, euro +5%:<br>1.1550 &divide; 1.05 = 1.1000</td></tr>
+            <tr><td class="txt"><b>Cross rate.</b> Pound dearer than dollar: JPY/GBP above 150; USD cancels.</td><td>A/C = A/B &times; B/C<br>JPY/GBP = 150.00 &times; 1.2500 = 187.50</td></tr>
+            <tr><td class="txt"><b>Triangular arbitrage.</b> Buy the base where cheap, sell where dear; profit in the price currency.</td><td>profit = dear &minus; cheap<br>buy &pound; at 187.50 via $, sell at a<br>dealer&rsquo;s 189.00: &yen;1.50 per &pound;1</td></tr>
+            <tr><td class="txt"><b>Expected cross.</b> JPY/USD +2%, USD/GBP &minus;3%: pound weaker against the yen. Build both future legs; never add percentages.</td><td>future &divide; today &minus; 1<br>153.00 &times; 1.2125 = 185.51<br>185.51 &divide; 187.50 &minus; 1 = &minus;1.06%</td></tr>
+            <tr><td class="txt"><b>Forward points.</b> F above S: plus, base at a premium. Non-yen pairs: &times; 10,000 even when a quote shows five decimals.</td><td>(F &minus; S) &times; 10,000; yen &times; 100<br>USD/GBP: (1.24691 &minus; 1.2500) &times; 10,000 = &minus;30.9<br>JPY/USD: (148.80 &minus; 150.00) &times; 100 = &minus;120</td></tr>
+            <tr><td class="txt"><b>Forward from points or %; spot back.</b> Premium: F above S, so recover spot by dividing.</td><td>F = S + points &divide; 10,000 = S &times; (1 + %)<br>USD/EUR 1.1000 + 55.0 &divide; 10,000 = 1.10550<br>a 0.50% premium: 1.10550 &divide; 1.005 = 1.1000</td></tr>
+            <tr><td class="txt"><b>Covered interest parity.</b> The higher-rate currency trades at a forward discount.</td><td>F = S &times; (1 + r<sub>price</sub>&tau;) &divide; (1 + r<sub>base</sub>&tau;)<br>1.2500 &times; 1.01 &divide; 1.0125 = 1.24691</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><b>Cross rates: cancel the units (printed pp.252&ndash;253, PDF 260&ndash;261).</b> Write quotes as
+      fractions; the shared currency must appear once on top, once underneath. Below, the euro sits underneath in
+      both JPY/EUR 165.00 and USD/EUR 1.1000, so flip USD/EUR.</p>
+      <div class="formula">
+        <p class="expr">JPY/<s>USD</s> &times; <s>USD</s>/GBP = JPY/GBP</p>
+        <p class="expr">150.00 &times; 1.2500 = 187.50</p>
+        <p class="expr">JPY/<s>EUR</s> &times; <s>EUR</s>/USD = JPY/USD</p>
+        <p class="expr">165.00 &times; (1 &divide; 1.1000) = 150.00</p>
+      </div>
+
+      <p><b>Why forwards carry a premium or discount (printed pp.257&ndash;259, PDF 265&ndash;267).</b> Holding a
+      currency earns its interest rate. If the high-rate currency sold forward at spot, borrowing the low-rate one to
+      buy, deposit and sell it forward would be riskless profit. So its forward sits below spot by enough to give
+      back the extra interest.</p>
+      <div class="worked">
+        <b>Covered interest parity: borrow, invest, hedge</b>
+        <p>USD/GBP (dollars per pound) spot 1.2500; dollars pay 4%, pounds 5% a year; 90 days, actual/360. Call:
+        the pound pays more, so its forward sits below 1.2500.</p>
+        <ol>
+          <li>Borrow $1,000,000 at 4% &times; 90/360: repay $1,010,000.</li>
+          <li>Convert at 1.2500: &pound;800,000.</li>
+          <li>Deposit at 5% &times; 90/360: &pound;810,000.</li>
+          <li>Sell &pound;810,000 forward today. Break-even: 1,010,000 &divide; 810,000 = 1.24691.</li>
+        </ol>
+        <p>That is parity: &minus;30.9 points, the pound at a forward discount, the dollar at a premium. At a 1.2500
+        forward you would collect $1,012,500 against $1,010,000 owed: $2,500 riskless.</p>
+      </div>
+      <p>The book writes F<sub>f/d</sub> = S<sub>f/d</sub>(1 + r<sub>f</sub>) &divide; (1 + r<sub>d</sub>) (p.258),
+      then scales each rate by &tau; = days &divide; 360 (p.260): d is the quote&rsquo;s base, f its price currency,
+      whatever your home.</p>
+      <p><b>Forward rate versus expected spot (printed pp.259&ndash;260, PDF 267&ndash;268).</b> Read as a forecast,
+      the forward says the pound loses about 0.25%, its 90-day interest edge. Yet higher rates usually draw money in, and
+      forwards predict poorly: a discount reflects the rate gap, not expected depreciation.</p>
+
+      <p><b>Module 7 in brief (printed pp.231&ndash;247, PDF 239&ndash;255).</b> A fixed rate, free capital and
+      independent monetary policy cannot coexist: under a peg with open capital, a rate cut drives capital out, and
+      defending the peg pushes rates back up.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Regimes, least to most flexible</caption>
+          <thead><tr><th>Regime</th><th>The point</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Dollarization, monetary union</td><td class="txt">no own currency or policy; credibility, not creditworthiness</td></tr>
+            <tr><td class="txt">Currency board</td><td class="txt">fixed by law, base money fully backed; no lender of last resort</td></tr>
+            <tr><td class="txt">Fixed parity</td><td class="txt">band up to &plusmn;1%, discretionary reserves; can be attacked</td></tr>
+            <tr><td class="txt">Target zone</td><td class="txt">band up to &plusmn;2%</td></tr>
+            <tr><td class="txt">Crawling peg</td><td class="txt">small, frequent resets</td></tr>
+            <tr><td class="txt">Managed float</td><td class="txt">intervention, no stated target</td></tr>
+            <tr><td class="txt">Independent float</td><td class="txt">market rate, independent policy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A trade deficit is financed by a capital account surplus. Capital moves on expectations, so it drives rates
+      in the short to intermediate run, trade in the long run. Under a peg, interest rates absorb the flows; under a
+      float, the rate moves. Controls protect strategic industries, stop crisis flight (hot portfolio money, not
+      FDI), support a peg, keep rates low or raise revenue, via taxes, reserve rules on inflows, quotas or bans. Costs:
+      administration, loopholes, delayed adjustment, lost investor trust.</p>
+      <div class="sie-block traps">
+        <b>Assumptions and exceptions</b>
+        <ul>
+          <li>Parity needs riskless deposits and a forward hedge (p.258).</li>
+          <li>Points grow roughly, not exactly, with time: 180 days gives &minus;61.0, less than double &minus;30.9 (p.261).</li>
+        </ul>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Base &rarr; direction &rarr; equation &rarr; check</li>
+          <li>Curriculum A/B = A per one B; screen X/Y = curriculum Y/X</li>
+          <li>Points = (F &minus; S) &times; 10,000; yen &times; 100</li>
+          <li>Higher rate &rarr; forward discount; not a forecast</li>
+        </ul>
+      </div>
+
+      <h3>References</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Module 7: Capital Flows and the FX Market, and Learning Module 8: Exchange Rate Calculations (printed pages, PDF pages)</caption>
+          <thead><tr><th>Section</th><th>Printed</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Module 7: exchange rate quotations</td><td>227&ndash;230</td><td>235&ndash;238</td></tr>
+            <tr><td class="txt">Module 7: the ideal currency regime</td><td>231&ndash;232</td><td>239&ndash;240</td></tr>
+            <tr><td class="txt">Module 7: a taxonomy of currency regimes</td><td>235&ndash;242</td><td>243&ndash;250</td></tr>
+            <tr><td class="txt">Module 7: exchange rates and the trade balance</td><td>243&ndash;244</td><td>251&ndash;252</td></tr>
+            <tr><td class="txt">Module 7: capital restrictions</td><td>244&ndash;247</td><td>252&ndash;255</td></tr>
+            <tr><td class="txt">Module 7: practice problems and solutions</td><td>248&ndash;250</td><td>256&ndash;258</td></tr>
+            <tr><td class="txt">Module 8: cross-rate calculations</td><td>252&ndash;255</td><td>260&ndash;263</td></tr>
+            <tr><td class="txt">Module 8: forward rate calculations</td><td>256&ndash;263</td><td>264&ndash;271</td></tr>
+            <tr><td class="txt">Module 8: practice problems and solutions</td><td>264&ndash;266</td><td>272&ndash;274</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="recap">
+        <b>Worth opening separately</b>
+        <ul>
+          <li>Module 7, Exhibit 5, &ldquo;Exchange Rate Quote Conventions&rdquo; (printed p.228, PDF 236): every major code and name beside the ratio it stands for, the full version of the first table above.</li>
+          <li>Module 8, Exhibit 1, &ldquo;Sample Spot and Forward Quotes&rdquo; (printed p.257, PDF 265): a spot shown to five decimals whose points are still &times; 10,000, and how points grow with maturity.</li>
+          <li>The arbitrage derivation (Module 8, printed pp.257&ndash;259, PDF 265&ndash;267): the two riskless routes side by side, with the d and f mapping.</li>
+          <li>Lessons <a href="../11/2026-11-28-cfa1.html">13</a> and <a href="../11/2026-11-29-cfa1.html">14</a>: the long-form teaching of both modules.</li>
+          <li>Book slip: the printed solution to Module 8&rsquo;s practice question 7 shows a multiplication where forward minus spot is meant (p.266, PDF 274).</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> CFA Institute, CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Modules 7 and 8. Printed pages are the book&rsquo;s own page numbers; PDF pages are the file&rsquo;s page count. The explanations are original; every rate, interest rate and trade in the examples is hypothetical.</p>
+      <p><strong>Progress.</strong> Read from your study workbook&rsquo;s status fields. Your notes are read but never published, and a lesson being sent never counts as studying.</p>
+      <p><strong>Corrections.</strong> None.</p>
+      <p><a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-02-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+</body>
+</html>
