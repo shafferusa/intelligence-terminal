@@ -1,80 +1,8 @@
 {
- "fetched": "2026-12-03T06:47:42-05:00",
+ "fetched": "2026-12-04T06:45:00-05:00",
  "earnings_fetched": "2026-11-29",
  "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-03T07:00",
-   "type": "earnings",
-   "name": "Kroger ($1.19), Dollar General ($1.46) BMO; Ulta ($5.75) AMC; Hormel, SAIC",
-   "importance": "Medium",
-   "reason": "Consumer",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-03T08:30",
-   "type": "macro",
-   "name": "Jobless claims (~188K vs 189K); Challenger 7:30",
-   "importance": "Medium",
-   "reason": "Jobs",
-   "source": "Econ calendar"
-  },
-  {
-   "ts_et": "2026-12-03T09:00",
-   "type": "fx",
-   "name": "Bessent-Katayama video call (Nikkei, as relayed)",
-   "importance": "High",
-   "reason": "Yen intervention risk",
-   "source": "Nikkei via Seoul Economic Daily"
-  },
-  {
-   "ts_et": "2026-12-03T10:00",
-   "type": "politics",
-   "name": "Senate Banking: Huang sole witness on export controls",
-   "importance": "High",
-   "reason": "Nvidia oversight",
-   "source": "Senate Banking Committee via The Hill"
-  },
-  {
-   "ts_et": "2026-12-03T10:00",
-   "type": "macro",
-   "name": "ISM services (~54.6 vs 54.5); factory orders",
-   "importance": "Medium",
-   "reason": "Services",
-   "source": "FXEmpire"
-  },
-  {
-   "ts_et": "2026-12-03T11:00",
-   "type": "auction",
-   "name": "Treasury announces 3y/10y/30y refunding sizes (auctions week of Dec 8, issue Dec 15)",
-   "importance": "Medium",
-   "reason": "Supply",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-03T11:30",
-   "type": "auction",
-   "name": "4-week $100B and 8-week $95B bills",
-   "importance": "Low",
-   "reason": "Bill supply",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-03T16:00",
-   "type": "corporate",
-   "name": "Tesla annual meeting (Musk, Denholm, Straubel re-election; say-on-pay)",
-   "importance": "Low",
-   "reason": "Governance",
-   "source": "Tesla proxy"
-  },
-  {
-   "ts_et": "2026-12-03T16:05",
-   "type": "earnings",
-   "name": "Ulta ($5.79), DocuSign ($1.20), Samsara, UiPath, SentinelOne, Guidewire AMC",
-   "importance": "Medium",
-   "reason": "Consumer/software",
-   "source": "Finnhub"
-  },
   {
    "ts_et": "2026-12-04T00:00",
    "type": "cb",
@@ -132,6 +60,14 @@
    "source": "WESA; Al Jazeera"
   },
   {
+   "ts_et": "2026-12-06T10:54",
+   "type": "launch",
+   "name": "Falcon 9 OneWeb 21 (Vandenberg)",
+   "importance": "Low",
+   "reason": "Broadband constellation",
+   "source": "Launch Library 2"
+  },
+  {
    "ts_et": "2026-12-07T00:00",
    "type": "cb",
    "name": "European Parliament hearing for Hernandez de Cos (ECB president nominee)",
@@ -148,12 +84,36 @@
    "source": "southfayette.org"
   },
   {
+   "ts_et": "2026-12-07T16:05",
+   "type": "earnings",
+   "name": "GameStop earnings (est. $0.30)",
+   "importance": "Low",
+   "reason": "Retail favourite",
+   "source": "Finnhub"
+  },
+  {
    "ts_et": "2026-12-07T22:30",
    "type": "cb",
    "name": "RBA decision",
    "importance": "Medium",
    "reason": "Hold ~97% priced",
    "source": "RBA schedule"
+  },
+  {
+   "ts_et": "2026-12-08T06:30",
+   "type": "earnings",
+   "name": "AutoZone earnings (est. $35.58)",
+   "importance": "Low",
+   "reason": "Consumer",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-08T20:00",
+   "type": "local",
+   "name": "Mt. Lebanon 2027 budget vote (EIT to 1.0%)",
+   "importance": "Low",
+   "reason": "Local tax",
+   "source": "mtlebanon.org"
   },
   {
    "ts_et": "2026-12-09T09:00",
@@ -188,12 +148,28 @@
    "source": "WPXI, TribLive"
   },
   {
+   "ts_et": "2026-12-10T00:00",
+   "type": "local",
+   "name": "Pittsburgh budget public hearing; votes Dec 15, Dec 17",
+   "importance": "Low",
+   "reason": "Local",
+   "source": "pittsburghpa.gov"
+  },
+  {
    "ts_et": "2026-12-11T23:59",
    "type": "politics",
    "name": "Government funding lapses without stopgap",
    "importance": "High",
    "reason": "Shutdown risk",
    "source": "NPR, Punchbowl"
+  },
+  {
+   "ts_et": "2026-12-11T23:59",
+   "type": "politics",
+   "name": "Federal funding deadline",
+   "importance": "High",
+   "reason": "Shutdown risk Dec 12",
+   "source": "AP"
   },
   {
    "ts_et": "2026-12-14T00:00",
