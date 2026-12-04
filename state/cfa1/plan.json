@@ -1,8 +1,8 @@
 {
  "system": "cfa1",
- "version": 12,
+ "version": 13,
  "created": "2026-11-15",
- "revised": "2026-11-29",
+ "revised": "2026-12-03",
  "start": "2026-11-16",
  "exam": {
   "date": "2027-05-15",
@@ -87,6 +87,12 @@
    "date": "2026-11-29",
    "summary": "Logan's Nov 29 follow-up: Fridays are off days and overloaded days are split into two. He chose: every Friday off; each module estimated at 4 or more hours split over two days; no planned round-2 day (a module under 90% on its course retest gets the next day as its round 2, and that week's Friday absorbs the slide); the Financial Modeling PSM moves after the exam with Python; the first pass ends May 6 and the final week keeps two full mocks (May 8 and May 11) instead of four. He expects to do more than one module on some weekends, so lessons follow his actual progress and the plan will be re-flowed as he gets ahead.",
    "snapshot": "state/cfa1/plan-history/v11.json"
+  },
+  {
+   "version": 13,
+   "date": "2026-12-03",
+   "summary": "Logan's Dec 3 evening message: he stopped the Economics mastery exam after Module 1 and asked for the exam to be rebuilt at the length and difficulty of the official practice questions, in plain wording. At his request, Friday Dec 4 (an off day) becomes a Module 1 review (a queued, definition-first lesson) and his attempt at the revised Economics mastery exam: 160 questions, 20 per module, 18 of 20 needed in every module. The 90% gate still holds: no FSA prerequisite or FSA work until every Economics module passes, and Dec 5 is the round 2 for any module that misses. The dates after that get re-flowed once his Dec 4 result is in.",
+   "snapshot": "state/cfa1/plan-history/v12.json"
   }
  ],
  "days": [
@@ -2915,20 +2921,22 @@
    "date": "2026-12-04",
    "dow": "Fri",
    "lesson": 19,
-   "kind": "buffer",
-   "phase": "Off day",
-   "course": null,
-   "assignment": "Friday off: rest, or catch up on anything unfinished (a round-2 retest or a module that slipped).",
-   "core_hours": 0,
+   "kind": "retest",
+   "phase": "Course retest",
+   "course": "Economics",
+   "assignment": "Revised Economics mastery exam: first review Module 1 with this morning's lesson and the pages it lists, then take the revised exam (Module Retests > Economics > Econ Mastery Exam M1-M8 2026-12-04.xlsx; 160 questions, 20 per module; two sittings are fine: Modules 1–4, save, then 5–8). Each module is scored on its own and must reach 18 of 20 before the FSA prerequisite days start. If a module misses, tomorrow is its round 2. Log the total in Attempted/Correct and each module's score in your notes.",
+   "core_hours": 5,
    "psm_hours": 0,
-   "questions_target": 0,
+   "questions_target": 160,
    "content_pages": 0,
    "reading": [],
    "online_only": [],
    "psm_items": [],
    "les_ids": [],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v13 (2026-12-03): at Logan's request, this Friday off day became the revised Economics mastery exam, with a Module 1 review first.",
+   "queued": "state/cfa1/queue/2026-12-04-cfa1.html",
+   "note": "Queued lesson, written and checked in advance at Logan's request: a definition-first Module 1 review before his revised Economics mastery exam tonight. Follow Step 4's queued-lesson rules exactly: change only the WORKBOOK FACTS line (one to three short lines) and the record's workbook and run_note. Do not run use-refresher, do not add a Clearing up box, and do not start a round 2 or mention version-2 quizzes today: tonight's revised mastery exam is the Economics course retest, and Claude on his PC handles any retest. Run finish with --long-ok \"Logan asked for a definition-first review of ten Module 1 ideas before his revised Economics mastery exam\"."
   },
   {
    "date": "2026-12-05",
@@ -3047,7 +3055,8 @@
     "book-pp-V2-LM06"
    ],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks.",
+   "note": "Economics gate: yesterday (Dec 4) was the revised Economics mastery exam, the Economics course retest. Read his Dec 4 row and notes. If any Economics module is under 18 of 20, or no Dec 4 result is logged yet, do not start FSA prerequisite or FSA material: today is the round 2 for those modules (or a definition-first review of Modules 1 and 8 if nothing is logged), with plan_item null and plan_changes saying why. Claude on his PC builds any module re-test and re-flows the plan after his result. If every module passed, follow next_item as usual."
   },
   {
    "date": "2026-12-06",
