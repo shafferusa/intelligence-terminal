@@ -1,56 +1,8 @@
 {
- "fetched": "2026-12-04T06:45:00-05:00",
+ "fetched": "2026-12-06T09:19:42-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV).",
  "events": [
-  {
-   "ts_et": "2026-12-04T00:00",
-   "type": "cb",
-   "name": "RBI decision (repo 5.50%)",
-   "importance": "Low",
-   "reason": "EM rates",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-12-04T07:55",
-   "type": "launch",
-   "name": "Falcon 9 CHORUS (Cape Canaveral)",
-   "importance": "Low",
-   "reason": "Commercial EO",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-04T08:30",
-   "type": "macro",
-   "name": "November employment report (NFP ~90K; UR 4.1%; AHE +0.2%)",
-   "importance": "Critical",
-   "reason": "Fed path after Dec 9",
-   "source": "Reuters poll via Globe and Mail"
-  },
-  {
-   "ts_et": "2026-12-04T09:00",
-   "type": "politics",
-   "name": "Paris shadow-fleet ministerial (France/UK)",
-   "importance": "Medium",
-   "reason": "Russia oil enforcement",
-   "source": "Reuters via Japan Times"
-  },
-  {
-   "ts_et": "2026-12-04T10:00",
-   "type": "macro",
-   "name": "Michigan sentiment prelim Dec (52.6-53.8 vs 51.5)",
-   "importance": "Medium",
-   "reason": "Inflation expectations",
-   "source": "Univ. of Michigan; calendars"
-  },
-  {
-   "ts_et": "2026-12-04T15:02",
-   "type": "launch",
-   "name": "Falcon 9 NROL-132 (Vandenberg; moved from Dec 3 per SpaceX/LL2)",
-   "importance": "Low",
-   "reason": "NRO",
-   "source": "Launch Library 2"
-  },
   {
    "ts_et": "2026-12-06T00:00",
    "type": "local",
@@ -60,12 +12,12 @@
    "source": "WESA; Al Jazeera"
   },
   {
-   "ts_et": "2026-12-06T10:54",
-   "type": "launch",
-   "name": "Falcon 9 OneWeb 21 (Vandenberg)",
-   "importance": "Low",
-   "reason": "Broadband constellation",
-   "source": "Launch Library 2"
+   "ts_et": "2026-12-06T16:59",
+   "type": "politics",
+   "name": "Eisenkot deadline to notify Herzog (11:59 PM Israel)",
+   "importance": "Medium",
+   "reason": "Israel government / Iran war",
+   "source": "Times of Israel, JPost"
   },
   {
    "ts_et": "2026-12-07T00:00",
@@ -84,11 +36,51 @@
    "source": "southfayette.org"
   },
   {
+   "ts_et": "2026-12-07T00:00",
+   "type": "science",
+   "name": "AGU Fall Meeting, San Francisco (Dec 7-11)",
+   "importance": "Low",
+   "reason": "Earth/space science",
+   "source": "agu.org"
+  },
+  {
+   "ts_et": "2026-12-07T09:30",
+   "type": "politics",
+   "name": "Supreme Court orders; argument Int'l Partners for Ethical Care v. Ferguson",
+   "importance": "Low",
+   "reason": "Courts",
+   "source": "supremecourt.gov hearing list"
+  },
+  {
+   "ts_et": "2026-12-07T10:50",
+   "type": "launch",
+   "name": "Falcon 9 OneWeb 21 (Vandenberg)",
+   "importance": "Low",
+   "reason": "Broadband",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-07T13:00",
+   "type": "auction",
+   "name": "3-year note $58B",
+   "importance": "High",
+   "reason": "Refunding supply",
+   "source": "TreasuryDirect; Treasury schedule"
+  },
+  {
    "ts_et": "2026-12-07T16:05",
    "type": "earnings",
    "name": "GameStop earnings (est. $0.30)",
    "importance": "Low",
    "reason": "Retail favourite",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-07T16:05",
+   "type": "earnings",
+   "name": "Toll Brothers (est. $4.95 / $3.55B)",
+   "importance": "Low",
+   "reason": "Housing",
    "source": "Finnhub"
   },
   {
@@ -100,11 +92,35 @@
    "source": "RBA schedule"
   },
   {
+   "ts_et": "2026-12-08T00:00",
+   "type": "corporate",
+   "name": "SpaceX 180-day IPO lock-up expires (~798M-900M+ shares, trackers)",
+   "importance": "Medium",
+   "reason": "Supply",
+   "source": "TIKR, Scripps"
+  },
+  {
    "ts_et": "2026-12-08T06:30",
    "type": "earnings",
    "name": "AutoZone earnings (est. $35.58)",
    "importance": "Low",
    "reason": "Consumer",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-08T13:00",
+   "type": "auction",
+   "name": "10-year note reopening $39B",
+   "importance": "High",
+   "reason": "Supply day before Fed",
+   "source": "TreasuryDirect; Newsquawk"
+  },
+  {
+   "ts_et": "2026-12-08T16:05",
+   "type": "earnings",
+   "name": "Synopsys (est. $4.21 / $2.61B); Casey's",
+   "importance": "Low",
+   "reason": "Chip design software",
    "source": "Finnhub"
   },
   {
@@ -140,6 +156,30 @@
    "source": "Federal Reserve"
   },
   {
+   "ts_et": "2026-12-09T14:00",
+   "type": "fed",
+   "name": "FOMC decision + SEP; press conference 14:30",
+   "importance": "Critical",
+   "reason": "+25bp ~93% priced; 2027 dots",
+   "source": "Federal Reserve; CME FedWatch as relayed"
+  },
+  {
+   "ts_et": "2026-12-09T16:05",
+   "type": "earnings",
+   "name": "Broadcom (est. $3.82-3.89 / $34.9-35.6B), Adobe (est. $6.46 / $6.97B), Lululemon (Finnhub)",
+   "importance": "Critical",
+   "reason": "AI demand",
+   "source": "Finnhub; Motley Fool"
+  },
+  {
+   "ts_et": "2026-12-09T23:59",
+   "type": "corporate",
+   "name": "Nvidia 10-Q extension deadline (NT 10-Q)",
+   "importance": "High",
+   "reason": "Governance",
+   "source": "NT 10-Q as summarised"
+  },
+  {
    "ts_et": "2026-12-10T00:00",
    "type": "local",
    "name": "Pittsburgh budget public hearing",
@@ -154,6 +194,46 @@
    "importance": "Low",
    "reason": "Local",
    "source": "pittsburghpa.gov"
+  },
+  {
+   "ts_et": "2026-12-10T06:30",
+   "type": "earnings",
+   "name": "Ciena (est. $2.13 / $1.79B)",
+   "importance": "Low",
+   "reason": "Optical AI",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-10T08:30",
+   "type": "macro",
+   "name": "November CPI (headline ~0.0/-0.1% m/m, core ~0.2% nowcast) + jobless claims",
+   "importance": "Critical",
+   "reason": "Inflation after Fed",
+   "source": "Cleveland Fed nowcast, Kalshi as reported"
+  },
+  {
+   "ts_et": "2026-12-10T09:01",
+   "type": "launch",
+   "name": "Falcon 9 NROL-53 (Vandenberg)",
+   "importance": "Low",
+   "reason": "NRO",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-10T13:00",
+   "type": "auction",
+   "name": "30-year bond reopening $22B",
+   "importance": "High",
+   "reason": "Long-end supply on CPI day",
+   "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-10T16:05",
+   "type": "earnings",
+   "name": "Costco (est. $4.94-5.02 / $74.7-76.0B)",
+   "importance": "Medium",
+   "reason": "Consumer",
+   "source": "Finnhub; Investing.com"
   },
   {
    "ts_et": "2026-12-11T23:59",
@@ -212,6 +292,22 @@
    "source": "TribLive"
   },
   {
+   "ts_et": "2026-12-17T00:00",
+   "type": "politics",
+   "name": "Lutnick public testimony on chip exports",
+   "importance": "Medium",
+   "reason": "Nvidia/Megaspeed",
+   "source": "As reported"
+  },
+  {
+   "ts_et": "2026-12-17T19:36",
+   "type": "launch",
+   "name": "Ariane 6 Metop-SG B1 (Kourou)",
+   "importance": "Low",
+   "reason": "Weather satellite",
+   "source": "Launch Library 2"
+  },
+  {
    "ts_et": "2026-12-18T00:00",
    "type": "cb",
    "name": "BoJ decision (Dec 17-18)",
@@ -222,5 +318,5 @@
  ],
  "weather_grid": "https://api.weather.gov/gridpoints/PBZ/74,62/forecast",
  "fomc_next": "2026-12-09",
- "holiday_note": "Week of 2026-11-30: no NYSE holidays or early closes."
+ "holiday_note": "Week of 2026-12-07: no NYSE holidays or early closes (next: Dec 24 1 PM early close, Dec 25 closed)."
 }
