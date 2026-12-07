@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Closing Brief — Mon, Dec 7, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-07",
+    "slot": "pm",
+    "title": "Closing Brief — Mon, Dec 7, 2026",
+    "path": "reports/2026/12/2026-12-07-pm.html",
+    "summary": "Tesla fell 10% after it and SpaceX ended merger talks over valuation, and Nvidia slid another 5.7% to $130.87 on its delayed filing, pulling the S&P 500 down 1.0% and the Nasdaq 1.5% in broad selling, while Treasury sold 3-year notes at 4.819%, oil fell 2% and the VIX rose to 23 ahead of Wednesday's expected Fed hike.",
+    "headlines": [
+      "Tesla −10% as Tesla and SpaceX end merger talks over valuation; SpaceX −2.9% before lock-up ends",
+      "Nvidia −5.7% to $130.87 ahead of Wednesday 10-Q deadline; S&P −1.0%, Nasdaq −1.5%",
+      "3-year notes sell at 4.819%; 10-year ~5.00%; VIX 23 two days before Fed"
+    ],
+    "reading_minutes": 25,
+    "generated_at": "2026-12-07T16:43:20-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="pm">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Closing Edition</p>
+      <h1>Tesla sinks 10% as SpaceX merger talks end, and Nvidia&rsquo;s slide drags the S&amp;P down 1%</h1>
+      <p class="paper-dateline">
+        Monday, December 7, 2026 <span class="sep">&middot;</span> 25 min read
+      </p>
+      <p class="paper-standfirst">
+        Tesla and SpaceX called off their merger talks over valuation and Nvidia fell another 5.7% on its delayed filing and Taiwan shipment review, pulling the S&amp;P 500 down 1.0% and the Nasdaq 1.5%. This time the selling reached most stocks, while Treasuries held near 5%, oil fell 2% and the VIX rose to 23 two days before an expected Fed hike.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>The tape.</b> The S&amp;P 500 fell 1.02% to 7,222.54, the Nasdaq 1.49% to 23,826.03 and the Dow 0.67% to 50,420.61. The Russell 2000 lost 1.72%. Unlike Friday, the losses were broad: the equal-weight S&amp;P fund fell 0.91%, almost as much as SPY (&minus;0.95%). Only communication services rose among the eleven sectors.</li>
+          <li><b>Tesla and SpaceX.</b> Both companies filed notices on Monday saying their special committees could not agree on terms, including valuation, and have been dissolved. Tesla fell 10.36% to $368.12 on more than twice its usual volume. SpaceX fell 2.89% to $128.20, further below its $135 IPO price, the day before its first large share lock-up ends.</li>
+          <li><b>Nvidia and chips.</b> Nvidia fell 5.72% to $130.87, about $6 above its 52-week low. It was the biggest single drag on the S&amp;P 500 (AP). Micron lost 6.7%, Dell 5.9%, TSMC&rsquo;s U.S. shares 4.9% and the semiconductor fund 4.0%. The 10-Q that Nvidia says it will file by Wednesday is now the most closely watched filing of the week.</li>
+          <li><b>Rates and the Fed.</b> The 10-year held at about 5.00% (Cboe, &minus;2bp). Treasury sold $58 billion of 3-year notes at 4.819%, with bids 2.74 times the amount offered. A quarter-point hike on Wednesday remains the market&rsquo;s base case. The VIX rose 7% to 23.26, and the 9-day index rose more, to 25.38.</li>
+          <li><b>Everything else.</b> WTI fell 2.3% to about $81.3 and Brent to about $89.6. Gold rose 0.5% to $3,803. The dollar index slipped 0.2% to 104.67. Bitcoin held near $47,500 after last week&rsquo;s fall, and Coinbase rose 7.9%.</li>
+          <li><b>Beyond markets.</b> Congress still had no published funding text as of Monday, four days before the Friday-night deadline; Iran war funding limits remain the main dispute. In Israel, a Knesset vote on Gadi Eisenkot&rsquo;s proposed government is expected Thursday at the earliest.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-board">
+      <h2 id="s-board">The Board</h2>
+      <div class="board">
+        <div class="board-head">
+          <h3>Watchlist &mdash; closing levels</h3>
+          <span class="board-asof">4:00 PM ET close &middot; Dec 7, 2026</span>
+        </div>
+        <div class="board-scroll">
+          <table class="board-table">
+            <caption class="visually-hidden">Watchlist closing levels, changes and 52-week position, Dec 7, 2026.</caption>
+            <thead>
+              <tr><th class="sym">Symbol</th><th>Price</th><th>Chg</th><th>%Chg</th><th>52-week range</th><th>Volume</th><th>Avg vol</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th colspan="7">US equity</th></tr>
+              <tr><td class="sym">SPY<small>SPDR S&amp;P 500 ETF Trust</small></td><td>721.14</td><td class="down">&minus;6.94</td><td class="down">&minus;0.95%</td><td class="range-cell"><span class="range-nums">629.28 &ndash; 781.62</span><span class="range-bar" style="--pos:60"><i></i></span></td><td>37M</td><td>59M</td></tr>
+              <tr><td class="sym">QQQM<small>Invesco NASDAQ 100 ETF</small></td><td>265.27</td><td class="down">&minus;4.25</td><td class="down">&minus;1.58%</td><td class="range-cell"><span class="range-nums">228.75 &ndash; 314.12</span><span class="range-bar" style="--pos:43"><i></i></span></td><td>3.8M</td><td>5.8M</td></tr>
+              <tr><td class="sym">DIA<small>SPDR Dow Jones Industrial Average ETF</small></td><td>504.42</td><td class="down">&minus;3.14</td><td class="down">&minus;0.62%</td><td class="range-cell"><span class="range-nums">450.44 &ndash; 546.75</span><span class="range-bar" style="--pos:56"><i></i></span></td><td>2.0M</td><td>3.3M</td></tr>
+              <tr><td class="sym">IWM<small>iShares Russell 2000 ETF</small></td><td>271.44</td><td class="down">&minus;4.36</td><td class="down">&minus;1.58%</td><td class="range-cell"><span class="range-nums">238.69 &ndash; 305.18</span><span class="range-bar" style="--pos:49"><i></i></span></td><td>19M</td><td>26M</td></tr>
+              <tr><td class="sym">MAGS<small>Roundhill Magnificent Seven ETF</small></td><td>64.50</td><td class="down">&minus;0.90</td><td class="down">&minus;1.38%</td><td class="range-cell"><span class="range-nums">55.09 &ndash; 74.78</span><span class="range-bar" style="--pos:48"><i></i></span></td><td>3.9M</td><td>5.2M</td></tr>
+              <tr><td class="sym">RSP<small>Invesco S&amp;P 500 Equal Weight ETF</small></td><td>217.78</td><td class="down">&minus;2.00</td><td class="down">&minus;0.91%</td><td class="range-cell"><span class="range-nums">187.36 &ndash; 224.20</span><span class="range-bar" style="--pos:83"><i></i></span></td><td>11M</td><td>10M</td></tr>
+              <tr class="group"><th colspan="7">Sectors</th></tr>
+              <tr><td class="sym">SMH<small>VanEck Semiconductor ETF</small></td><td>423.32</td><td class="down">&minus;17.47</td><td class="down">&minus;3.96%</td><td class="range-cell"><span class="range-nums">338.06 &ndash; 671.83</span><span class="range-bar" style="--pos:26"><i></i></span></td><td>8.8M</td><td>12M</td></tr>
+              <tr><td class="sym">XLK<small>Technology Select Sector SPDR</small></td><td>157.23</td><td class="down">&minus;3.58</td><td class="down">&minus;2.23%</td><td class="range-cell"><span class="range-nums">126.68 &ndash; 203.25</span><span class="range-bar" style="--pos:40"><i></i></span></td><td>12M</td><td>16M</td></tr>
+              <tr><td class="sym">XLF<small>Financial Select Sector SPDR</small></td><td>56.25</td><td class="down">&minus;0.20</td><td class="down">&minus;0.35%</td><td class="range-cell"><span class="range-nums">47.67 &ndash; 60.04</span><span class="range-bar" style="--pos:69"><i></i></span></td><td>28M</td><td>39M</td></tr>
+              <tr><td class="sym">KRE<small>SPDR S&amp;P Regional Banking ETF</small></td><td>65.72</td><td class="down">&minus;1.05</td><td class="down">&minus;1.57%</td><td class="range-cell"><span class="range-nums">61.80 &ndash; 78.35</span><span class="range-bar" style="--pos:24"><i></i></span></td><td>18M</td><td>17M</td></tr>
+              <tr><td class="sym">XLE<small>Energy Select Sector SPDR</small></td><td>62.49</td><td class="down">&minus;0.42</td><td class="down">&minus;0.67%</td><td class="range-cell"><span class="range-nums">43.77 &ndash; 70.15</span><span class="range-bar" style="--pos:71"><i></i></span></td><td>24M</td><td>30M</td></tr>
+              <tr class="group"><th colspan="7">Rates &amp; credit</th></tr>
+              <tr><td class="sym">US3M<small>U.S. 3-month Treasury bill</small></td><td>4.23%</td><td class="up">+1bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">US10Y<small>U.S. 10-year Treasury note</small></td><td>5.00%</td><td class="down">&minus;2bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">TLT<small>iShares 20+ Year Treasury Bond ETF</small></td><td>80.63</td><td class="up">+0.12</td><td class="up">+0.15%</td><td class="range-cell"><span class="range-nums">76.43 &ndash; 90.86</span><span class="range-bar" style="--pos:29"><i></i></span></td><td>21M</td><td>39M</td></tr>
+              <tr><td class="sym">IEF<small>iShares 7-10 Year Treasury Bond ETF</small></td><td>90.97</td><td class="up">+0.09</td><td class="up">+0.10%</td><td class="range-cell"><span class="range-nums">88.64 &ndash; 98.05</span><span class="range-bar" style="--pos:25"><i></i></span></td><td>10M</td><td>11M</td></tr>
+              <tr><td class="sym">TIP<small>iShares TIPS Bond ETF</small></td><td>104.36</td><td class="up">+0.15</td><td class="up">+0.14%</td><td class="range-cell"><span class="range-nums">103.76 &ndash; 111.98</span><span class="range-bar" style="--pos:7"><i></i></span></td><td>1.4M</td><td>2.7M</td></tr>
+              <tr><td class="sym">LQD<small>iShares iBoxx $ IG Corporate Bond ETF</small></td><td>103.21</td><td class="down">&minus;0.03</td><td class="down">&minus;0.03%</td><td class="range-cell"><span class="range-nums">101.20 &ndash; 111.93</span><span class="range-bar" style="--pos:19"><i></i></span></td><td>24M</td><td>26M</td></tr>
+              <tr><td class="sym">HYG<small>iShares iBoxx $ HY Corporate Bond ETF</small></td><td>76.16</td><td class="down">&minus;0.19</td><td class="down">&minus;0.25%</td><td class="range-cell"><span class="range-nums">76.12 &ndash; 81.24</span><span class="range-bar" style="--pos:1"><i></i></span></td><td>31M</td><td>39M</td></tr>
+              <tr class="group"><th colspan="7">Commodities, FX &amp; volatility</th></tr>
+              <tr><td class="sym">GLD<small>SPDR Gold Shares</small></td><td>346.38</td><td class="down">&minus;0.53</td><td class="down">&minus;0.15%</td><td class="range-cell"><span class="range-nums">313.96 &ndash; 509.70</span><span class="range-bar" style="--pos:17"><i></i></span></td><td>8.3M</td><td>11M</td></tr>
+              <tr><td class="sym">USO<small>United States Oil Fund</small></td><td>135.47</td><td class="down">&minus;3.11</td><td class="down">&minus;2.24%</td><td class="range-cell"><span class="range-nums">65.99 &ndash; 171.82</span><span class="range-bar" style="--pos:66"><i></i></span></td><td>2.3M</td><td>3.5M</td></tr>
+              <tr><td class="sym">DXY<small>U.S. Dollar Index</small></td><td>104.67</td><td class="down">&minus;0.23</td><td class="down">&minus;0.22%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">VIX<small>Cboe Volatility Index</small></td><td>23.26</td><td class="up">+1.59</td><td class="up">+7.34%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="group"><th colspan="7">International &amp; crypto</th></tr>
+              <tr><td class="sym">EEM<small>iShares MSCI Emerging Markets ETF</small></td><td>58.03</td><td class="down">&minus;1.10</td><td class="down">&minus;1.86%</td><td class="range-cell"><span class="range-nums">52.58 &ndash; 71.57</span><span class="range-bar" style="--pos:29"><i></i></span></td><td>24M</td><td>33M</td></tr>
+              <tr><td class="sym">VGK<small>Vanguard FTSE Europe ETF</small></td><td>86.86</td><td class="up">+0.61</td><td class="up">+0.71%</td><td class="range-cell"><span class="range-nums">78.70 &ndash; 93.29</span><span class="range-bar" style="--pos:56"><i></i></span></td><td>6.7M</td><td>2.4M</td></tr>
+              <tr><td class="sym">BTC<small>Grayscale Bitcoin Mini Trust ETF</small></td><td>21.06</td><td class="down">&minus;0.48</td><td class="down">&minus;2.23%</td><td class="range-cell"><span class="range-nums">20.36 &ndash; 43.36</span><span class="range-bar" style="--pos:3"><i></i></span></td><td>13M</td><td>2.8M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="small muted">Official closes, volume and 52-week ranges come from Yahoo Finance. Volume is as reported at the close and can rise with late prints; average volume covers the prior 20 sessions. Treasury has still not published its official par curves for Friday or Monday, so the two yield rows show Cboe&rsquo;s 13-week bill and 10-year note yield indexes at about 3 PM, with changes from Friday. The dollar index is its late-afternoon level, and the VIX is its 4:15 PM close.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Tesla and SpaceX end merger talks over valuation, and Tesla loses a tenth of its value</h3>
+          <p class="story-deck">Both companies said their special committees could not agree on price and have been dissolved. Tesla shareholders had been pricing in a deal, and SpaceX&rsquo;s holders now face a lock-up expiry without one.</p>
+          <div class="story-body">
+            <p>Tesla and SpaceX each filed a Form 8-K dated Monday, Dec 7. Tesla&rsquo;s filing says the two companies&rsquo; special committees had been negotiating the terms of a possible combination but were &ldquo;unable to reach agreement on the terms, including, among other things, with respect to valuation.&rdquo; Tesla&rsquo;s committee has been dissolved and its advisers&rsquo; engagements ended. SpaceX&rsquo;s filing says the parties could not agree on price and other terms, that its board has dissolved its own committee, and that it will continue with its stand-alone strategy (company filings, as excerpted in search results; SEC not consulted directly). The committees were set up in October, after shareholder requests. Elon Musk, who controls both companies, was excluded from the committees&rsquo; work.</p>
+            <p>Tesla fell 10.36% to $368.12, after trading as low as $357.69, on 72.6 million shares, more than twice its 20-day average (Yahoo Finance). The fall took the consumer-discretionary sector down 2.2%. SpaceX rose before the open and then fell 2.89% to $128.20, 5% below its $135 IPO price. The Wall Street Journal had reported on Nov 29 that the all-stock deal under discussion valued the combined company at about $3.4 trillion, with SpaceX at roughly $1.8 trillion and Tesla at $1.6 trillion (as relayed). Dan Ives of Yorkville Ives said Tesla would have needed a value above $475 a share for a deal to work and that one could still happen eventually, but is &ldquo;clearly off for now&rdquo; (as reported).</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Part of Tesla&rsquo;s value had rested on owning a share of SpaceX through a merger; today&rsquo;s drop is a rough measure of how much investors had priced in. For SpaceX, the timing is awkward: trackers estimate about 798 million shares become free to sell when the 180-day lock-up ends after Tuesday&rsquo;s close. Musk&rsquo;s own stake remains locked until June 2027 (trackers, not a company filing).
+            </div>
+          </div>
+          <p class="story-sourceline">Tesla and SpaceX Form 8-K filings, Dec 7 (as excerpted; SEC not consulted directly) &middot; Yahoo Finance (closes, intraday ranges and volume, <em>EOD official</em>) &middot; CNBC, Fox Business, Al Jazeera, Benzinga (as reported) &middot; The Wall Street Journal (Nov 29, as relayed).</p>
+        </article>
+
+        <article class="story">
+          <h3>Nvidia falls another 5.7% to $130.87 as its 10-Q deadline nears</h3>
+          <p class="story-deck">Friday&rsquo;s late-filing notice cited weak internal controls and a review of shipments to Taiwan. Taiwan&rsquo;s market fell 5% overnight, and Nvidia added to Friday&rsquo;s 7.8% loss.</p>
+          <div class="story-body">
+            <p>Nvidia closed at $130.87, down $7.94, after trading as low as $126.54. Its 52-week low is $124.50. Volume was 326 million shares, slightly below average. The stock is now 32% below its 50-day average. The Associated Press named Nvidia the heaviest weight on the S&amp;P 500, and said the company had cited &ldquo;material weaknesses&rdquo; in its financial-reporting controls tied to the conduct of chief executive Jensen Huang and a former executive (as reported).</p>
+            <p>The notice also said Nvidia is re-evaluating &ldquo;certain shipments of controlled products in Taiwan&rdquo; for compliance with U.S. export rules, and told investors to stop relying on PricewaterhouseCoopers&rsquo; earlier assessment of its controls (as reported). The company has not said which shipments or how many. The rest of the chip and AI-server chain fell with it: Micron &minus;6.7%, Super Micro &minus;5.9%, Dell &minus;5.9%, AMD &minus;5.0%, TSMC &minus;4.9%, Intel &minus;4.9%, Nebius &minus;7.8% and CoreWeave &minus;5.7%. Broadcom held up better (&minus;2.2%) two days before its results, and ASML rose 0.8%.</p>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              Nvidia says it expects to file within the five-day extension, which runs to Wednesday, Dec 9. The filing should show whether the Taiwan review touches reported revenue and what the auditor says. Broadcom reports the same evening, after the Fed.
+            </div>
+          </div>
+          <p class="story-sourceline">Yahoo Finance (closes and volume, <em>EOD official</em>) &middot; AP (market report, as syndicated) &middot; Nvidia Form 12b-25 (as reported by Benzinga, KuCoin News and others; SEC not consulted directly).</p>
+        </article>
+
+        <article class="story">
+          <h3>The selling spreads beyond the biggest stocks</h3>
+          <p class="story-deck">On Friday the average stock barely moved. On Monday the equal-weight index fell nearly as much as the cap-weighted one, and small companies fell more.</p>
+          <div class="story-body">
+            <p>The S&amp;P 500&rsquo;s 1.02% fall follows Friday&rsquo;s 1.47%. AP noted it is the index&rsquo;s first run of back-to-back losses that size since AI stocks began to steady two weeks ago. It closed 4.3% below its 50-day average and 2.0% below its 200-day. The equal-weight fund (RSP) fell 0.91% and the Russell 2000 1.72%. Ten of eleven sectors fell: technology (&minus;2.2%), industrials (&minus;2.2%) and consumer discretionary (&minus;2.2%) led the losses, and materials fell 1.7%. Communication services rose 1.7%, lifted by Meta (+4.0% to $650.60) and Alphabet (+0.8%). Microsoft (+1.9%) and Apple (+1.0%) also rose. We found no company news to explain Meta&rsquo;s gain. Regional banks fell 1.6%. Trading volume was light: SPY traded 37 million shares against a 59 million average.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Friday looked like a sell-off confined to AI hardware. Monday&rsquo;s broader decline, with small caps weaker and the VIX&rsquo;s nine-day index above the thirty-day, suggests traders are reducing risk before a Fed meeting, a CPI report and a funding deadline all land in the same four days. Light volume means the move is not yet a rush for the exits.
+            </div>
+          </div>
+          <p class="story-sourceline">Yahoo Finance (index and fund closes, sector funds, <em>EOD official</em>) &middot; AP (as syndicated by Local10, KVOA and others).</p>
+        </article>
+
+        <article class="story">
+          <h3>Treasury sells $58 billion of 3-year notes at 4.819% as yields hold near 5%</h3>
+          <p class="story-deck">The first of this week&rsquo;s three coupon sales went through without disruption, at a yield below October&rsquo;s 19-year high.</p>
+          <div class="story-body">
+            <p>Treasury sold the new 3-year note at a high yield of 4.819% with a 4.75% coupon. Bids came to 2.74 times the amount offered (TreasuryDirect, <em>EOD official</em>). In October the same auction cleared at 4.932%, the highest 3-year yield since 2006, with a weaker 2.62 bid-to-cover (Dow Jones, as relayed). We could not obtain the pre-auction market yield or the split among bidder types, so we cannot say whether the sale tailed. Treasury also sold $95 billion of 13-week and $82 billion of 26-week bills, with bid-to-cover ratios of 2.61 and 2.83.</p>
+            <p>Yields barely moved. Cboe&rsquo;s 10-year index was 5.00% at 3 PM, down 2 basis points, and the 5-year was 4.84%. FRED&rsquo;s Friday readings, from Treasury: 10-year 5.01%, 2-year 4.79%, 10-year real yield 2.90% and breakeven 2.11%. Treasury has not yet posted its daily par-yield curves for Friday or Monday on its own site. Long Treasury funds edged up (TLT +0.15%). High-yield bonds slipped: HYG fell 0.25% to $76.16, four cents above its 52-week low, and the high-yield spread widened 7 basis points on Friday to 3.55 percentage points (FRED).</p>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              The $39 billion 10-year reopening is Tuesday at 1 PM, the day before the Fed. The $22 billion 30-year follows on Thursday, the same morning as November CPI.
+            </div>
+          </div>
+          <p class="story-sourceline">TreasuryDirect (auction results, <em>EOD official</em>) &middot; Yahoo Finance (Cboe yield indexes, <em>Delayed</em>) &middot; FRED (<em>EOD official</em> Dec 4) &middot; Dow Jones via Morningstar (October auction).</p>
+        </article>
+
+        <article class="story">
+          <h3>Oil falls 2% despite more ship attacks reported around Hormuz</h3>
+          <p class="story-deck">The weekend brought a U.S. strike on a tanker leaving Iran and Iranian claims of tankers burning, but prices fell for a second straight day.</p>
+          <div class="story-body">
+            <p>WTI for January was about $81.28 at 4:26 PM, down 2.25%, and Brent about $89.55 (&minus;2.27%) (Yahoo Finance, <em>Delayed</em>). One report put the settlements at $81.59 and $89.89. Both benchmarks are now about 11% below their 50-day averages. U.S. Central Command said it used precision munitions to disable the Angola-flagged tanker Fogas in the Gulf of Oman after it left an Iranian port and ignored instructions, with no crew injuries; it says 166 commercial vessels have been redirected since July and seven disabled. Iran&rsquo;s Revolutionary Guards say tankers caught fire after striking mines in the strait; shipping trackers cited by one outlet say at least one was hit by a projectile. Neither claim has been independently confirmed.</p>
+            <p><span class="chip">Market narrative</span> Traders have recently put more weight on rising U.S. output and stockpiles, and on the IEA&rsquo;s forecast of a supply surplus, than on the attacks themselves. That is the story the energy press is telling; we cannot confirm it is what moved Monday&rsquo;s price.</p>
+          </div>
+          <p class="story-sourceline">Yahoo Finance (futures, <em>Delayed (+10 min)</em>) &middot; The Circuitry (settlements, single report) &middot; U.S. Central Command (as reported by ABC News and Kurdistan24) &middot; IRGC claims via CBS News (unverified).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-moved">
+      <h2 id="s-moved">What Moved Markets</h2>
+      <div class="story-body">
+        <p><b>Before the open.</b> Tesla was already down about 9% before the bell after the merger filings. <span class="chip">Confirmed catalyst</span> Nvidia was indicated 4&ndash;7% lower after Taiwan&rsquo;s 5% fall. S&amp;P futures were roughly flat at dawn, so the losses built through the day rather than at the open.</p>
+        <p><b>Open to midday.</b> Tesla opened about 12% lower, by one account, and recovered slightly. Nvidia slid toward $127 and the chip names followed. <span class="chip">Likely contributor</span> Nvidia&rsquo;s late-filing notice and Taiwan review, for the chip and AI-server losses, which AP described in the same terms. The 3-year auction at 1 PM caused no visible move in yields.</p>
+        <p><b>Afternoon and close.</b> The S&amp;P closed near the lower end of its day&rsquo;s range (low 7,200.67), and losses widened to smaller companies. <span class="chip">Market narrative</span> Coverage framed the day as investors reducing risk before Wednesday&rsquo;s Fed decision; nothing in the data confirms that reading, but the rise in short-dated volatility is consistent with it. <span class="chip">Unexplained</span> Meta&rsquo;s 4% gain and Coinbase&rsquo;s 7.9% rise, which came without any company news we could find. Coinbase touched a 52-week low of $90.32 before rebounding.</p>
+        <p><b>Cross-asset.</b> Treasuries were steady and gold edged up, while oil fell. The dollar eased 0.2% as the euro rose about half a percent. The VIX rose to 23.26, VIX9D to 25.38 and VIX3M to 23.80: protection over the next week costs more than over the next three months, the pattern before a known event.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-wl">
+      <h2 id="s-wl">Winners &amp; Losers</h2>
+      <div class="story-body">
+        <p><strong>Winners.</strong> Coinbase +7.9% and Strategy +1.0%, with bitcoin steady; Meta +4.0%; Microsoft +1.9%; Apple +1.0%; communication services (XLC +1.7%); GameStop +2.0% ahead of its results; ASML +0.8%.</p>
+        <p><strong>Losers.</strong> Tesla &minus;10.4% (merger talks ended, <span class="chip">Confirmed catalyst</span>); Nebius &minus;7.8%; Micron &minus;6.7%; Dell &minus;5.9% and Super Micro &minus;5.9%; Nvidia &minus;5.7%; CoreWeave &minus;5.7%; AMD &minus;5.0%; TSMC &minus;4.9% and Intel &minus;4.9% (Nvidia and Taiwan, <span class="chip">Likely contributor</span>); AST SpaceMobile &minus;3.8%; SpaceX &minus;2.9%; Oracle &minus;2.8% to $94.80, after a new 52-week low of $92.28.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-changed">
+      <h2 id="s-changed">What Changed Today</h2>
+      <div class="story-body">
+        <p><strong>Tesla and SpaceX.</strong> <em>Previous understanding:</em> CNBC, citing unnamed sources, reported the companies aimed to announce an all-stock merger by Christmas. <em>New:</em> both filed notices ending the talks over valuation and dissolved their committees. <em>Why it matters:</em> a deal that investors had partly priced in is gone, and SpaceX&rsquo;s lock-up expiry now comes without it. <em>Confidence:</em> high; both companies stated it in filings.</p>
+        <p><strong>Nvidia.</strong> <em>This morning:</em> premarket indications of a 4&ndash;7% fall after Taiwan&rsquo;s sell-off. <em>Now:</em> a 5.7% loss to $130.87, near its 52-week low, and AP&rsquo;s account ties the control weaknesses to the conduct of Huang and a former executive. <em>Why it matters:</em> the 10-Q is due Wednesday, the same day as the Fed and Broadcom. <em>Confidence:</em> high on the facts in the notice; the size and nature of the Taiwan issue are unknown.</p>
+        <p><strong>Breadth.</strong> <em>Previous:</em> Friday&rsquo;s sell-off was concentrated in AI names while most stocks held. <em>New:</em> Monday&rsquo;s fall was broad, with small caps worse than large caps. <em>Confidence:</em> moderate that this reflects positioning for the week&rsquo;s events rather than a new view on growth.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><strong>The Fed.</strong> The Fed meets Tuesday and Wednesday, with the decision at 2 PM Wednesday and Chair Warsh&rsquo;s press conference at 2:30. Futures, as relayed last week, put a quarter-point hike to 4.00&ndash;4.25% at about 93&ndash;95%. We found no new FedWatch reading today. Officials are in their quiet period, so no speeches. The new projections, especially for 2027, matter more than the decision: November&rsquo;s 6,000-job loss lowered the market&rsquo;s pricing of later hikes.</p>
+        <p><strong>Inflation and labour.</strong> November CPI is Thursday at 8:30. Consensus, as reported, is a flat headline month (3.7% on the year) and core up 0.2% (2.9% on the year). October CPI rose 0.35% and core 0.30% (FRED). Payrolls are now 159.21 million, essentially unchanged since October; unemployment is 4.0%. Initial claims were 181,000 in the week to Nov 28. Market inflation expectations eased: the 10-year breakeven was 2.11% on Friday, down from 2.18% on Dec 1.</p>
+        <p><strong>Treasury.</strong> Beyond Monday&rsquo;s 3-year sale, the week brings the 10-year reopening on Tuesday and the 30-year on Thursday, both settling Dec 15, and $90 billion of 6-week bills issuing Dec 10 (TreasuryDirect). SOFR was 3.91% on Friday, edging lower. Treasury&rsquo;s own par-yield curve page still shows Dec 3 as its latest date, an unusual two-business-day gap; FRED&rsquo;s Treasury series already carry Friday&rsquo;s values.</p>
+        <p><strong>Global.</strong> The euro rose about 0.5% to roughly $1.089 and the yen was steady near 160.4 per dollar. The Reserve Bank of Australia decides tonight at 10:30 ET, with a hold widely expected; the Bank of Canada decides Wednesday morning and the ECB on Dec 17. European stocks were little changed: the Euro Stoxx 50 fell 0.2% and the DAX 0.5%.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><strong>After the bell.</strong> GameStop (EPS estimate about $0.30) and Toll Brothers (about $4.95 on $3.55 billion of revenue) were due to report after the close (Finnhub). Their results were not available to us at press time. Toll&rsquo;s update on orders and incentives will be the first read on housing demand with mortgage rates tied to a 5% 10-year.</p>
+        <p><strong>SpaceX lock-up.</strong> About 798 million shares are reported to become eligible for sale after Tuesday&rsquo;s close, the end of the 180-day lock-up from the June IPO (trackers). With the stock below its IPO price and the Tesla deal gone, early holders face a choice about selling at a loss to the offering price. Anthropic&rsquo;s first lock-up release, about 300 million shares, is reported for Dec 15.</p>
+        <p><strong>AI supply chain.</strong> Oracle hit a new 52-week low before closing at $94.80, and CoreWeave and Nebius fell again, extending last week&rsquo;s losses on the report of OpenAI&rsquo;s revenue shortfall. Broadcom (Wednesday) and Oracle (Dec 14) are the next reports that will be asked about orders from model makers.</p>
+        <p><strong>Credit.</strong> No bank or credit event that we found. The high-yield spread widened to 3.55 percentage points on Friday from 3.48, still low by historical standards. Goldman Sachs fell 2.2% and JPMorgan 1.0%. SEC filings were not checked directly this evening.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-tomorrow">
+      <h2 id="s-tomorrow">Tomorrow</h2>
+      <div class="story-body">
+        <p><strong>Overnight.</strong> The Reserve Bank of Australia at 10:30 PM ET. China&rsquo;s November trade data, where a Reuters poll looks for exports up about 30% from a year earlier. Taiwan&rsquo;s market reopens after its 5% fall.</p>
+        <p><strong>Tuesday, Dec 8.</strong> AutoZone before the open. The Fed&rsquo;s two-day meeting begins. The <strong>$39 billion 10-year reopening at 1 PM</strong>. The Supreme Court hears the Arizona proof-of-citizenship case. Synopsys and Casey&rsquo;s after the close. The SpaceX lock-up ends after the close. The House returns, and Senate leaders need text if they are to pass a funding bill by Friday.</p>
+        <p><strong>Wednesday.</strong> Bank of Canada at 9:45 AM, the Fed at 2 PM, Nvidia&rsquo;s 10-Q deadline, and Broadcom, Adobe and Lululemon after the close.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>SpaceX stays below its IPO price.</strong> We put the chance that SpaceX closes below $135 on Wednesday, Dec 9, the first session after the lock-up ends, at 70&ndash;82%. Basis: a $128.20 close, potential supply from about 798 million unlocked shares, and no merger. Against it: a short squeeze or a lighter-than-expected wave of selling.</p>
+        <p><strong>Volatility stays elevated through the Fed.</strong> We put the chance that the VIX closes above 20 on Wednesday, Dec 9, at 65&ndash;80%. Basis: 23.26 today, with the 9-day index at 25.38 and the Fed, Nvidia&rsquo;s filing and Broadcom all on Wednesday. Against it: a hike paired with mild projections could deflate it quickly.</p>
+        <p><strong>A funding lapse.</strong> We put the chance that federal funding lapses at 12:01 AM Saturday, Dec 12, at 15&ndash;30%. Basis: no published text four days out and an open dispute over Iran war funding; against that, senators in both parties say they see a path, and a stopgap through March is the reported fallback.</p>
+        <p><strong>This morning&rsquo;s calls.</strong> Nvidia closing below Friday&rsquo;s $138.81 and the Nasdaq closing below 24,186.78 both came true; they will be graded formally on Saturday.</p>
+        <p><strong>The bigger risks.</strong> A 10-Q from Nvidia that quantifies Taiwan shipments diverted to China or restates revenue; projections showing more hikes in 2027 alongside a flat job market; a weak 10- or 30-year auction in a week with $61 billion of long-dated supply; and a confirmed loss of Gulf export capacity.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><strong>Funding.</strong> Government funding runs out at 11:59 PM Friday, Dec 11. As of Monday morning no final text had been published (as reported). Majority Leader Thune has filed cloture on H.R. 2913 as the vehicle for a package that could also carry the defence authorization and a farm bill; we could not confirm the outcome of any procedural vote today. The central dispute is whether to limit money for offensive operations against Iran: Democrats propose limits with exemptions for defensive operations and added defence money, while Republicans and the administration oppose restrictions. The administration has sought funding through March 31, 2027, and many lawmakers in both parties see March as the next deadline. The House returns Tuesday.</p>
+        <p><strong>Courts.</strong> The Supreme Court issued its regular Monday orders and heard argument in a parental-rights case from Washington state. On Tuesday it hears Arizona&rsquo;s defence of its proof-of-citizenship requirement for voter registration.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><strong>Iran and the Gulf.</strong> See the oil story above for the Fogas strike and the disputed mine claims. Talks to ease the standoff remain stalled; Iran says it could reopen the waterway within two days if Washington accepts its conditions (as reported). CENTCOM said a U.S. F-16 went down near Hormuz on Dec 5 after &ldquo;incorrect targeting&rdquo;; the pilot ejected (as reported).</p>
+        <p><strong>Israel.</strong> Gadi Eisenkot told President Herzog on Sunday that he has formed a government. A Knesset confidence vote is expected Thursday at the earliest and must legally happen by Dec 13. His bloc holds 47 seats and needs abstentions from Arab parties; United Torah Judaism says it will vote no. Netanyahu&rsquo;s camp has called for protests against the proposed government. We found no change today.</p>
+        <p><strong>Ukraine.</strong> We found no reliable account of new large strikes today. Russia&rsquo;s strikes on Dec 5 killed at least 12 people and targeted the Kaniv hydroelectric plant, and Western countries agreed in Paris on Friday to step up boardings of Russia&rsquo;s shadow-fleet tankers.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><strong>Encryption.</strong> The story of the weekend continued to develop. OpenAI and Anthropic said on Saturday that unreleased models had found weaknesses in widely used cryptography and that they will move their own systems to post-quantum encryption by the first half of 2027. Amazon, Apple, Google, Microsoft and others backed NSA-led migration guidance (CNBC, as reported). Reuters reported on Sunday that the NSA had asked Google, OpenAI and Anthropic to pause AI-driven cryptography research, and that all three complied; the companies had not commented on that report. Nothing has been imposed by regulation.</p>
+        <p><strong>Chips and Taiwan.</strong> Taiwan&rsquo;s economy ministry says it is helping U.S. authorities trace AI servers smuggled to China and is reviewing its own export controls on advanced chips. Those controls, and Nvidia&rsquo;s review of its Taiwan shipments, now bear on the island&rsquo;s server makers as much as on Nvidia. House Intelligence Committee member Rick Crawford has requested a classified hearing on Nvidia, which the calendar puts on Wednesday (as reported).</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><strong>SpaceX after the merger talks.</strong> SpaceX says it will continue its stand-alone strategy. Its shares closed at $128.20, 43% below their 52-week high of $225.64 and 11% below the 50-day average. Rocket Lab fell 2.6% and AST SpaceMobile 3.8%. A Falcon 9 was scheduled to launch a OneWeb batch from Vandenberg this morning; we could not confirm whether it flew. The classified NROL-53 mission is set for Thursday.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <article class="local-item">
+        <p class="local-place">Bridgeville &middot; South Fayette &middot; South Hills</p>
+        <h3>Chartiers Street water-main work is under way</h3>
+        <div class="story-body">
+          <p>Pennsylvania American Water&rsquo;s contractor began the first phase of the Chartiers Street main replacement today, with work on weekdays from 7 AM to 5 PM and a detour from Station Street to Bank Street, according to the borough&rsquo;s notice as summarized this morning. The work is expected to run until about April 2027. Bridgeville council votes on its 2027 budget on Dec 14.</p>
+        </div>
+        <p class="story-sourceline">Bridgeville Borough notice (as summarized) &middot; borough meeting calendar.</p>
+      </article>
+
+      <p class="small muted">Coming up: Mt. Lebanon votes Tuesday on a 2027 budget that raises its earned-income tax to 1.0%; the South Fayette commissioners meet Wednesday; Pittsburgh City Council holds its budget hearing Thursday, with the final vote Dec 17. In Harrisburg, Moody&rsquo;s negative outlook on Pennsylvania&rsquo;s Aa2 rating (Dec 2) frames the next budget.</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Risk-off, broadening</span> <b>Against risk:</b> S&amp;P 500 &minus;1.02% after &minus;1.47% Friday, now 4.3% below its 50-day average; RSP &minus;0.91% and IWM &minus;1.58%, so the selling widened; SMH &minus;3.96% and 18.8% below its 50-day; VIX 23.26 with the 9-day index above the 30-day; HYG within four cents of its 52-week low and the high-yield spread up 7 basis points; Tesla &minus;10% and Nvidia at a yearly low. <b>For risk:</b> volume was light (SPY 37M vs 59M average); Treasuries steady at about 5%; the 3-year auction cleared smoothly; communication services and the largest software and internet names rose; oil fell. Confidence: moderate. Change since Friday: the pressure has moved from a narrow AI sell-off to a broader reduction of risk before the week&rsquo;s events.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities &amp; global</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; US <em>EOD official</em> Dec 7 &middot; distance from 50- and 200-session simple averages of closes.</caption>
+<thead><tr><th class="txt">Index / fund</th><th>Level</th><th>Change %</th><th>vs 50d</th><th>vs 200d</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,222.54</td><td class="down">&minus;1.02</td><td>&minus;4.3%</td><td>&minus;2.0%</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>23,826.03</td><td class="down">&minus;1.49</td><td>&minus;7.0%</td><td>&minus;5.6%</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>50,420.61</td><td class="down">&minus;0.67</td><td>&minus;2.0%</td><td>&minus;0.8%</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,725.26</td><td class="down">&minus;1.72</td><td>&minus;1.8%</td><td>&minus;3.3%</td></tr>
+<tr><td class="txt">SPY</td><td>721.14</td><td class="down">&minus;0.95</td><td>&minus;4.2%</td><td>&minus;1.9%</td></tr>
+<tr><td class="txt">QQQ</td><td>644.16</td><td class="down">&minus;1.57</td><td>&minus;7.5%</td><td>&minus;6.0%</td></tr>
+<tr><td class="txt">RSP (equal weight)</td><td>217.78</td><td class="down">&minus;0.91</td><td>+0.9%</td><td>+3.7%</td></tr>
+<tr><td class="txt">IWM</td><td>271.44</td><td class="down">&minus;1.58</td><td>&minus;1.6%</td><td>&minus;3.1%</td></tr>
+<tr><td class="txt">SMH</td><td>423.32</td><td class="down">&minus;3.96</td><td>&minus;18.8%</td><td>&minus;19.7%</td></tr>
+</tbody></table></div>
+          <p>Europe (Yahoo Finance, <em>EOD official</em> Dec 7 as delivered): Euro Stoxx 50 6,188.39 (&minus;0.21%), DAX 25,799.36 (&minus;0.45%), FTSE 100 10,976.93 (+0.01%), CAC 40 8,346.75 (&minus;0.01%). Asia, as reported this morning: Taiex 38,886.28 (&minus;5.07%), Nikkei &minus;0.54%, Kospi &minus;0.34%. S&amp;P futures were 7,230.50 at 4:27 PM. SPCX history begins 2026-06-12, so it has no 200-session average.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>Friday&rsquo;s whole-market file (Massive, <em>EOD official</em> Dec 4): 2,299 advancers to 3,035 decliners, with 36.9% of stocks above their 50-session EMA. Monday&rsquo;s file will be recorded in Tuesday morning&rsquo;s edition. Today&rsquo;s proxies: RSP &minus;0.91% against SPY &minus;0.95%, and the Russell 2000 &minus;1.72%, so the decline was broad.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Sectors</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Select Sector SPDR funds, Yahoo Finance &middot; <em>EOD official</em> Dec 7.</caption>
+<thead><tr><th class="txt">Sector</th><th>Close</th><th>Change %</th></tr></thead><tbody>
+<tr><td class="txt">Communication (XLC)</td><td>109.91</td><td class="up">+1.74</td></tr>
+<tr><td class="txt">Health care (XLV)</td><td>185.34</td><td class="down">&minus;0.02</td></tr>
+<tr><td class="txt">Staples (XLP)</td><td>92.45</td><td class="down">&minus;0.18</td></tr>
+<tr><td class="txt">Financials (XLF)</td><td>56.25</td><td class="down">&minus;0.35</td></tr>
+<tr><td class="txt">Real estate (XLRE)</td><td>44.19</td><td class="down">&minus;0.38</td></tr>
+<tr><td class="txt">Utilities (XLU)</td><td>44.16</td><td class="down">&minus;0.56</td></tr>
+<tr><td class="txt">Energy (XLE)</td><td>62.49</td><td class="down">&minus;0.67</td></tr>
+<tr><td class="txt">Materials (XLB)</td><td>51.72</td><td class="down">&minus;1.65</td></tr>
+<tr><td class="txt">Discretionary (XLY)</td><td>117.33</td><td class="down">&minus;2.18</td></tr>
+<tr><td class="txt">Industrials (XLI)</td><td>166.91</td><td class="down">&minus;2.19</td></tr>
+<tr><td class="txt">Technology (XLK)</td><td>157.23</td><td class="down">&minus;2.23</td></tr>
+</tbody></table></div>
+          <p>Only communication services rose. Discretionary&rsquo;s loss owes much to Tesla, one of its largest holdings. Defensive sectors fell less than the market but still fell, unlike Friday.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Watchlists</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; <em>EOD official</em> Dec 7 &middot; free-tier quotes, single venue.</caption>
+<thead><tr><th class="txt">Ticker</th><th>Close</th><th>Change %</th></tr></thead><tbody>
+<tr><td class="txt">COIN</td><td>98.55</td><td class="up">+7.92</td></tr>
+<tr><td class="txt">META</td><td>650.60</td><td class="up">+3.98</td></tr>
+<tr><td class="txt">GME</td><td>25.70</td><td class="up">+1.98</td></tr>
+<tr><td class="txt">MSFT</td><td>458.57</td><td class="up">+1.90</td></tr>
+<tr><td class="txt">MSTR</td><td>65.07</td><td class="up">+1.04</td></tr>
+<tr><td class="txt">AAPL</td><td>349.46</td><td class="up">+1.04</td></tr>
+<tr><td class="txt">GOOGL</td><td>287.75</td><td class="up">+0.83</td></tr>
+<tr><td class="txt">ASML</td><td>1,333.57</td><td class="up">+0.77</td></tr>
+<tr><td class="txt">IONQ</td><td>31.21</td><td class="up">+0.71</td></tr>
+<tr><td class="txt">AMZN</td><td>255.26</td><td class="up">+0.29</td></tr>
+<tr><td class="txt">HOOD</td><td>69.09</td><td class="up">+0.04</td></tr>
+<tr><td class="txt">PLTR</td><td>177.56</td><td class="down">&minus;0.20</td></tr>
+<tr><td class="txt">BAC</td><td>46.54</td><td class="down">&minus;0.56</td></tr>
+<tr><td class="txt">TOL</td><td>144.64</td><td class="down">&minus;0.63</td></tr>
+<tr><td class="txt">JPM</td><td>314.78</td><td class="down">&minus;0.97</td></tr>
+<tr><td class="txt">ADBE</td><td>214.91</td><td class="down">&minus;1.69</td></tr>
+<tr><td class="txt">AVGO</td><td>310.22</td><td class="down">&minus;2.19</td></tr>
+<tr><td class="txt">GS</td><td>801.50</td><td class="down">&minus;2.20</td></tr>
+<tr><td class="txt">RKLB</td><td>54.49</td><td class="down">&minus;2.57</td></tr>
+<tr><td class="txt">ORCL</td><td>94.80</td><td class="down">&minus;2.79</td></tr>
+<tr><td class="txt">SPCX</td><td>128.20</td><td class="down">&minus;2.89</td></tr>
+<tr><td class="txt">ASTS</td><td>26.89</td><td class="down">&minus;3.76</td></tr>
+<tr><td class="txt">INTC</td><td>55.64</td><td class="down">&minus;4.91</td></tr>
+<tr><td class="txt">TSM</td><td>340.80</td><td class="down">&minus;4.91</td></tr>
+<tr><td class="txt">AMD</td><td>428.69</td><td class="down">&minus;4.98</td></tr>
+<tr><td class="txt">CRWV</td><td>45.23</td><td class="down">&minus;5.65</td></tr>
+<tr><td class="txt">NVDA</td><td>130.87</td><td class="down">&minus;5.72</td></tr>
+<tr><td class="txt">SMCI</td><td>23.08</td><td class="down">&minus;5.91</td></tr>
+<tr><td class="txt">DELL</td><td>334.14</td><td class="down">&minus;5.92</td></tr>
+<tr><td class="txt">MU</td><td>678.12</td><td class="down">&minus;6.73</td></tr>
+<tr><td class="txt">NBIS</td><td>93.71</td><td class="down">&minus;7.81</td></tr>
+<tr><td class="txt">TSLA</td><td>368.12</td><td class="down">&minus;10.36</td></tr>
+</tbody></table></div>
+          <p class="small muted">SPCX trading history begins 2026-06-12.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S. Treasury daily par yield curve &middot; <em>EOD official</em> Dec 3 (Dec 4 and Dec 7 not yet published) &middot; change in basis points vs Dec 2.</caption>
+<thead><tr><th class="txt">Tenor</th><th>Yield</th><th>1D</th></tr></thead><tbody>
+<tr><td class="txt">1-month</td><td>4.29%</td><td class="flat">0</td></tr>
+<tr><td class="txt">3-month</td><td>4.34%</td><td class="up">+1</td></tr>
+<tr><td class="txt">6-month</td><td>4.52%</td><td class="flat">0</td></tr>
+<tr><td class="txt">1-year</td><td>4.71%</td><td class="down">&minus;1</td></tr>
+<tr><td class="txt">2-year</td><td>4.86%</td><td class="flat">0</td></tr>
+<tr><td class="txt">5-year</td><td>4.92%</td><td class="up">+1</td></tr>
+<tr><td class="txt">10-year</td><td>5.08%</td><td class="up">+1</td></tr>
+<tr><td class="txt">30-year</td><td>5.42%</td><td class="flat">0</td></tr>
+</tbody></table></div>
+          <p>FRED (<em>EOD official</em> Dec 4): 2-year 4.79%, 10-year 5.01%, 10-year minus 2-year 0.22, 10-year real yield 2.90%, 10-year breakeven 2.11%, SOFR 3.91%. Cboe indexes at about 3 PM Dec 7 (Yahoo Finance, <em>Delayed</em>): 13-week 4.23%, 5-year 4.84%, 10-year 5.00%, 30-year 5.37%. Fed funds target 3.75&ndash;4.00%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 4): 3.55 percentage points, up from 3.48 on Dec 3. HYG $76.16 (&minus;0.25%), against a 52-week low of $76.12; LQD $103.21 (&minus;0.03%) (Yahoo Finance, <em>EOD official</em>).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance v8, 4:15 PM closes (<em>EOD official</em>): VIX 23.26 (+1.59), VIX9D 25.38 (+2.83), VIX3M 23.80 (+1.26). The 9-day index is above the 30-day, which sits just below the 3-month: the short end is inverted ahead of Wednesday. The MOVE index has no allowlisted free source and is not available. Put/call ratios and dealer gamma are not tracked.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>ECB reference rates via Frankfurter (<em>EOD official</em>, Dec 7; USD base): EUR 0.92039 (EUR/USD 1.0865), JPY 160.43, GBP 0.77009, CNY 6.6657, CHF 0.85219, CAD 1.4217, AUD 1.5170, MXN 19.804, BRL 5.6878, INR 92.73. Yahoo Finance (<em>Delayed</em>, about 4:30 PM): dollar index 104.67 (&minus;0.22%), EUR/USD about 1.089, USD/JPY 160.38.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Yahoo Finance futures (<em>Delayed (+10 min)</em>, about 4:26 PM, change vs Dec 4 settlement): WTI $81.28 (&minus;2.25%), Brent $89.55 (&minus;2.27%), gold $3,803.20 (+0.53%), silver $45.48 (&minus;0.44%), copper $5.58 (flat), natural gas $3.51 (&minus;2.09%). One report put settlements at WTI $81.59 and Brent $89.89 (single source).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>Yahoo Finance BTC-USD (<em>Delayed</em>, about 4:37 PM): bitcoin about $47,523, in a session range of $45,856&ndash;$48,651. CoinGecko was rate-limited this evening, so ether, solana and total-market figures are unavailable. The Grayscale Bitcoin Mini Trust (BTC) closed at $21.06 (&minus;2.23%), after a new 52-week low of $20.36, on 13.1 million shares, almost five times its average.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Earnings</summary>
+          <p>After the close today (Finnhub, estimates): GameStop ($0.30), Toll Brothers ($4.95 / $3.55B); results not available at press time. Tuesday: AutoZone before the open ($35.58); Synopsys ($4.21) and Casey&rsquo;s after the close. Wednesday: Broadcom, Adobe and Lululemon after the close. Thursday: Ciena before the open, Costco after it.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect results Dec 7: 3-year note $58B, high yield 4.819%, coupon 4.750%, bid-to-cover 2.74; 13-week bill $95B, bid-to-cover 2.61; 26-week bill $82B, bid-to-cover 2.83. Upcoming: 6-week bill $90B (issue Dec 10); 10-year reopening $39B and 30-year reopening $22B (issue Dec 15). SOFR 3.91% (Dec 4).</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> Tesla and SpaceX Form 8-K filings and Nvidia&rsquo;s Form 12b-25, as excerpted in search results; TreasuryDirect; the U.S. Treasury par yield curve; FRED (Federal Reserve Bank of St. Louis); Yahoo Finance (closes, futures, Cboe volatility and yield indexes, FX, bitcoin); ECB reference rates via Frankfurter; Finnhub earnings calendar; reporting from AP, CNBC, Fox Business, Al Jazeera, Benzinga, The Wall Street Journal (as relayed), Dow Jones via Morningstar, ABC News, CBS News, Kurdistan24, The Circuitry, The Hill, Roll Call, Times of Israel and the Bridgeville Borough website. News research relied on search-result summaries rather than full articles this evening, and SEC filings were not consulted directly.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-07-am.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
