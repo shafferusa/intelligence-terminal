@@ -1,8 +1,8 @@
 {
  "system": "cfa1",
- "version": 13,
+ "version": 14,
  "created": "2026-11-15",
- "revised": "2026-12-03",
+ "revised": "2026-12-07",
  "start": "2026-11-16",
  "exam": {
   "date": "2027-05-15",
@@ -93,6 +93,12 @@
    "date": "2026-12-03",
    "summary": "Logan's Dec 3 evening message: he stopped the Economics mastery exam after Module 1 and asked for the exam to be rebuilt at the length and difficulty of the official practice questions, in plain wording. At his request, Friday Dec 4 (an off day) becomes a Module 1 review (a queued, definition-first lesson) and his attempt at the revised Economics mastery exam: 160 questions, 20 per module, 18 of 20 needed in every module. The 90% gate still holds: no FSA prerequisite or FSA work until every Economics module passes, and Dec 5 is the round 2 for any module that misses. The dates after that get re-flowed once his Dec 4 result is in.",
    "snapshot": "state/cfa1/plan-history/v12.json"
+  },
+  {
+   "version": 14,
+   "date": "2026-12-07",
+   "summary": "Logan's Dec 7 message: he closed Economics by his own decision and starts FSA on Dec 8. So no Economics retest is planned any more, and the FSA prerequisite days move up one day: review day 1 on Dec 8, review day 2 on Dec 9, Module 5 practice on Dec 10, Friday Dec 11 off, Modules 6 to 8 on Dec 12 to 14, and the prerequisite checkpoint on Dec 15. Dec 16 becomes a catch-up day (the checkpoint's round 2 if needed). Main FSA still starts Dec 17, and nothing after Dec 16 changes.",
+   "snapshot": "state/cfa1/plan-history/v13.json"
   }
  ],
  "days": [
@@ -3286,25 +3292,6 @@
    "date": "2026-12-08",
    "dow": "Tue",
    "lesson": 23,
-   "kind": "retest",
-   "phase": "Course retest",
-   "course": "Economics",
-   "assignment": "Economics course retest: a fresh 10-question quiz for each of Modules 1–8 (new scenarios; Module Retests folder). Each module is scored on its own and must reach 90% before main FSA starts (the FSA prerequisite days come first). If a module misses 90%, tomorrow is its round 2: the morning lesson re-teaches the gaps and you take version 2 of that module's quiz; the plan slides a day, absorbed by the next Friday off day. Log the day's total in Attempted/Correct and each module's score in your notes.",
-   "core_hours": 2.5,
-   "psm_hours": 0,
-   "questions_target": 80,
-   "content_pages": 0,
-   "reading": [],
-   "online_only": [],
-   "psm_items": [],
-   "les_ids": [],
-   "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
-  },
-  {
-   "date": "2026-12-09",
-   "dow": "Wed",
-   "lesson": 24,
    "kind": "review",
    "phase": "Prerequisite review",
    "course": "FSA prerequisite",
@@ -3318,12 +3305,13 @@
    "psm_items": [],
    "les_ids": [],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day.",
+   "note": "Economics is closed: Logan closed it on Dec 7 by his own decision, so the Economics 90% gate no longer applies. No Economics retest, round 2 or version-2 quiz is pending, and the Economics results in his workbook are history, not something to act on. Today starts the FSA prerequisite review (plan v14 moved these days up one day; his Daily Plan already matches). Part 1: instead of an Economics refresher, refresh the FSA prerequisite basics this review builds on (the three statements and how one transaction moves through them). Part 2: teach today's assignment as written."
   },
   {
-   "date": "2026-12-10",
-   "dow": "Thu",
-   "lesson": 25,
+   "date": "2026-12-09",
+   "dow": "Wed",
+   "lesson": 24,
    "kind": "review",
    "phase": "Prerequisite review",
    "course": "FSA prerequisite",
@@ -3337,31 +3325,12 @@
    "psm_items": [],
    "les_ids": [],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
   },
   {
-   "date": "2026-12-11",
-   "dow": "Fri",
-   "lesson": 26,
-   "kind": "buffer",
-   "phase": "Off day",
-   "course": null,
-   "assignment": "Friday off: rest, or catch up on anything unfinished (a round-2 retest or a module that slipped).",
-   "core_hours": 0,
-   "psm_hours": 0,
-   "questions_target": 0,
-   "content_pages": 0,
-   "reading": [],
-   "online_only": [],
-   "psm_items": [],
-   "les_ids": [],
-   "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
-  },
-  {
-   "date": "2026-12-12",
-   "dow": "Sat",
-   "lesson": 27,
+   "date": "2026-12-10",
+   "dow": "Thu",
+   "lesson": 25,
    "kind": "study",
    "phase": "Prerequisite overview",
    "course": "FSA prerequisite",
@@ -3458,12 +3427,31 @@
     150
    ],
    "workbook_status": "Not started",
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
+  },
+  {
+   "date": "2026-12-11",
+   "dow": "Fri",
+   "lesson": 26,
+   "kind": "buffer",
+   "phase": "Off day",
+   "course": null,
+   "assignment": "Friday off: rest, or catch up on anything unfinished (a round-2 retest or a module that slipped).",
+   "core_hours": 0,
+   "psm_hours": 0,
+   "questions_target": 0,
+   "content_pages": 0,
+   "reading": [],
+   "online_only": [],
+   "psm_items": [],
+   "les_ids": [],
+   "workbook_status": "Not started",
    "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
   },
   {
-   "date": "2026-12-13",
-   "dow": "Sun",
-   "lesson": 28,
+   "date": "2026-12-12",
+   "dow": "Sat",
+   "lesson": 27,
    "kind": "study",
    "phase": "Prerequisite overview",
    "course": "FSA prerequisite",
@@ -3609,12 +3597,12 @@
     162
    ],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
   },
   {
-   "date": "2026-12-14",
-   "dow": "Mon",
-   "lesson": 29,
+   "date": "2026-12-13",
+   "dow": "Sun",
+   "lesson": 28,
    "kind": "study",
    "phase": "Prerequisite overview",
    "course": "FSA prerequisite",
@@ -3754,12 +3742,12 @@
     171
    ],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
   },
   {
-   "date": "2026-12-15",
-   "dow": "Tue",
-   "lesson": 30,
+   "date": "2026-12-14",
+   "dow": "Mon",
+   "lesson": 29,
    "kind": "study",
    "phase": "Prerequisite overview",
    "course": "FSA prerequisite",
@@ -3893,12 +3881,12 @@
     181
    ],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
   },
   {
-   "date": "2026-12-16",
-   "dow": "Wed",
-   "lesson": 31,
+   "date": "2026-12-15",
+   "dow": "Tue",
+   "lesson": 30,
    "kind": "checkpoint",
    "phase": "Topic checkpoint",
    "course": "FSA prerequisite",
@@ -3912,7 +3900,27 @@
    "psm_items": [],
    "les_ids": [],
    "workbook_status": "Not started",
-   "revision_note": "v12 (2026-11-29): Fridays off; modules of 4+ hours split over two days; round 2 only when a module misses 90%, with the week's Friday absorbing the slide; Financial Modeling PSM after the exam; first pass ends May 6; final week keeps two full mocks."
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day."
+  },
+  {
+   "date": "2026-12-16",
+   "dow": "Wed",
+   "lesson": 31,
+   "kind": "buffer",
+   "phase": "Catch-up day",
+   "course": null,
+   "assignment": "Catch-up day: if yesterday's FSA prerequisite checkpoint showed a gap, review it and retake it (round 2); otherwise rest or catch up on anything unfinished. Main FSA starts tomorrow.",
+   "core_hours": 0,
+   "psm_hours": 0,
+   "questions_target": 0,
+   "content_pages": 0,
+   "reading": [],
+   "online_only": [],
+   "psm_items": [],
+   "les_ids": [],
+   "workbook_status": "Not started",
+   "revision_note": "v14 (2026-12-07): Logan closed Economics on Dec 7 and starts FSA on Dec 8, so the FSA prerequisite days moved up one day and Dec 16 became a catch-up day.",
+   "note": "A catch-up day that opened when Logan closed Economics early (plan v14). Read yesterday's checkpoint result in his workbook. If it shows a gap, today is that gap's round 2: re-teach it another way, with pages, and tell him to ask Claude on his PC for the retake. Otherwise keep the page short (a light review of the week's hardest idea) and say main FSA starts tomorrow."
   },
   {
    "date": "2026-12-17",
