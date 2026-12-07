@@ -1,24 +1,8 @@
 {
- "fetched": "2026-12-06T09:19:42-05:00",
+ "fetched": "2026-12-07T06:44:35-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV).",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-06T00:00",
-   "type": "local",
-   "name": "Allegheny County 2027 budget deadline; Eisenkot mandate expires (Israel)",
-   "importance": "Low",
-   "reason": "Budget / coalition",
-   "source": "WESA; Al Jazeera"
-  },
-  {
-   "ts_et": "2026-12-06T16:59",
-   "type": "politics",
-   "name": "Eisenkot deadline to notify Herzog (11:59 PM Israel)",
-   "importance": "Medium",
-   "reason": "Israel government / Iran war",
-   "source": "Times of Israel, JPost"
-  },
   {
    "ts_et": "2026-12-07T00:00",
    "type": "cb",
@@ -58,6 +42,14 @@
    "importance": "Low",
    "reason": "Broadband",
    "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-07T11:30",
+   "type": "auction",
+   "name": "13-week $95B and 26-week $82B bills",
+   "importance": "Medium",
+   "reason": "Bill supply",
+   "source": "TreasuryDirect"
   },
   {
    "ts_et": "2026-12-07T13:00",
@@ -100,12 +92,28 @@
    "source": "TIKR, Scripps"
   },
   {
+   "ts_et": "2026-12-08T00:00",
+   "type": "data",
+   "name": "China November trade (exports ~+30% y/y, surplus ~$122B Reuters poll)",
+   "importance": "Medium",
+   "reason": "Global trade/AI hardware",
+   "source": "Reuters poll"
+  },
+  {
    "ts_et": "2026-12-08T06:30",
    "type": "earnings",
    "name": "AutoZone earnings (est. $35.58)",
    "importance": "Low",
    "reason": "Consumer",
    "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-08T10:00",
+   "type": "politics",
+   "name": "SCOTUS argument RNC v. Mi Familia Vota (Arizona proof of citizenship)",
+   "importance": "Low",
+   "reason": "Courts/elections",
+   "source": "Ballotpedia, KTAR"
   },
   {
    "ts_et": "2026-12-08T13:00",
@@ -194,6 +202,14 @@
    "importance": "Low",
    "reason": "Local",
    "source": "pittsburghpa.gov"
+  },
+  {
+   "ts_et": "2026-12-10T00:00",
+   "type": "politics",
+   "name": "Knesset confidence vote on Eisenkot government (not before Thu; legally by Dec 13)",
+   "importance": "Medium",
+   "reason": "Israel government / Iran war",
+   "source": "Times of Israel, Al Jazeera"
   },
   {
    "ts_et": "2026-12-10T06:30",
