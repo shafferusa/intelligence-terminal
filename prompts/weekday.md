@@ -119,6 +119,10 @@ Labels: am run → `Previous close`; pm run → `EOD official` once after 16:00 
 `Delayed (+15 min)`. SPCX: price history begins 2026-06-12 — never chart or cite earlier "SPCX"
 data (SR §8.5).
 
+**Big movers (pm run only):** fetch the two screeners named in SR §17 (`board_movers` in
+`config/watchlists.yml`), pick the rows as §17 says, and add the picked symbols to the Yahoo v8
+sweep above so their rows carry the same columns.
+
 ### 2.5 Yahoo Finance v8 (browser UA acceptable HERE ONLY; failures are expected → label + cache)
 
 For each of `ES=F NQ=F YM=F RTY=F ^GSPC ^IXIC ^DJI ^RUT ^TNX CL=F GC=F NG=F HG=F EURUSD=X DX-Y.NYB`

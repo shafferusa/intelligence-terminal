@@ -27,8 +27,10 @@ anything later in this document, this wins.
   seven labelled story-card subheads, and verification chips on every claim. Run health moved to
   `site/status.html`. Delay labels survive only in Market Appendix table captions. A caution flag
   appears only on a genuinely shaky claim. **Rigour is unchanged — only presentation changed.**
-- **The Board:** the closing edition carries a fixed 25-row watchlist chart near the top, from
-  `config/watchlists.yml` → `board:`, in Logan's order and grouping (shared-rules §17).
+- **The Board:** the closing edition carries a watchlist chart near the top, from
+  `config/watchlists.yml` → `board:`, in Logan's order and grouping (shared-rules §17): the 3
+  indexes, the 11 sector ETFs, the 2Y and 10Y Treasury yields, then the day's biggest gainers and
+  losers (`board_movers`; Logan's change of 2026-12-07).
 - **Local section**, low in every weekday edition, covering three beats in their own right:
   Bridgeville/South Fayette/South Hills · Pittsburgh & Allegheny County · Pennsylvania. Up to two
   items per beat, quality-gated, never padded. The **morning** edition leads it with Pittsburgh-area
@@ -435,7 +437,7 @@ assumption, and what would invalidate it. Futures ≠ guaranteed open, said once
 
 ## 19. Weekday CLOSING report structure (4:30 PM ET) — finance-first, revised 2026-09-25
 
-Masthead · The Brief (markets-led) · **The Board** (the 25-row watchlist chart, shared-rules §17) ·
+Masthead · The Brief (markets-led) · **The Board** (the watchlist chart with the day's big movers, shared-rules §17) ·
 Top Stories (finance-weighted) · What Moved Markets (expanded) · Winners & Losers ·
 What Changed Today · The Economy (Fed/Treasury/rates, expanded) · Business & Earnings (expanded) ·
 Tomorrow · The United States · The World · AI & Technology · Science · Space · Also in the News (small

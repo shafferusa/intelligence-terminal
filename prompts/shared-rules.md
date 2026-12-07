@@ -473,6 +473,15 @@ The `pm` edition carries a fixed watchlist board near the top, right after The B
   deliberately. Render every row in that order, with the group headers as `<tr class="group">`.
   Never reorder, never silently drop a row: a symbol whose data could not be fetched still gets its
   row, with em dashes in the cells it is missing.
+- **Big movers** — two live groups under the fixed groups: `Biggest gainers`, then `Biggest losers`,
+  `board_movers.count` rows each (5 by default), from Yahoo's market-wide screeners, fetched with the
+  helper like any Yahoo call:
+  `https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=25`
+  (and `scrIds=day_losers`). Skip rows with no market cap (preferreds, warrants, units) and symbols
+  already on the board; order by %Chg, the largest move first. Fill each picked row like any quote
+  row (Yahoo v8). These rows change daily, so the never-drop rule does not apply to them; if a
+  screener fails, keep its group header with one row reading `Unavailable today`. Winners & Losers
+  says why the biggest of them moved.
 - **Columns:** Symbol (+ name as `<small>`) · Price · Chg · %Chg · 52-week range · Volume · Avg vol.
 - **52-week position bar:** `--pos` = `round(100 * (price − low52) / (high52 − low52))`, clamped to
   0–100. If either bound is missing, print an em dash and omit the `<span class="range-bar">`
@@ -480,10 +489,13 @@ The `pm` edition carries a fixed watchlist board near the top, right after The B
 - **Colour:** `class="up"` / `class="down"` on the Chg and %Chg cells only; `class="flat"` when the
   change is zero or unavailable. Nothing else on the board is coloured.
 - **Volume formatting:** `31M`, `2.1M`, `961K` — two significant figures, matching the source.
-- **Yields** (US 3M, US 10Y) come from the Treasury par-yield curve, not from a quote vendor. They
+- **Yields** (US 2Y, US 10Y) come from the Treasury par-yield curve, not from a quote vendor. They
   have no volume or 52-week range; those cells are em dashes. Show the day's change in basis points
-  in the Chg column, `—` in %Chg.
-- **VIX and DXY** are index levels: no volume, no avg volume.
+  in the Chg column, `—` in %Chg. If today's curve is not out yet at run time, the 2Y shows the
+  latest published curve's value and the 10Y may use Cboe's 10-year yield index (`^TNX` ÷ 10); the
+  caption names the source and date of each.
+- **The three indexes** (S&P 500, Nasdaq Composite, Dow) are index levels from Yahoo v8 (the row's
+  `yahoo:` symbol): price, change and the 52-week range; no volume, no avg volume.
 - The board header carries the as-of time and nothing else. No per-row delay labels — the board is
   official closes, stated once in the caption line beneath it.
 
