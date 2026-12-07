@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!--
+  CFA Morning Lesson 22 (2026-12-07). Plan day is Economics Module 8, already read
+  on Dec 2; the revised Economics mastery exam (plan item Dec 4) is still not logged
+  and the workbook names today for it. Part 1 refreshes reading a quote the book's
+  way (Module 7), Part 2 works the Module 8 question types direction first, plus a
+  one-line check per other module. Page numbers cite Modules 7 and 8 only. No score
+  belongs on this public page. This comment must never contain a literal tag
+  written with angle brackets.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Call the direction, then do the arithmetic: FX on exam day — CFA Morning Lesson, Mon, Dec 7, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-07",
+    "slot": "cfa1",
+    "title": "Call the direction, then do the arithmetic: FX on exam day",
+    "path": "reports/2026/12/2026-12-07-cfa1.html",
+    "summary": "Lesson 22: a refresher on reading a quote the book's way (price currency per unit of base), then each Module 8 question type worked direction first (cross-rates, points and their scale, covered parity with days/360, spot from a premium, expected cross-rate moves) and one check per other Economics module before the revised mastery exam.",
+    "headlines": [
+      "Lesson 22 · Economics: Exchange Rate Calculations (printed pp.251–266)",
+      "Refresher: reading a quote the book's way, price currency per unit of base",
+      "Before any FX arithmetic, say which currency is the base and which way it should move"
+    ],
+    "reading_minutes": 6,
+    "generated_at": "2026-12-07T04:53:09-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="cfa1">
+<!--REPORT:START-->
+    <header class="paper-head">
+      <p class="paper-edition">CFA Morning Lesson &middot; Level I</p>
+      <h1>Call the direction, then do the arithmetic: FX on exam day</h1>
+      <p class="paper-dateline">
+        Monday, December 7, 2026 <span class="sep">&middot;</span> 6 min read
+      </p>
+      <p class="paper-standfirst">
+        First, how to read a quote the way the book writes it; then every Module 8 question type, each
+        starting with which currency is the base and which way it should move, plus one check for each of the
+        other seven modules before tonight&rsquo;s exam.
+      </p>
+    </header>
+
+    <div class="track-head">
+      <p class="track-subject">Economics</p>
+      <span class="track-progress">Lesson 22 &middot; Module 8 of 8 &middot; Exchange Rate Calculations &middot; 159 days to the exam</span>
+    </div>
+
+    <article class="lesson-body">
+
+      <div class="sie-plan">
+        <b>Where you are</b>
+        <ul>
+          <li>Your workbook (saved Dec 6, 5:16 PM): all eight Economics modules Done, today&rsquo;s Module 8 row
+          Done (read Dec 2, no first score logged), no Dec 4 session and no mastery-exam result yet. Its
+          notes set the revised exam for today. The Dec 8 retest row shows In progress, which is unclear
+          next to an exam not yet taken.</li>
+          <li>Inference: all the reading through today is done, and the one item left is the exam, three
+          plan days late. Claude on your PC re-flows the plan and your Daily Plan when you ask.</li>
+          <li>Tonight: the revised Economics mastery exam (18 of 20 needed in every module). The FX
+          material is CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Module 8, printed
+          pp.251&ndash;266 (PDF 259&ndash;274). Lesson 22 prepares the exam instead of re-teaching the
+          module from scratch, since Lessons <a href="./2026-12-03-cfa1.html">18</a> and
+          <a href="./2026-12-05-cfa1.html">20</a> already taught it in full.</li>
+        </ul>
+      </div>
+
+<!--PART1:START-->
+      <h3>1 &middot; Refresher: reading a quote the book&rsquo;s way</h3>
+      <p><b>What your Module 8 work suggests (an inference).</b> Most of the misses trace back to one
+      habit, not to the formulas: reading a quote in the order a trading screen prints it. Fix the reading and
+      most of the arithmetic follows.</p>
+      <p><b>In the book, the slash means &ldquo;per&rdquo;.</b> A/B is units of A for one unit of B, so B,
+      the currency underneath, is the base: the thing being priced (printed pp.227&ndash;231, PDF
+      235&ndash;239). JPY/USD 150 reads &ldquo;150 yen per dollar&rdquo;. A screen shows that same price
+      as USD/JPY 150, naming the base first. Same number, opposite label.</p>
+      <div class="key-terms">
+        <dl>
+          <dt>Base currency</dt><dd>the one unit being priced: the second currency in the book&rsquo;s A/B (p.227)</dd>
+          <dt>Price currency</dt><dd>the currency the price is paid in: the first one in A/B</dd>
+        </dl>
+      </div>
+      <div class="sie-block traps">
+        <b>Clearing up</b>
+        <p>Before any number, say the quote aloud as &ldquo;so many A per one B&rdquo;. If JPY/USD rises from
+        150 to 155, one dollar now buys more yen: the dollar (base) appreciated, the yen depreciated. Had you
+        read it in screen order, you would have called the yen the base and flipped every conclusion that
+        follows: which currency strengthened, which is at a forward premium, which rate is r<sub>d</sub>.</p>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Book A/B = A per one B; B is the base</li>
+          <li>Quote up: base appreciates. Quote down: base depreciates</li>
+          <li>Screen USD/JPY 150 = book JPY/USD 150</li>
+        </ul>
+      </div>
+<!--PART1:END-->
+
+      <h3>2 &middot; Today: Module 8, one direction check per question type</h3>
+      <p>Each Module 8 calculation goes wrong in a predictable direction. For each type: the call first,
+      then the arithmetic (hypothetical numbers).</p>
+
+      <p><b>Cross-rates: let the units cancel, do not invert by reflex</b> (printed pp.252&ndash;253, PDF
+      260&ndash;261). You want CHF/EUR (francs per euro) from USD/EUR 1.1000 and CHF/USD 0.9000. Write the
+      units: (CHF/USD) &times; (USD/EUR), and the dollar cancels: 0.9000 &times; 1.1000 = 0.9900 francs per
+      euro. No inversion needed, because the dollar sits on opposite sides. Taking the reciprocal, 1.0101,
+      answers a different question (euros per franc). Invert only when the shared currency sits on the
+      same side of both quotes.</p>
+
+      <p><b>Forward points: sign first, then scale</b> (printed pp.256&ndash;257, PDF 264&ndash;265). Points
+      are F &minus; S. Forward below spot means negative points and a base at a forward discount, whatever
+      sign an answer choice prints. Scale: &times; 10,000 for non-yen pairs, &times; 100 for yen pairs. A
+      five-decimal quote does not change the scale; it gives a fractional point. USD/EUR spot 1.10250,
+      forward 1.10512: (1.10512 &minus; 1.10250) &times; 10,000 = +26.2 points, a euro premium.</p>
+
+      <p><b>Covered parity: map d and f to the quote, not to your country</b> (printed pp.257&ndash;261, PDF
+      265&ndash;269). The higher-rate currency trades at a forward discount, because its extra interest must
+      be given back on the forward or everyone would borrow the cheap currency and lend the dear one for free.
+      That gives the direction before you compute.</p>
+      <div class="formula">
+        <p class="expr">F<sub>f/d</sub> = S<sub>f/d</sub> &times; (1 + r<sub>f</sub> &times; days/360) / (1 + r<sub>d</sub> &times; days/360)</p>
+        <dl>
+          <dt>d</dt><dd>the quote&rsquo;s base; f, its price currency (p.258)</dd>
+          <dt>r<sub>d</sub>, r<sub>f</sub></dt><dd>riskless rates for the same term in each currency, % a year</dd>
+          <dt>days/360</dt><dd>the horizon on an actual/360 basis (p.260)</dd>
+        </dl>
+      </div>
+      <p>Example: JPY/USD spot 150.00; 90-day rates 4% on dollars, 0.5% on yen. Base = dollar = d. Call:
+      the dollar pays more, so it should be at a discount, and F should sit below 150. F = 150.00 &times;
+      1.00125/1.01 = 148.70, or &minus;130 points (&times; 100 for yen). For 180 days the points come to about
+      &minus;257, close to double but not exactly, because the base rate sits in the denominator (p.261).</p>
+
+      <p><b>Spot from a forward and a percentage: divide</b> (solutions, printed p.266, PDF 274). If the
+      forward 1.1216 is a 2% premium on spot, spot = 1.1216/1.02 = 1.0996. Subtracting 2% gives the wrong
+      number.</p>
+
+      <p><b>Expected move of one currency against another: build both cross-rates</b> (printed p.254, PDF
+      262). Today USD/EUR 1.1000 and USD/GBP 1.3000, so GBP/EUR = 0.8462. If the euro is expected to gain 5%
+      on the dollar and the pound 2%, the future GBP/EUR is (1.1000 &times; 1.05)/(1.3000 &times; 1.02) =
+      0.8710: the euro gains 2.94% on the pound, not 5% &minus; 2% = 3%. Percentages compound as ratios, so
+      1.05/1.02 &minus; 1.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>One check per other module for tonight (your own course; no page references)</caption>
+          <thead><tr><th>Module</th><th>Have ready</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">1 Firms</td><td class="txt">Profit peaks where MR = MC; revenue peaks where MR = 0. Pick output from profit, never from revenue</td></tr>
+            <tr><td class="txt">2 Cycles</td><td class="txt">Leading, coincident or lagging: ask when the series turns relative to the economy</td></tr>
+            <tr><td class="txt">3 Fiscal</td><td class="txt">Crowding out means private investment displaced; equal rises in G and T still add demand (multiplier of 1)</td></tr>
+            <tr><td class="txt">4 Monetary</td><td class="txt">Neutral rate = trend real growth + expected (target) inflation, not today&rsquo;s inflation</td></tr>
+            <tr><td class="txt">5 Geopolitics</td><td class="txt">Nationalization is an economic tool; curbs on foreign investment are financial</td></tr>
+            <tr><td class="txt">6 Trade</td><td class="txt">Follow area C: to the government (tariff, auctioned quota) or abroad (VER, foreign-held quota)</td></tr>
+            <tr><td class="txt">7 Capital flows</td><td class="txt">A currency board matches every unit of base money with reserves, so it cannot print money to rescue banks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sie-block traps">
+        <b>Assumptions and exceptions</b>
+        <ul>
+          <li>Covered parity needs riskless deposits, no transaction costs and no capital controls (printed
+          pp.257&ndash;259, PDF 265&ndash;267).</li>
+          <li>A forward discount reflects the rate gap; it is not a forecast of depreciation (printed
+          pp.259&ndash;260, PDF 267&ndash;268).</li>
+        </ul>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Say the base and the expected direction before any arithmetic</li>
+          <li>Cross-rate: let the shared currency cancel; invert only if it sits on the same side</li>
+          <li>Points = (F &minus; S) &times; 10,000 (yen: &times; 100); negative = base at a discount</li>
+          <li>Higher-rate currency: forward discount. d = the quote&rsquo;s base</li>
+          <li>Spot = F/(1 + %). Cross moves: ratio of (1 + %) terms, never a difference</li>
+        </ul>
+      </div>
+
+      <h3>References</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Module 8: Exchange Rate Calculations (printed pages, PDF pages)</caption>
+          <thead><tr><th>Section</th><th>Printed</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Learning outcomes and introduction</td><td>251</td><td>259</td></tr>
+            <tr><td class="txt">Cross-rate calculations (CLOSE)</td><td>252&ndash;255</td><td>260&ndash;263</td></tr>
+            <tr><td class="txt">Forward rate calculations (CLOSE)</td><td>256&ndash;263</td><td>264&ndash;271</td></tr>
+            <tr><td class="txt">Arbitrage relationships</td><td>257&ndash;259</td><td>265&ndash;267</td></tr>
+            <tr><td class="txt">Forward discounts and premiums</td><td>260&ndash;263</td><td>268&ndash;271</td></tr>
+            <tr><td class="txt">Practice problems</td><td>264&ndash;265</td><td>272&ndash;273</td></tr>
+            <tr><td class="txt">Solutions</td><td>266</td><td>274</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Refresher: same volume, Learning Module 7: Capital Flows and the FX Market (printed pages, PDF pages)</caption>
+          <thead><tr><th>Section</th><th>Printed</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Exchange rate quotations</td><td>227&ndash;231</td><td>235&ndash;239</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="recap">
+        <b>Worth opening separately</b>
+        <ul>
+          <li>Exhibit 1, &ldquo;Sample Spot and Forward Quotes&rdquo; (printed p.257, PDF 265): spot and
+          forward quotes side by side, to practise reading the sign of the points.</li>
+          <li>Exhibit 5 of Module 7, the quote conventions (printed p.228, PDF 236): which currency is the base
+          in each market pair.</li>
+          <li>The seven practice problems (printed pp.264&ndash;265, PDF 272&ndash;273), worked direction first.</li>
+          <li>Book slip: the printed solution to Q7 shows F &times; S where F &minus; S is meant (p.266).</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> CFA Institute, CFA Program Curriculum 2027, Level I, Volume 2: Economics, Learning Modules 7 and 8. Printed pages are the book&rsquo;s own page numbers; PDF pages are the file&rsquo;s page count. The explanations are original; all quotes and rates in the examples are hypothetical.</p>
+      <p><strong>Progress.</strong> Read from your study workbook&rsquo;s status fields. Your notes are read but never published, and a lesson being sent never counts as studying.</p>
+      <p><strong>Corrections.</strong> None.</p>
+      <p><a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-06-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+</body>
+</html>

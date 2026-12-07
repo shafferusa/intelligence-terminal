@@ -963,6 +963,46 @@
    "path": "reports/2026/12/2026-12-06-cfa1.html",
    "published": "2026-12-06T09:53:58Z",
    "row_logged_ahead": true
+  },
+  {
+   "lesson": 22,
+   "date": "2026-12-07",
+   "kind": "retest",
+   "modules": [
+    "V2-LM08"
+   ],
+   "refresher_modules": [
+    "V2-LM07"
+   ],
+   "cited_modules": [],
+   "workbook": "updated",
+   "topics": [
+    "call the base and the expected direction before any FX arithmetic",
+    "cross-rates by letting the shared currency cancel; invert only when it sits on the same side",
+    "forward points: sign first (forward below spot = base at a discount), then scale (x 10,000, yen x 100; a fifth decimal gives a fractional point)",
+    "covered parity with days/360: d is the quote's base; the higher-rate currency trades at a forward discount; points scale only roughly with the horizon",
+    "spot from a forward premium by dividing",
+    "expected move of one currency against another from both cross-rates: a ratio of (1 + %) terms, not a difference",
+    "one check per Economics Modules 1-7 before the revised mastery exam"
+   ],
+   "refresher_topics": [
+    "the book's A/B means A per one B, so B is the base; screen order names the base first",
+    "quote up means base appreciates; reading in screen order flips every later conclusion"
+   ],
+   "references": {
+    "book": "CFA Program Curriculum 2027, Level I, Volume 2: Economics",
+    "module": 8,
+    "title": "Exchange Rate Calculations",
+    "printed": "251–266",
+    "pdf": "259–274"
+   },
+   "plan_changes": "behind by one plan item: the revised Economics mastery exam planned for Dec 4 is still not logged and the workbook sets it for today, so the lesson prepares it (Module 8 direction-first review, one check per other module) on the plan day for Module 8, which the workbook shows read Dec 2; plan.json unchanged",
+   "plan_item": "2026-12-04",
+   "items_done": [],
+   "run_note": "Lesson 22: workbook saved Dec 6 shows the Module 8 row Done (read Dec 2, no first score), no mastery-exam result, Dec 8 retest row In progress (unclear); the lesson prepares today's revised Economics mastery exam, Part 1 refreshing quote reading (Module 7), Part 2 each Module 8 question type direction first plus one check per other module. Plan unchanged (v13). (long page, 1092 words: exam tonight: every Module 8 question type worked direction first, plus a quote-reading refresher and one check for each of the other seven modules)",
+   "path": "reports/2026/12/2026-12-07-cfa1.html",
+   "published": "2026-12-07T09:53:09Z",
+   "row_logged_ahead": true
   }
  ]
 }
