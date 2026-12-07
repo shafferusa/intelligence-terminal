@@ -29,8 +29,9 @@ anything later in this document, this wins.
   appears only on a genuinely shaky claim. **Rigour is unchanged — only presentation changed.**
 - **The Board:** the closing edition carries a watchlist chart near the top, from
   `config/watchlists.yml` → `board:`, in Logan's order and grouping (shared-rules §17): the 3
-  indexes, the 11 sector ETFs, the 2Y and 10Y Treasury yields, then the day's biggest gainers and
-  losers (`board_movers`; Logan's change of 2026-12-07).
+  indexes, the 11 sector ETFs, the 2Y and 10Y Treasury yields, gold, oil, the dollar index, VIX and
+  bitcoin, then the day's 10 biggest gainers and losers (`board_movers`; Logan's change of
+  2026-12-07).
 - **Local section**, low in every weekday edition, covering three beats in their own right:
   Bridgeville/South Fayette/South Hills · Pittsburgh & Allegheny County · Pennsylvania. Up to two
   items per beat, quality-gated, never padded. The **morning** edition leads it with Pittsburgh-area

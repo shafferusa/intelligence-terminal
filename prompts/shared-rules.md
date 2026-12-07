@@ -474,9 +474,9 @@ The `pm` edition carries a fixed watchlist board near the top, right after The B
   Never reorder, never silently drop a row: a symbol whose data could not be fetched still gets its
   row, with em dashes in the cells it is missing.
 - **Big movers** — two live groups under the fixed groups: `Biggest gainers`, then `Biggest losers`,
-  `board_movers.count` rows each (5 by default), from Yahoo's market-wide screeners, fetched with the
+  `board_movers.count` rows each (fewer only if the screener lists fewer), from Yahoo's market-wide screeners, fetched with the
   helper like any Yahoo call:
-  `https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=25`
+  `https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=50`
   (and `scrIds=day_losers`). Skip rows with no market cap (preferreds, warrants, units) and symbols
   already on the board; order by %Chg, the largest move first. Fill each picked row like any quote
   row (Yahoo v8). These rows change daily, so the never-drop rule does not apply to them; if a
@@ -494,8 +494,8 @@ The `pm` edition carries a fixed watchlist board near the top, right after The B
   in the Chg column, `—` in %Chg. If today's curve is not out yet at run time, the 2Y shows the
   latest published curve's value and the 10Y may use Cboe's 10-year yield index (`^TNX` ÷ 10); the
   caption names the source and date of each.
-- **The three indexes** (S&P 500, Nasdaq Composite, Dow) are index levels from Yahoo v8 (the row's
-  `yahoo:` symbol): price, change and the 52-week range; no volume, no avg volume.
+- **Index rows** (S&P 500, Nasdaq Composite, Dow, DXY, VIX) are index levels: price, change and the
+  52-week range when the source gives one (Yahoo v8 `meta`); no volume, no avg volume.
 - The board header carries the as-of time and nothing else. No per-row delay labels — the board is
   official closes, stated once in the caption line beneath it.
 

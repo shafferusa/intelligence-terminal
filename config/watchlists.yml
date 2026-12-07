@@ -11,15 +11,16 @@
 # THE BOARD — the watchlist chart printed near the top of every
 # CLOSING brief (shared-rules §17). Logan's list, Logan's order
 # (changed 2026-12-07 at his request: the 3 indexes, all 11 sector
-# ETFs, the 2Y and 10Y yields, then the day's big movers).
+# ETFs, the 2Y and 10Y yields, gold, oil, the dollar index, VIX and
+# bitcoin, then the day's big movers).
 # Rendered in these groups, every row every day; a symbol whose
 # data is missing keeps its row with em dashes.
 #
 # `src` tells the routine where the number comes from:
 #   quote    - equity/ETF quote vendor (Yahoo primary, Twelve Data spot-check)
 #   yield    - Treasury par-yield curve XML (NOT a quote vendor)
-#   index    - index level from Yahoo v8 (the `yahoo:` symbol); 52-week
-#              range printed, no volume or average volume
+#   index    - index level (Yahoo v8 `yahoo:` symbol; VIX per weekday §2.3);
+#              52-week range when the source gives one; no volume or average volume
 # ============================================================
 board:
   - group: Indexes
@@ -44,6 +45,13 @@ board:
     rows:
       - {sym: "US2Y", name: "U.S. 2-year Treasury note",          src: yield, tenor: 2Y}
       - {sym: "US10Y",name: "U.S. 10-year Treasury note",         src: yield, tenor: 10Y}
+  - group: Gold, oil, dollar, VIX & bitcoin
+    rows:
+      - {sym: GLD,   name: "SPDR Gold Shares",                    src: quote}
+      - {sym: USO,   name: "United States Oil Fund",              src: quote}
+      - {sym: DXY,   name: "U.S. Dollar Index",                   src: index, yahoo: "DX-Y.NYB"}
+      - {sym: VIX,   name: "Cboe Volatility Index",               src: index, cboe: "_VIX"}
+      - {sym: BTC,   name: "Grayscale Bitcoin Mini Trust ETF",    src: quote}
 
 # ============================================================
 # BIG MOVERS — two live groups printed under the fixed groups of
@@ -53,7 +61,7 @@ board:
 # price $5 or more). Change `count` for more or fewer rows per group.
 # ============================================================
 board_movers:
-  count: 5
+  count: 10
   gainers: day_gainers
   losers: day_losers
 
