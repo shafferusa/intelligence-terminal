@@ -1,64 +1,8 @@
 {
- "fetched": "2026-12-08T06:44:17-05:00",
+ "fetched": "2026-12-09T06:40:00-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-08T00:00",
-   "type": "corporate",
-   "name": "SpaceX 180-day IPO lock-up expires (~798M-900M+ shares, trackers)",
-   "importance": "Medium",
-   "reason": "Supply",
-   "source": "TIKR, Scripps"
-  },
-  {
-   "ts_et": "2026-12-08T00:00",
-   "type": "data",
-   "name": "China November trade (exports ~+30% y/y, surplus ~$122B Reuters poll)",
-   "importance": "Medium",
-   "reason": "Global trade/AI hardware",
-   "source": "Reuters poll"
-  },
-  {
-   "ts_et": "2026-12-08T06:30",
-   "type": "earnings",
-   "name": "AutoZone earnings (est. $35.58)",
-   "importance": "Low",
-   "reason": "Consumer",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-08T10:00",
-   "type": "politics",
-   "name": "SCOTUS argument RNC v. Mi Familia Vota (Arizona proof of citizenship)",
-   "importance": "Low",
-   "reason": "Courts/elections",
-   "source": "Ballotpedia, KTAR"
-  },
-  {
-   "ts_et": "2026-12-08T13:00",
-   "type": "auction",
-   "name": "10-year note reopening $39B",
-   "importance": "High",
-   "reason": "Supply day before Fed",
-   "source": "TreasuryDirect; Newsquawk"
-  },
-  {
-   "ts_et": "2026-12-08T16:05",
-   "type": "earnings",
-   "name": "Synopsys (est. $4.21 / $2.61B); Casey's",
-   "importance": "Low",
-   "reason": "Chip design software",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-08T20:00",
-   "type": "local",
-   "name": "Mt. Lebanon 2027 budget vote (EIT to 1.0%)",
-   "importance": "Low",
-   "reason": "Local tax",
-   "source": "mtlebanon.org"
-  },
   {
    "ts_et": "2026-12-09T09:00",
    "type": "politics",
@@ -72,16 +16,8 @@
    "type": "cb",
    "name": "Bank of Canada decision",
    "importance": "Medium",
-   "reason": "2.50%, futures imply 2.75%",
+   "reason": "2.50%; +25bp to 2.75% ~90% priced (LSEG via Canadian Press)",
    "source": "As reported"
-  },
-  {
-   "ts_et": "2026-12-09T14:00",
-   "type": "fed",
-   "name": "FOMC decision",
-   "importance": "Critical",
-   "reason": "+25bp ~97% priced (FXStreet Nov 20); 50bp risk",
-   "source": "Federal Reserve"
   },
   {
    "ts_et": "2026-12-09T14:00",
@@ -98,6 +34,14 @@
    "importance": "Critical",
    "reason": "AI demand",
    "source": "Finnhub; Motley Fool"
+  },
+  {
+   "ts_et": "2026-12-09T18:25",
+   "type": "launch",
+   "name": "Long March 4B (Jiuquan)",
+   "importance": "Low",
+   "reason": "China launch cadence",
+   "source": "Launch Library 2"
   },
   {
    "ts_et": "2026-12-09T23:59",
@@ -124,20 +68,20 @@
    "source": "pittsburghpa.gov"
   },
   {
-   "ts_et": "2026-12-10T00:00",
-   "type": "politics",
-   "name": "Knesset confidence vote on Eisenkot government (not before Thu; legally by Dec 13)",
-   "importance": "Medium",
-   "reason": "Israel government / Iran war",
-   "source": "Times of Israel, Al Jazeera"
-  },
-  {
    "ts_et": "2026-12-10T06:30",
    "type": "earnings",
    "name": "Ciena (est. $2.13 / $1.79B)",
    "importance": "Low",
    "reason": "Optical AI",
    "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-10T07:00",
+   "type": "politics",
+   "name": "Knesset confidence vote on Eisenkot government (Thu 2 PM local; legal deadline Dec 14)",
+   "importance": "Medium",
+   "reason": "Israel government / Iran war",
+   "source": "Times of Israel, Al Jazeera"
   },
   {
    "ts_et": "2026-12-10T08:30",
