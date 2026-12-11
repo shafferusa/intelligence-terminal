@@ -1,126 +1,22 @@
 {
- "fetched": "2026-12-10T06:44:43-05:00",
+ "fetched": "2026-12-11T06:39:28-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-09T09:00",
-   "type": "politics",
-   "name": "House Intelligence classified hearing request on Nvidia (Crawford)",
-   "importance": "Medium",
-   "reason": "Nvidia oversight",
-   "source": "CNBC"
-  },
-  {
-   "ts_et": "2026-12-09T09:45",
-   "type": "cb",
-   "name": "Bank of Canada decision",
-   "importance": "Medium",
-   "reason": "2.50%; +25bp to 2.75% ~90% priced (LSEG via Canadian Press)",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-12-09T14:00",
-   "type": "fed",
-   "name": "FOMC decision + SEP; press conference 14:30",
-   "importance": "Critical",
-   "reason": "+25bp ~93% priced; 2027 dots",
-   "source": "Federal Reserve; CME FedWatch as relayed"
-  },
-  {
-   "ts_et": "2026-12-09T16:05",
-   "type": "earnings",
-   "name": "Broadcom (est. $3.82-3.89 / $34.9-35.6B), Adobe (est. $6.46 / $6.97B), Lululemon (Finnhub)",
-   "importance": "Critical",
-   "reason": "AI demand",
-   "source": "Finnhub; Motley Fool"
-  },
-  {
-   "ts_et": "2026-12-09T18:25",
-   "type": "launch",
-   "name": "Long March 4B (Jiuquan)",
-   "importance": "Low",
-   "reason": "China launch cadence",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-09T23:59",
-   "type": "corporate",
-   "name": "Nvidia 10-Q extension deadline (NT 10-Q)",
-   "importance": "High",
-   "reason": "Governance",
-   "source": "NT 10-Q as summarised"
-  },
-  {
-   "ts_et": "2026-12-10T00:00",
-   "type": "local",
-   "name": "Pittsburgh budget public hearing",
-   "importance": "Low",
-   "reason": "Budget",
-   "source": "WPXI, TribLive"
-  },
-  {
-   "ts_et": "2026-12-10T00:00",
-   "type": "local",
-   "name": "Pittsburgh budget public hearing; votes Dec 15, Dec 17",
-   "importance": "Low",
-   "reason": "Local",
-   "source": "pittsburghpa.gov"
-  },
-  {
-   "ts_et": "2026-12-10T06:30",
-   "type": "earnings",
-   "name": "Ciena (est. $2.13 / $1.79B)",
-   "importance": "Low",
-   "reason": "Optical AI",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-10T07:00",
-   "type": "politics",
-   "name": "Knesset confidence vote on Eisenkot government (Thu 2 PM local; legal deadline Dec 14)",
-   "importance": "Medium",
-   "reason": "Israel government / Iran war",
-   "source": "Times of Israel, Al Jazeera"
-  },
-  {
-   "ts_et": "2026-12-10T08:30",
-   "type": "macro",
-   "name": "November CPI (headline ~0.0/-0.1% m/m, core ~0.2% nowcast) + jobless claims",
-   "importance": "Critical",
-   "reason": "Inflation after Fed",
-   "source": "Cleveland Fed nowcast, Kalshi as reported"
-  },
-  {
-   "ts_et": "2026-12-10T09:01",
-   "type": "launch",
-   "name": "Falcon 9 NROL-53 (Vandenberg)",
-   "importance": "Low",
-   "reason": "NRO",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-10T13:00",
-   "type": "auction",
-   "name": "30-year bond reopening $22B",
-   "importance": "High",
-   "reason": "Long-end supply on CPI day",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-10T16:05",
-   "type": "earnings",
-   "name": "Costco (est. $4.94-5.02 / $74.7-76.0B)",
-   "importance": "Medium",
-   "reason": "Consumer",
-   "source": "Finnhub; Investing.com"
-  },
   {
    "ts_et": "2026-12-11T06:00",
    "type": "launch",
    "name": "Electron BlackSky Gen-3 6 (Mahia)",
    "importance": "Low",
    "reason": "Earth imaging",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-11T09:00",
+   "type": "launch",
+   "name": "Falcon 9 NROL-53 (Vandenberg)",
+   "importance": "Low",
+   "reason": "NRO",
    "source": "Launch Library 2"
   },
   {
@@ -140,6 +36,14 @@
    "source": "AP"
   },
   {
+   "ts_et": "2026-12-12T07:45",
+   "type": "launch",
+   "name": "Electron BlackSky Gen-3 6 (Mahia)",
+   "importance": "Low",
+   "reason": "Earth imaging",
+   "source": "Launch Library 2"
+  },
+  {
    "ts_et": "2026-12-12T19:20",
    "type": "launch",
    "name": "Falcon 9 USSF-321 (Vandenberg)",
@@ -156,6 +60,14 @@
    "source": "City of Doral"
   },
   {
+   "ts_et": "2026-12-14T16:05",
+   "type": "earnings",
+   "name": "Oracle (est. $1.93 / $21.75B)",
+   "importance": "Critical",
+   "reason": "AI capex/financing verdict",
+   "source": "Finnhub"
+  },
+  {
    "ts_et": "2026-12-14T19:00",
    "type": "local",
    "name": "Bridgeville council votes 2027 budget and Ordinance 1039",
@@ -170,6 +82,14 @@
    "importance": "Medium",
    "reason": "Supply",
    "source": "Motley Fool, as reported"
+  },
+  {
+   "ts_et": "2026-12-15T08:30",
+   "type": "macro",
+   "name": "November PPI",
+   "importance": "High",
+   "reason": "Inflation pipeline",
+   "source": "Secondary calendars (BLS not confirmed)"
   },
   {
    "ts_et": "2026-12-17T00:00",
@@ -196,6 +116,14 @@
    "source": "As reported"
   },
   {
+   "ts_et": "2026-12-17T08:15",
+   "type": "cb",
+   "name": "ECB decision",
+   "importance": "High",
+   "reason": "Possible hike",
+   "source": "news"
+  },
+  {
    "ts_et": "2026-12-17T19:36",
    "type": "launch",
    "name": "Ariane 6 Metop-SG B1 (Kourou)",
@@ -210,38 +138,6 @@
    "importance": "High",
    "reason": "~80% hike priced",
    "source": "FXStreet"
-  },
-  {
-   "ts_et": "2026-12-10T08:30",
-   "type": "econ",
-   "name": "November CPI",
-   "importance": "Critical",
-   "reason": "First inflation print after Fed hike and 2027 two-hike projection",
-   "source": "BLS schedule / previews"
-  },
-  {
-   "ts_et": "2026-12-10T08:30",
-   "type": "econ",
-   "name": "Weekly jobless claims",
-   "importance": "Medium",
-   "reason": "Labor trend",
-   "source": "DOL"
-  },
-  {
-   "ts_et": "2026-12-10T16:05",
-   "type": "earnings",
-   "name": "Costco Q1 FY27",
-   "importance": "Medium",
-   "reason": "Consumer bellwether",
-   "source": "Finnhub"
-  },
-  {
-   "ts_et": "2026-12-17T08:15",
-   "type": "cb",
-   "name": "ECB decision",
-   "importance": "High",
-   "reason": "Possible hike",
-   "source": "news"
   }
  ],
  "weather_grid": "https://api.weather.gov/gridpoints/PBZ/74,62/forecast",

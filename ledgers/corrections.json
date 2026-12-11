@@ -557,6 +557,15 @@
    "error_source": "Finnhub earnings calendar date not checked against the company's release",
    "conclusions_changed": false,
    "note": "Surfaced in the 2026-12-09 pm colophon; also affects reports/2026/12/2026-12-09-am.html."
+  },
+  {
+   "found": "2026-12-11",
+   "report": "reports/2026/12/2026-12-10-pm.html",
+   "original": "VIX 4:15 PM close 26.33 (+5.60, +27.01%), as reported by Yahoo Finance (not fetched).",
+   "corrected": "Yahoo Finance v8 data fetched Dec 11 shows the Dec 10 VIX close at 26.23 (+5.50, about +26.5%).",
+   "error_source": "Index level taken from secondary reporting while Yahoo refused requests",
+   "conclusions_changed": false,
+   "note": "Surfaced in the 2026-12-11 am colophon."
   }
  ]
 }
