@@ -1,50 +1,10 @@
 {
- "fetched": "2026-12-11T06:39:28-05:00",
+ "fetched": "2026-12-13T09:18:52-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched.",
  "events": [
   {
-   "ts_et": "2026-12-11T06:00",
-   "type": "launch",
-   "name": "Electron BlackSky Gen-3 6 (Mahia)",
-   "importance": "Low",
-   "reason": "Earth imaging",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-11T09:00",
-   "type": "launch",
-   "name": "Falcon 9 NROL-53 (Vandenberg)",
-   "importance": "Low",
-   "reason": "NRO",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-11T23:59",
-   "type": "politics",
-   "name": "Government funding lapses without stopgap",
-   "importance": "High",
-   "reason": "Shutdown risk",
-   "source": "NPR, Punchbowl"
-  },
-  {
-   "ts_et": "2026-12-11T23:59",
-   "type": "politics",
-   "name": "Federal funding deadline",
-   "importance": "High",
-   "reason": "Shutdown risk Dec 12",
-   "source": "AP"
-  },
-  {
-   "ts_et": "2026-12-12T07:45",
-   "type": "launch",
-   "name": "Electron BlackSky Gen-3 6 (Mahia)",
-   "importance": "Low",
-   "reason": "Earth imaging",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-12T19:20",
+   "ts_et": "2026-12-13T21:10",
    "type": "launch",
    "name": "Falcon 9 USSF-321 (Vandenberg)",
    "importance": "Low",
@@ -54,18 +14,58 @@
   {
    "ts_et": "2026-12-14T00:00",
    "type": "politics",
-   "name": "G20 leaders' summit, Doral (Dec 14-15)",
+   "name": "G20 leaders' summit, Trump National Doral (Dec 14-15); Xi in U.S. Dec 13-16",
+   "importance": "High",
+   "reason": "U.S.-China truce expires Jan 10",
+   "source": "China MFA as reported"
+  },
+  {
+   "ts_et": "2026-12-14T07:00",
+   "type": "launch",
+   "name": "Electron BlackSky Gen-3 6 (Mahia)",
+   "importance": "Low",
+   "reason": "Earth imaging",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-14T12:30",
+   "type": "launch",
+   "name": "HASTE Blizzard (Wallops)",
+   "importance": "Low",
+   "reason": "Suborbital test",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-14T13:00",
+   "type": "auction",
+   "name": "13-week $95B and 26-week $82B bills",
+   "importance": "Low",
+   "reason": "Bills",
+   "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-14T16:00",
+   "type": "politics",
+   "name": "House Rules on NDAA (H.R. 11244/11245)",
    "importance": "Medium",
-   "reason": "Diplomacy",
-   "source": "City of Doral"
+   "reason": "Iran limits dispute",
+   "source": "House schedule"
   },
   {
    "ts_et": "2026-12-14T16:05",
    "type": "earnings",
    "name": "Oracle (est. $1.93 / $21.75B)",
    "importance": "Critical",
-   "reason": "AI capex/financing verdict",
+   "reason": "AI capex/financing verdict; ~15% implied move",
    "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-14T17:30",
+   "type": "politics",
+   "name": "Senate cloture on MTP to H.R. 11270 farm bill",
+   "importance": "Medium",
+   "reason": "Needs 60",
+   "source": "Senate Cloakroom"
   },
   {
    "ts_et": "2026-12-14T19:00",
@@ -76,52 +76,108 @@
    "source": "Borough notice"
   },
   {
-   "ts_et": "2026-12-15T00:00",
+   "ts_et": "2026-12-15T06:00",
    "type": "corporate",
-   "name": "Anthropic (ANT) first lock-up release (~300M shares, as reported)",
+   "name": "Anthropic (ANT) first lock-up step, up to ~303M shares",
    "importance": "Medium",
    "reason": "Supply",
-   "source": "Motley Fool, as reported"
+   "source": "Prospectus summaries"
   },
   {
    "ts_et": "2026-12-15T08:30",
    "type": "macro",
-   "name": "November PPI",
+   "name": "November PPI (cons. -0.1 to -0.2% m/m, core +0.2%)",
    "importance": "High",
    "reason": "Inflation pipeline",
-   "source": "Secondary calendars (BLS not confirmed)"
+   "source": "Previews"
   },
   {
-   "ts_et": "2026-12-17T00:00",
-   "type": "cb",
-   "name": "ECB decision",
-   "importance": "High",
-   "reason": "Hike widely expected",
-   "source": "As reported"
-  },
-  {
-   "ts_et": "2026-12-17T00:00",
-   "type": "local",
-   "name": "Pittsburgh council 2027 budget vote",
-   "importance": "Low",
-   "reason": "Pension/parking tax",
-   "source": "TribLive"
-  },
-  {
-   "ts_et": "2026-12-17T00:00",
+   "ts_et": "2026-12-15T18:00",
    "type": "politics",
-   "name": "Lutnick public testimony on chip exports",
+   "name": "Trump-Xi bilateral dinner (reported)",
+   "importance": "High",
+   "reason": "Trade truce",
+   "source": "White House official as reported"
+  },
+  {
+   "ts_et": "2026-12-16T08:30",
+   "type": "macro",
+   "name": "November retail sales (cons. 0.0-0.1%)",
+   "importance": "High",
+   "reason": "Consumer",
+   "source": "Previews"
+  },
+  {
+   "ts_et": "2026-12-16T16:05",
+   "type": "earnings",
+   "name": "Nike ($0.38/$11.22B), Lennar ($1.50/$8.93B)",
+   "importance": "Medium",
+   "reason": "Consumer/housing",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-16T21:21",
+   "type": "launch",
+   "name": "Falcon 9 USSF-491 (Vandenberg)",
+   "importance": "Low",
+   "reason": "National security",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-17T07:00",
+   "type": "cb",
+   "name": "Bank of England decision (4.00%; hold vs +25bp split)",
+   "importance": "High",
+   "reason": "Global tightening",
+   "source": "Reuters poll as reported"
+  },
+  {
+   "ts_et": "2026-12-17T08:15",
+   "type": "cb",
+   "name": "ECB decision (deposit 2.50%; hike expected)",
+   "importance": "High",
+   "reason": "Global tightening",
+   "source": "Morningstar"
+  },
+  {
+   "ts_et": "2026-12-17T08:30",
+   "type": "macro",
+   "name": "Initial jobless claims",
+   "importance": "Medium",
+   "reason": "Labour",
+   "source": "Standard"
+  },
+  {
+   "ts_et": "2026-12-17T07:00",
+   "type": "earnings",
+   "name": "Accenture ($3.99/$19.58B), CarMax, Cintas",
+   "importance": "Medium",
+   "reason": "AI services demand",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-17T16:05",
+   "type": "earnings",
+   "name": "Micron (est. $39.39 / $63.82B; guide $60-63B)",
+   "importance": "Critical",
+   "reason": "AI memory demand",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-17T10:00",
+   "type": "politics",
+   "name": "Lutnick testimony on chip exports (reported)",
    "importance": "Medium",
    "reason": "Nvidia/Megaspeed",
    "source": "As reported"
   },
   {
-   "ts_et": "2026-12-17T08:15",
-   "type": "cb",
-   "name": "ECB decision",
-   "importance": "High",
-   "reason": "Possible hike",
-   "source": "news"
+   "ts_et": "2026-12-17T19:00",
+   "type": "local",
+   "name": "Pittsburgh council final 2027 budget vote",
+   "importance": "Low",
+   "reason": "City budget",
+   "source": "TribLive"
   },
   {
    "ts_et": "2026-12-17T19:36",
@@ -134,13 +190,37 @@
   {
    "ts_et": "2026-12-18T00:00",
    "type": "cb",
-   "name": "BoJ decision (Dec 17-18)",
+   "name": "BoJ decision (Dec 17-18; 1.25% -> 1.50% expected)",
    "importance": "High",
-   "reason": "~80% hike priced",
-   "source": "FXStreet"
+   "reason": "Yen",
+   "source": "Previews"
+  },
+  {
+   "ts_et": "2026-12-18T07:00",
+   "type": "earnings",
+   "name": "Carnival, Darden",
+   "importance": "Low",
+   "reason": "Consumer",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2026-12-18T16:00",
+   "type": "market",
+   "name": "Quarterly index futures/options expiration; S&P rebalance",
+   "importance": "Medium",
+   "reason": "Volume",
+   "source": "Standard"
+  },
+  {
+   "ts_et": "2026-12-19T03:53",
+   "type": "launch",
+   "name": "Falcon 9 Amazon Leo LF-04 (Cape Canaveral)",
+   "importance": "Low",
+   "reason": "Broadband constellation",
+   "source": "Launch Library 2"
   }
  ],
  "weather_grid": "https://api.weather.gov/gridpoints/PBZ/74,62/forecast",
- "fomc_next": "2026-12-09",
- "holiday_note": "Week of 2026-12-07: no NYSE holidays or early closes (next: Dec 24 1 PM early close, Dec 25 closed)."
+ "fomc_next": "2027-01-26",
+ "holiday_note": "Week of 2026-12-14: no NYSE holidays or early closes (next: Dec 24 1 PM early close, Dec 25 closed)."
 }
