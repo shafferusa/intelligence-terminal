@@ -1,48 +1,8 @@
 {
- "fetched": "2026-12-14T06:39:35-05:00",
+ "fetched": "2026-12-15T06:45:00-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-15 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 15-18), NWS refreshed; AV, BLS ICS, BEA not fetched.",
  "events": [
-  {
-   "ts_et": "2026-12-13T21:10",
-   "type": "launch",
-   "name": "Falcon 9 USSF-321 (Vandenberg) - launched, success per LL2",
-   "importance": "Low",
-   "reason": "National security",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-14T00:00",
-   "type": "politics",
-   "name": "G20 leaders' summit, Trump National Doral (Dec 14-15); Xi in U.S. Dec 13-16",
-   "importance": "High",
-   "reason": "U.S.-China truce expires Jan 10",
-   "source": "China MFA as reported"
-  },
-  {
-   "ts_et": "2026-12-14T07:15",
-   "type": "launch",
-   "name": "Electron BlackSky Gen-3 6 (Mahia)",
-   "importance": "Low",
-   "reason": "Earth imaging",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-14T13:00",
-   "type": "auction",
-   "name": "13-week $95B and 26-week $82B bills",
-   "importance": "Low",
-   "reason": "Bills",
-   "source": "TreasuryDirect"
-  },
-  {
-   "ts_et": "2026-12-14T16:00",
-   "type": "politics",
-   "name": "House Rules on NDAA (H.R. 11244/11245)",
-   "importance": "Medium",
-   "reason": "Iran limits dispute",
-   "source": "House schedule"
-  },
   {
    "ts_et": "2026-12-14T16:05",
    "type": "earnings",
@@ -54,7 +14,7 @@
   {
    "ts_et": "2026-12-14T17:30",
    "type": "politics",
-   "name": "Senate cloture on MTP to H.R. 11270 farm bill",
+   "name": "Senate cloture on MTP to H.R. 11270 farm bill - invoked 83-6",
    "importance": "Medium",
    "reason": "Needs 60",
    "source": "Senate Cloakroom"
@@ -84,12 +44,28 @@
    "source": "Previews"
   },
   {
-   "ts_et": "2026-12-15T12:30",
-   "type": "launch",
-   "name": "HASTE Blizzard (Wallops) - moved to Dec 15",
+   "ts_et": "2026-12-15T11:30",
+   "type": "auction",
+   "name": "6-week bills $90B",
    "importance": "Low",
-   "reason": "Suborbital test",
-   "source": "Launch Library 2"
+   "reason": "Bills",
+   "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-15T12:00",
+   "type": "politics",
+   "name": "House vote on NDAA rule (Rules approved 8-3 Dec 14)",
+   "importance": "Medium",
+   "reason": "Iran limits dispute",
+   "source": "Roll Call"
+  },
+  {
+   "ts_et": "2026-12-15T14:00",
+   "type": "politics",
+   "name": "G20 close: declaration or chair's statement",
+   "importance": "High",
+   "reason": "Trade text dispute",
+   "source": "As reported"
   },
   {
    "ts_et": "2026-12-15T18:00",
@@ -106,6 +82,14 @@
    "importance": "High",
    "reason": "Consumer",
    "source": "Previews"
+  },
+  {
+   "ts_et": "2026-12-16T12:30",
+   "type": "launch",
+   "name": "HASTE Blizzard (Wallops) - moved to Dec 16",
+   "importance": "Low",
+   "reason": "Suborbital test",
+   "source": "Launch Library 2"
   },
   {
    "ts_et": "2026-12-16T16:05",
@@ -158,7 +142,7 @@
   {
    "ts_et": "2026-12-17T10:00",
    "type": "politics",
-   "name": "Lutnick testimony on chip exports (reported)",
+   "name": "Lutnick testimony, Senate Banking (chip exports)",
    "importance": "Medium",
    "reason": "Nvidia/Megaspeed",
    "source": "As reported"
@@ -217,6 +201,14 @@
    "name": "Falcon 9 Amazon Leo LF-04 (Cape Canaveral)",
    "importance": "Low",
    "reason": "Broadband constellation",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-20T16:00",
+   "type": "launch",
+   "name": "Starship Flight 16 (Starlink 31-3), Starbase - TBC",
+   "importance": "Medium",
+   "reason": "Starship program/SPCX",
    "source": "Launch Library 2"
   }
  ],
