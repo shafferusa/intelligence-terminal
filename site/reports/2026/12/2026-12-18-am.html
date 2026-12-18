@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Morning Brief — Fri, Dec 18, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-18",
+    "slot": "am",
+    "title": "Morning Brief — Fri, Dec 18, 2026",
+    "path": "reports/2026/12/2026-12-18-am.html",
+    "summary": "Stock futures slip after Thursday's 3.2% surge as Micron falls about 6% premarket on a warning that export rules and weak Chinese demand will trim memory demand, the Bank of Japan raises rates to 1.5%, Congress overrides a presidential veto, and a record quarterly options expiry closes out the week.",
+    "headlines": [
+      "Micron about -6% premarket on China and export-rule demand warning; S&P futures -0.2%, Nasdaq -0.5%",
+      "Bank of Japan raises to 1.50% on a 7-2 vote, highest since 1995; yen flat near 161.4",
+      "Congress overrides Epstein-files veto, 415-5 and 98-1; quarterly options expiry today"
+    ],
+    "reading_minutes": 28,
+    "generated_at": "2026-12-18T06:40:34-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="am">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Morning Edition</p>
+      <h1>Micron&rsquo;s China warning stalls the chip rally; Japan raises rates to a 31-year high</h1>
+      <p class="paper-dateline">
+        Friday, December 18, 2026 <span class="sep">&middot;</span> 28 min read
+      </p>
+      <p class="paper-standfirst">
+        Futures slip after Thursday&rsquo;s 3.2% surge as Micron falls about 6% on a warning that export rules and weak Chinese demand will trim memory demand for two years, the Bank of Japan lifts its rate to 1.5%, Congress overrides a presidential veto for the first time this term, and a record options expiry closes out the week.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>The tape.</b> At 6:24 AM S&amp;P 500 futures were 0.24% below Thursday&rsquo;s settlement and Nasdaq-100 futures 0.52% lower; Dow and Russell 2000 futures were flat. That follows Thursday&rsquo;s 3.19% gain to 7,196.60. Futures are not a guaranteed open, and today&rsquo;s quarterly expiry can swing the session either way.</li>
+          <li><b>Micron sours on the outlook, not the quarter.</b> Its forecast beat estimates, but the chief executive said export licensing, data-centre rules, financing and weak consumer markets could take a single-digit share off industry memory demand in 2027 and 2028. The shares were about $809 premarket, down roughly 6%; Nike was down 3%.</li>
+          <li><b>Japan tightens.</b> The Bank of Japan raised its policy rate to 1.50% from 1.25% on a 7&ndash;2 vote, its third increase this year and the highest rate since 1995. The yen barely moved, near 161.4 per dollar; the Nikkei rose 1.2%.</li>
+          <li><b>Rates and credit.</b> The official 10-year Treasury yield closed Thursday at 4.99% and the 2-year at 4.81%, each up about 10 basis points in a day; the high-yield spread was 3.89 points on Wednesday, its first narrowing in six sessions. Cleveland Fed President Beth Hammack wrote that &ldquo;a few more&rdquo; increases will be needed in 2027.</li>
+          <li><b>What to watch.</b> The open itself: an unusually large quarterly expiry and the S&amp;P rebalance at the close. Carnival and Darden report before the bell.</li>
+          <li><b>Beyond markets.</b> The House (415&ndash;5) and Senate (98&ndash;1) overrode the president&rsquo;s veto of a second Epstein-files bill, which is now law. At home: a chance of rain and snow this morning, high near 39&deg;.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Micron&rsquo;s warning on China and export rules pulls chip stocks back after a two-day surge</h3>
+          <p class="story-deck">The memory maker guided above estimates for this quarter; what moved the shares was its view of 2027 and 2028.</p>
+          <div class="story-body">
+            <p>Micron shares were about $809 at 6:34 AM in premarket trading, down roughly 6% from Thursday&rsquo;s close of $859.81 (Yahoo Finance, delayed); Reuters put the premarket fall at nearly 5% earlier. The company reported fiscal first-quarter earnings of $39.93 a share on revenue of $63.61 billion and forecast second-quarter revenue of $68 billion, plus or minus $1.5 billion, against an LSEG consensus of $67.64 billion. The sticking point was the call. Chief executive Sanjay Mehrotra said the company is watching export licensing restrictions, data-centre regulation, financing conditions and weakness in consumer markets, and that together they could account for a single-digit percentage of total industry demand in 2027 and 2028, according to Reuters. Micron did not put a dollar figure on it.</p>
+            <p>Analysts trimmed targets without abandoning the stock: Morgan Stanley to $1,000 from $1,080 and J.P. Morgan to $1,075 from $1,540, both keeping overweight ratings, as reported. The guidance implies sequential growth of about 7%, against a 17% rise from the previous quarter&rsquo;s $54.23 billion to this one. Nvidia was $135.85 premarket, 1.4% below Thursday&rsquo;s close of $137.77, after its 11.75% gain.</p>
+            <p>Futures were steady through the night. At 6:24 AM S&amp;P 500 futures were 7,243.00, against a settlement of 7,260.75; Nasdaq-100 futures 27,524, down 0.52%; Dow futures 49,374, unchanged; Russell 2000 futures 2,687.40, down 0.07% (Yahoo Finance, delayed). Before the Micron report they had been near Thursday&rsquo;s highs.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              The two-day rally rested on two ideas: that AI hardware demand is intact and that Washington will not choke chip sales to China. Micron says the first is true for now but names Washington&rsquo;s rules and China&rsquo;s weakness as reasons demand will grow more slowly than hoped. Memory is a business where a small shortfall in demand can turn shortage into glut, so a single-digit cut matters more than it sounds (analysis).
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              The open at 9:30, with index options settling on the opening prints. A close above Thursday&rsquo;s 7,196.60 would make three straight gains; a close below it would say the market is still selling strength, as it did on Monday and Tuesday mornings.
+            </div>
+          </div>
+          <p class="story-sourceline">Reuters via Investing.com, Devdiscourse (Micron outlook, analyst targets, as reported) &middot; Finimize, Chip Dispatch (context) &middot; Finnhub (reported results) &middot; Yahoo Finance (futures and premarket quotes, delayed).</p>
+        </article>
+
+        <article class="story">
+          <h3>The Bank of Japan raises its rate to 1.5%, the highest since 1995, on a 7&ndash;2 vote</h3>
+          <p class="story-deck">Governor Kazuo Ueda declined to signal the next move; the yen, near its weakest in a year, barely reacted.</p>
+          <div class="story-body">
+            <p>The Bank of Japan lifted its short-term policy rate by a quarter point to 1.50%, its third increase this year after June and September, with two board members dissenting, according to Bloomberg, Babypips and other reports. It is the fastest pace of tightening in Japan since 1989. The bank said underlying inflation risks overshooting its 2% target, and Ueda said currency moves now weigh more heavily because they feed into prices. He said the timing and pace of further increases are not predetermined and that the board would assess conditions at each meeting, including January&rsquo;s. The dollar was 161.44 yen at 6:34 AM, essentially unchanged on the day; it traded back above 161 during his press conference, as reported. The Nikkei 225 closed up 1.20% at 60,482.35.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Japan&rsquo;s rising rates have been the slow-burning risk behind global bond yields all year: higher returns at home give Japanese investors, the largest foreign holders of Treasuries, less reason to buy abroad. A move without a signal of more limits that risk for now. Our ledger gave an increase 65&ndash;80%; it happened. With the Fed, the ECB and now Japan all raising rates in December, only the Bank of England held (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">Bloomberg live blog, Babypips, Yahoo Finance, Tempo, Daily Sabah (decision, vote and remarks, as reported) &middot; Yahoo Finance (yen, Nikkei).</p>
+        </article>
+
+        <article class="story">
+          <h3>A record options expiry meets the week&rsquo;s biggest rally</h3>
+          <p class="story-deck">About $7.6 trillion of options are due to expire, and dealer positioning is reported to be unusually short volatility.</p>
+          <div class="story-body">
+            <p>Friday&rsquo;s quarterly expiry of stock, index and ETF options and index futures covers roughly $7.6 trillion of contracts, according to reports, and the S&amp;P indexes rebalance at the close. Morgan Stanley analysts said U.S. equity-options gamma was at its most negative since at least 2010, as reported, which would mean dealers hedging in the same direction as prices and amplifying moves. We cannot check that figure; dealer gamma has no free public source. The VIX was 20.83 at 6:19 AM, up from Thursday&rsquo;s 20.38 close but below 25.40 on Monday. The 9-day index closed Thursday at 19.48 and the 3-month at 22.01, so the curve slopes normally.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              The last three sessions moved the S&amp;P 500 by &minus;1.3%, +1.2% and +3.2%. Expiry clears out a large share of the options that helped produce those swings; next week, with Christmas and a 1 PM close on Thursday, volume should thin out (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">Yahoo Finance and Investing.com (&ldquo;what&rsquo;s moving markets&rdquo;), Saxo, Benzinga via NewsBreak (expiry size, Morgan Stanley note, as reported) &middot; Yahoo Finance (VIX, delayed).</p>
+        </article>
+
+        <article class="story">
+          <h3>Congress overrides the president&rsquo;s veto of a second Epstein-files bill, his first override defeat this term</h3>
+          <p class="story-deck">The House voted 415&ndash;5 and the Senate 98&ndash;1 a day after the veto; the law lets victims, states and members of Congress sue over withheld records.</p>
+          <div class="story-body">
+            <p>The president vetoed the Epstein Files Transparency Act II late Wednesday, less than an hour before it would have become law without his signature, according to NPR, CBS News and The Washington Post. On Thursday the House overrode the veto 415&ndash;5 and the Senate 98&ndash;1, both well above the two-thirds required. The five House votes against came from Republicans Chuck Edwards, Clay Higgins, Tom McClintock, Andy Ogles and one Florida Republican; in the Senate, Tommy Tuberville voted no. The law lets state attorneys general, members of Congress and victims of Jeffrey Epstein and his alleged co-conspirators sue the federal government over withheld or redacted records. Speaker Mike Johnson called the bill flawed but voted to override, as reported. Reports describe it as the first time Congress has overridden the president on any legislation this term.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Overrides are rare, and near-unanimous ones rarer. It comes as the outgoing Congress is still trying to finish the defense bill and the farm bill before the new Congress is seated in January, and it shows the majority will break with the White House on some votes (analysis). There is no market read-through.
+            </div>
+          </div>
+          <p class="story-sourceline">NBC News, NPR, CBS News, The Washington Post, The Hill, C-SPAN (vote, as reported). We did not read the House Clerk&rsquo;s or Senate&rsquo;s roll calls directly.</p>
+        </article>
+
+        <article class="story">
+          <h3>Oil eases from a two-day jump as Iran claims more tanker fires and U.S. Central Command denies there are mines</h3>
+          <p class="story-deck">Crude is still on track for a weekly gain of about 5%; none of Iran&rsquo;s tanker claims has been independently verified.</p>
+          <div class="story-body">
+            <p>West Texas Intermediate was $80.12 a barrel at 6:24 AM, down 1.0% from Thursday&rsquo;s settlement of $80.91, and Brent $87.07, down 0.7% (Yahoo Finance, delayed). Reports put both benchmarks on course for a weekly gain near 5% after rising about 3% Wednesday and 4% Thursday from four-month lows. Iran&rsquo;s Revolutionary Guards say four tankers caught fire in the Strait of Hormuz after &ldquo;experiencing explosions&rdquo; and have declared a &ldquo;new phase of management&rdquo; of the waterway; Iran&rsquo;s armed forces also said they destroyed a U.S. drone, according to CGTN. U.S. Central Command says the strait&rsquo;s routes were cleared of mines and remain clear, and Reuters said it could not verify the Iranian claims. The U.S. blockade of Iranian ports, reinstated in July, continues.</p>
+          </div>
+          <p class="story-sourceline">CNBC, Gulf News, FinScans, PiQ (oil, as reported) &middot; CGTN, HNGN, Iran International (Iranian claims; unverified) &middot; Yahoo Finance (futures, delayed).</p>
+        </article>
+
+        <article class="story">
+          <h3>Four states ask a federal court to halt training of the most advanced AI models</h3>
+          <p class="story-deck">Rhode Island, New Mexico, Kentucky and New Hampshire call frontier AI an &ldquo;ultrahazardous activity&rdquo; and seek a fast-tracked injunction.</p>
+          <div class="story-body">
+            <p>The four attorneys general sued on Dec. 16 in the U.S. District Court for Rhode Island, naming OpenAI, Anthropic, Google and Alphabet, Meta and SpaceX, which owns xAI, along with four Chinese developers: Alibaba, DeepSeek, Moonshot AI and Z.ai, according to the Boston Globe and others. They ask for a preliminary injunction barring the five U.S. companies from training or releasing frontier models until those models are shown to be reasonably safe, plus court-appointed safety monitors and 10% of computing power set aside for safety research. They seek no damages. The claims are ultrahazardous activity, public nuisance and negligence. Anthropic said it supports strong oversight but disputes the claims; OpenAI referred reporters to earlier safety statements. No judge has ruled.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              The legal theory is new and the chance of a court freezing model training is low on any reasonable reading, but the suit is the first by states and reaches four listed companies: Alphabet, Meta, SpaceX and Anthropic (ANT). It arrives in the same week Micron named data-centre regulation as a drag on demand (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">Boston Globe, StockAnalysis, Let&rsquo;s Data Science, Technology.org (as reported). We did not read the complaint.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-overnight">
+      <h2 id="s-overnight">Overnight &amp; Since the Close</h2>
+      <div class="story-body">
+        <p><strong>After the bell.</strong> Micron (above). Nike&rsquo;s revenue fell 11% to $11.02 billion and Greater China 29%; the shares were $32.99 premarket, 3.0% below Thursday&rsquo;s $34.01. Scholastic earned $3.99 a share against $3.59 expected on revenue of $573 million, in line (Finnhub). S&amp;P futures drifted from about 7,251 at 4:30 PM to 7,226 at 1 AM before recovering to 7,243.</p>
+        <p><strong>Asia.</strong> Nikkei 225 +1.20% to 60,482.35 after the Bank of Japan; Taiwan&rsquo;s Taiex +0.44% to 38,437.38, trimming an early gain of about 2%; Kospi &minus;0.06% to 5,150.48; Hang Seng +0.61% to 22,006.64; Shanghai +0.10% to 3,619.74; ASX 200 8,788.30. After Thursday&rsquo;s 3&ndash;4% chip-led gains, the region mostly held its ground.</p>
+        <p><strong>Europe.</strong> At 6:17 AM the DAX was up 0.63% at 25,334, the Euro Stoxx 50 0.53% at 6,083, the CAC 40 0.51% at 8,116 and the FTSE 100 0.36% at 10,634, a quiet follow-through to Thursday&rsquo;s 1&ndash;1.7% gains after the ECB&rsquo;s increase and the Bank of England&rsquo;s hold.</p>
+        <p><strong>Dollar.</strong> The dollar index was 106.13, up 0.08% and just below its 52-week high of 106.65; the euro $1.0717, the pound $1.2797, the yen 161.44.</p>
+        <p><strong>Commodities and crypto.</strong> Gold fell 1.8% to $3,668 and silver 2.2% to $42.75; copper eased 0.7% to $5.44 a pound after Thursday&rsquo;s 5% jump on Congo&rsquo;s export hold; natural gas $3.58, down 0.8% after Thursday&rsquo;s 7% fall. Bitcoin was $44,454 at 6:34 AM, 2.6% lower than 24 hours earlier; ether $1,441, solana $55.31.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-open">
+      <h2 id="s-open">Before the Open</h2>
+      <div class="story-body">
+        <p><strong>What futures are pricing.</strong> A small give-back concentrated in technology: Nasdaq-100 &minus;0.52%, S&amp;P 500 &minus;0.24%, Dow and Russell 2000 flat. Applied to Thursday&rsquo;s close, the S&amp;P futures move points to an opening near 7,180. Futures are not a guaranteed open, and on expiry mornings the opening prints carry extra weight because index options settle on them.</p>
+        <p><strong>Where the index stands.</strong> The S&amp;P 500 at 7,196.60 is 8.3% below its October record; SPY is 3.2% below its 50-day average and 2.2% below its 200-day, from 6.4% and 5.3% on Wednesday. The equal-weight RSP is 1.7% below its 50-day and 1.1% above its 200-day. Thursday&rsquo;s whole-market count was the strongest in weeks: 4,418 U.S. stocks rose and 1,217 fell, with up volume of 13.7 billion shares against 3.0 billion down. Still, only 25.3% of stocks are above their 50-day trend, from 21.8%: the rally has lifted the leaders faster than the average stock.</p>
+        <p><strong>The Treasury curve.</strong> Official closes Thursday: 3-month 4.40%, 2-year 4.81%, 5-year 4.82%, 10-year 4.99%, 20-year 5.41%, 30-year 5.38%. The 2- to 10-year spread is 18 basis points, 3m10y 59 and 5s30s 56. The 10-year breakeven rose to 2.13% Thursday from 2.09%, and the real 10-year was 2.81% on Wednesday: this week&rsquo;s rise in yields has been mostly real, with inflation expectations catching up on Thursday. SOFR was 4.18% on Wednesday. Our sources carry no overnight Treasury quotes.</p>
+        <p><strong>Volatility.</strong> VIX 20.83 at 6:19 AM; the curve is in contango (9-day 19.48, 30-day 20.38, 3-month 22.01 at Thursday&rsquo;s close), a calmer shape than a week ago, when the front end was inverted.</p>
+        <p><strong>Credit.</strong> FRED&rsquo;s high-yield spread was 3.89 points on Wednesday, from 3.91; Thursday&rsquo;s reading is due today. HYG rose 0.24% to $76.26 on Thursday while investment-grade LQD fell 0.19% with Treasuries. Credit has followed equities only modestly.</p>
+        <p><strong>Oil, gold, dollar, bitcoin.</strong> WTI $80.12 (&minus;1.0%); gold $3,668 (&minus;1.8%); dollar index 106.13 (+0.1%); bitcoin $44,454. Gold and bitcoin falling while yields are high says the market is not hedging inflation so much as paying for cash returns.</p>
+        <p><strong>Positioning and flows.</strong> FINRA&rsquo;s file shows short-sale volume at 48.0% of reported volume Thursday, from 48.5%; in Nvidia 33.5%, in Micron 42.9%, in the regional-bank fund KRE 76.4% and in TLT 74.4%, the latter two largely market-maker activity. Daily short volume is not short interest, which is reported by settlement date and is two to three weeks stale. Expiry and the rebalance will inflate today&rsquo;s volumes.</p>
+        <p><strong>The fragile assumption.</strong> The tape assumes the chip sell-off this morning is about Micron&rsquo;s stock, not about AI demand. If Nvidia, Broadcom and the networking names that led Thursday (Credo, Astera Labs) fall more than Micron does, the market is reading the warning as an industry problem, and Thursday&rsquo;s breadth will not hold. A 10-year yield closing at or above 5.00% would add a second weight.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><strong>No U.S. data today.</strong> The next big release is the November personal income and spending report, with the PCE price index, on Wednesday, Dec. 23. Consumer prices rose 3.7% in the year to November and the core 2.9%; core CPI rose 0.24% in November alone (FRED index levels).</p>
+        <p><strong>Labour.</strong> Initial claims of 181,000 for the week to Dec. 12 match the low end of their recent range; continuing claims were 1.683 million in the week to Dec. 5, from 1.653 million. Reuters has reported that cyberattacks on benefit systems in at least 17 states may have depressed the count. Payrolls were 159.21 million in November, essentially flat since September, and unemployment 4.0%.</p>
+        <p><strong>The Fed.</strong> The target range is 4.00&ndash;4.25%; the next decision is Jan. 27. Cleveland Fed President Beth Hammack wrote on LinkedIn on Thursday that she expects the committee will need to raise rates &ldquo;a few more&rdquo; times in 2027, as reported, joining New York&rsquo;s John Williams and St. Louis&rsquo;s Alberto Musalem in expecting more increases. Governor Christopher Waller said last week that markets had already priced a January move. The Fed&rsquo;s press feed carried only a technical proposal and enforcement notices on Thursday.</p>
+        <p><strong>Treasury.</strong> Next week&rsquo;s sales, announced Thursday: a $13 billion 20-year bond reopening, a $28 billion 2-year floating-rate note and a $24 billion 5-year TIPS reopening, plus $95 billion of 13-week, $82 billion of 26-week, $54 billion of 52-week and $90 billion of 6-week bills (TreasuryDirect). This week&rsquo;s bill sales drew bid-to-cover ratios of 2.72&ndash;3.14. The 20-year, at 5.41%, is the highest-yielding point on the curve going into its auction.</p>
+        <p><strong>Abroad.</strong> The Bank of Japan&rsquo;s increase (see Top Stories) completes a week in which the Fed, the ECB and Japan raised rates and the Bank of England held. The ECB&rsquo;s reference rate put the euro at $1.0711 on Thursday.</p>
+      </div>
+      <p class="story-sourceline">FRED (CPIAUCSL, CPILFESL, ICSA, CCSA, PAYEMS, UNRATE, T10YIE, DFII10, SOFR, BAMLH0A0HYM2; <em>EOD official</em>) &middot; U.S. Treasury par yield curve (Dec 17) &middot; TreasuryDirect &middot; Federal Reserve press feed &middot; ECB via Frankfurter &middot; Kitco/Reuters, investingLive (Hammack, as reported) &middot; Yahoo Finance (Waller, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><strong>Micron.</strong> See Top Stories. The stock had risen 16% over the week before the report and roughly tripled this year, but it is still about 30% below its June record, as reported; at $859.81 it sat 8% above its 50-day average.</p>
+        <p><strong>Nike.</strong> Second-quarter revenue fell 11% to $11.02 billion, slightly below forecasts, with Greater China down 29%, its steepest decline since it began reporting the region. It kept its full-year outlook. At $32.99 premarket the shares are near their 52-week low of $31.97.</p>
+        <p><strong>Before the open.</strong> Carnival is expected to earn 22 cents a share on $6.46 billion of revenue and Darden $2.28 on $3.30 billion (Finnhub). Carnival closed at $29.34, 9.5% above its 200-day average, with this week&rsquo;s oil jump a fuel-cost risk; Darden traded at $236 late Thursday, up from a $231.51 close, in thin trade.</p>
+        <p><strong>Thursday&rsquo;s reporters, confirmed.</strong> FactSet earned $5.25 a share against $5.04 on revenue of $644 million against $650 million; CarMax 76 cents against 46 cents on $6.68 billion, which helped its 13.9% gain; Cintas $1.41 against $1.39 (Finnhub). Paychex and Conagra figures had not posted to our calendar source.</p>
+        <p><strong>Banks.</strong> JPMorgan ($300.90), Bank of America ($46.11) and Goldman Sachs ($814.51) rose 2.7&ndash;3.0% Thursday, a second day off their lows; KRE gained 1.3% on 1.7 times its usual volume.</p>
+        <p><strong>Filings.</strong> We could not check new 8-K filings; the SEC&rsquo;s systems are not part of our current sources.</p>
+      </div>
+      <p class="story-sourceline">Finnhub earnings calendar (consensus and reported figures) &middot; Reuters via Investing.com (Micron, Nike) &middot; Yahoo Finance (<em>Previous close</em> Dec 17; premarket, delayed).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-cal">
+      <h2 id="s-cal">Today&rsquo;s Calendar</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Friday, Dec 18. All times ET. Consensus from Finnhub; launches from Launch Library 2.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Before open</td><td class="txt">Carnival; Darden Restaurants</td><td>CCL $0.22 / $6.46B; DRI $2.28 / $3.30B</td><td>&mdash;</td></tr>
+            <tr><td>9:30</td><td class="txt"><strong>Quarterly options and index-futures expiry (opening settlement)</strong></td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>4:00 PM</td><td class="txt">S&amp;P index quarterly rebalance at the close</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>4:30 PM</td><td class="txt">Allegheny County Council special meeting on the sheriff-budget veto</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>7:37 PM</td><td class="txt">Ariane 6, Metop-SG B1 weather satellite (Kourou; date to be confirmed)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Time not set</td><td class="txt">Possible Senate votes on the farm bill and the defense bill; FRED posts Thursday&rsquo;s high-yield spread</td><td>&mdash;</td><td>HY 3.89</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the day&rsquo;s most consequential scheduled event. Ahead: Falcon 9 with Amazon Leo satellites (Sat 3:53 AM); Starship Flight 16 (Sun 4 PM, Starbase); Treasury&rsquo;s 20-year, 2-year FRN and 5-year TIPS sales next week; PCE prices Wed, Dec 23; markets close at 1 PM Thu, Dec 24, and are shut Fri, Dec 25.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>Holding Thursday&rsquo;s gain.</strong> We put the chance that the S&amp;P 500 closes today above Thursday&rsquo;s 7,196.60 at 38&ndash;50%. Basis: futures point about 0.2% lower and Micron&rsquo;s warning hits the sector that led; for it, Thursday&rsquo;s breadth was the best in weeks and the VIX curve is calm. Last night, before Micron&rsquo;s call was digested, we had 42&ndash;55%.</p>
+        <p><strong>Micron.</strong> We put the chance that Micron closes today at least 4% below Thursday&rsquo;s $859.81 (under $825.42) at 55&ndash;70%. Basis: it is about 6% lower premarket and two banks cut targets; against it, the near-term guidance beat and the stock has bounced from early losses before.</p>
+        <p><strong>Calls already on the ledger.</strong> The 10-year par yield closing today at 5.00% or higher (30&ndash;45%); Thursday&rsquo;s high-yield spread at or below 3.85 (55&ndash;70%); high-yield spreads above 4.00 this week (12&ndash;22%, now very unlikely with one reading left); the S&amp;P ending today within 3% of 7,066.17 (50&ndash;60%), that is between 6,854 and 7,278; Thursday&rsquo;s close sits inside the band, 1.1% below its top. The Bank of Japan call (65&ndash;80% for an increase) came true.</p>
+        <p><strong>The bigger risks.</strong> Micron&rsquo;s warning spreading to the rest of AI hardware; the 10-year breaking 5% as real yields rise; Japanese yields rising with the policy rate and pulling Treasury yields up; a confirmed strike on a crude tanker or U.S. warship near Hormuz; the Jan. 10 China tariff truce lapsing; a regulatory or court action against AI model training, however unlikely.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><strong>The Epstein override.</strong> See Top Stories.</p>
+        <p><strong>The defense bill.</strong> Senators were told to be ready to stay through the weekend to pass a $1.15 trillion defense authorization after the House rejected the bill three times, but no vote had been scheduled as of Thursday evening, according to The Hill and Defense News. Some senators want limits on offensive operations against Iran, which the president has said could draw a veto; Armed Services Chairman Roger Wicker said no to a pared-back &ldquo;skinny&rdquo; bill covering pay and construction. Speaker Johnson has put House members on 72 hours&rsquo; notice to return if the Senate acts.</p>
+        <p><strong>The farm bill.</strong> The Senate voted 92&ndash;7 on Thursday to end debate on the five-year bill the House passed 376&ndash;43, according to one trade publication, leaving a final vote expected before the recess. It makes year-round E15 sales permanent; any Senate change would send it back to the House.</p>
+      </div>
+      <p class="story-sourceline">The Hill, Defense News, MeriTalk (defense bill, as reported) &middot; Ethanol Producer Magazine, eDairy News (farm bill; cloture tally single-sourced).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><strong>Crimean bridge.</strong> Ukraine attacked the road and rail bridge to Crimea again on Friday morning and traffic was suspended, Crimea&rsquo;s Moscow-installed governor, Sergei Aksyonov, said; Russian state media confirmed the closure. Kyiv Post reports Neptune missiles were used, which Ukraine has not confirmed. Russia&rsquo;s transport ministry later said trains had resumed, while other reports said traffic had not; the damage is unknown. Ukrainian strikes in November cut the road section three times in a week. Russia hit an electrical substation in Ukraine&rsquo;s Volyn region overnight, as reported. The Dec. 24&ndash;26 holiday truce remains scheduled.</p>
+        <p><strong>The Gulf.</strong> See Top Stories. The claims now include a U.S. drone that Iran says it destroyed; Washington has not commented on that claim, as far as we found.</p>
+        <p><strong>Japan.</strong> Ueda named next spring&rsquo;s wage talks and a planned consumption-tax cut as the issues to watch in 2027, according to Nikkei Asia.</p>
+        <p><strong>China.</strong> Shanghai and Hong Kong edged higher. The tariff truce with the U.S. expires Jan. 10; neither side has announced an extension.</p>
+      </div>
+      <p class="story-sourceline">The Moscow Times, TASS, France 24, RT&Eacute;, Kyiv Post (Crimea; Russian-installed officials&rsquo; account) &middot; CGTN, CNBC (Gulf) &middot; Nikkei Asia (Japan) &middot; Yahoo Finance (data).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><strong>The states&rsquo; lawsuit.</strong> See Top Stories. A separate suit filed in November by Public Citizen and three other nonprofits in San Francisco Superior Court also seeks a freeze on next-generation training; neither court has ruled.</p>
+        <p><strong>Regulation reaches the hardware.</strong> Micron&rsquo;s list of demand risks put data-centre regulation and financing alongside export rules. That is the first time we have seen a major supplier name rules on data centres themselves, as distinct from chip exports, as a drag on its forecast.</p>
+        <p><strong>The hardware trade.</strong> Thursday&rsquo;s gains left Nvidia 22% below its 50-day average and 43% below its 52-week high; AMD 2% above its 50-day; Broadcom 16% above; the semiconductor fund SMH 4.5% below. Arm rose 12.8% Thursday on twice its usual volume.</p>
+      </div>
+      <p class="story-sourceline">Boston Globe, Technology.org (lawsuits, as reported) &middot; Reuters via Investing.com (Micron) &middot; Yahoo Finance (data).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-science">
+      <h2 id="s-science">Science</h2>
+      <div class="story-body">
+        <p><strong>A superconductor near freezing point.</strong> A paper listed on Nature&rsquo;s site on Dec. 16 reports superconductivity beginning above 270 kelvin, about &minus;3&deg;C, in a lanthanum&ndash;scandium&ndash;hydrogen compound squeezed to 187&ndash;276 gigapascals, close to two million times atmospheric pressure. Nature presents it as a record for any superconductor. Hydride superconductors at such pressures have a contested record, including a retracted room-temperature claim in 2023; this result needs independent replication, and it has no practical use at those pressures. We read only Nature&rsquo;s summary, not the paper.</p>
+      </div>
+      <p class="story-sourceline">Nature (homepage listing, Dec 16). Single source; not independently replicated.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><strong>Starship Flight 16.</strong> The FAA has issued an updated launch licence for the flight, which is set to carry Starlink satellites and attempt to catch both the booster and, for the first time, the ship at the launch tower, according to reports; Launch Library 2 lists it as &ldquo;Go&rdquo; for Sunday at 4 PM from Starbase.</p>
+        <p><strong>Ariane 6 slips a day.</strong> Europe&rsquo;s Metop-SG B1 polar weather satellite is now listed for 7:37 PM tonight from Kourou, still to be confirmed. A Falcon 9 with Amazon Leo satellites flies early Saturday, and Rocket Lab&rsquo;s Electron with LOXSAT 1 on Monday evening.</p>
+        <p><strong>The stocks.</strong> SpaceX (SPCX) rose 3.5% Thursday to $152.41, 7.2% above its 50-day average; Rocket Lab $56.75; AST SpaceMobile $25.96, up 12.8% but still 61% below its 200-day.</p>
+      </div>
+      <p class="story-sourceline">Launch Library 2 (fetched this morning) &middot; Stocktwits, Drive Tesla Canada (FAA licence, as reported) &middot; Yahoo Finance (<em>Previous close</em> Dec 17).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <div class="weather">
+        <div class="weather-now">
+          <p class="weather-place">Bridgeville &middot; South Hills</p>
+          <p class="weather-temp">39&deg;<small>high</small></p>
+          <p class="weather-desc">Chance of rain and snow before 2 PM; west wind 8&ndash;14 mph</p>
+        </div>
+        <div class="weather-days">
+          <div class="weather-day">
+            <b>Today</b>
+            <span class="hi">39&deg;</span> <span class="lo">&mdash;</span>
+            <span class="sky">Mostly cloudy; 40% chance of rain and snow</span>
+          </div>
+          <div class="weather-day">
+            <b>Tonight</b>
+            <span class="hi">&mdash;</span> <span class="lo">26&deg;</span>
+            <span class="sky">Mostly cloudy</span>
+          </div>
+          <div class="weather-day">
+            <b>Saturday</b>
+            <span class="hi">37&deg;</span> <span class="lo">26&deg;</span>
+            <span class="sky">Mostly cloudy, then partly cloudy</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="local-item">
+        <p class="local-place">Pittsburgh &middot; Allegheny County</p>
+        <h3>County Council takes up the sheriff veto today as a pension-oversight bill is filed</h3>
+        <div class="story-body">
+          <p>Allegheny County Council holds a special meeting at 4:30 PM on whether to override County Executive Sara Innamorato&rsquo;s line-item veto of $877,825 from the sheriff&rsquo;s 2027 budget, the latest round in the dispute over who guards jail inmates during hospital stays; council earlier passed, 10&ndash;4, a measure giving deputies that duty after four hours, which still needs her signature. Separately, a bill introduced this week would tighten oversight of the county&rsquo;s pension fund, which carries a deficit of about $1.4 billion, WESA reported; it adds no money to the fund.</p>
+        </div>
+        <p class="story-sourceline">WESA, Pittsburgh Post-Gazette, WTAE (as reported).</p>
+      </article>
+
+      <article class="local-item">
+        <p class="local-place">Pennsylvania</p>
+        <h3>Shapiro joins 13 states in a complaint seeking changes to how PJM, the regional grid operator, is run</h3>
+        <div class="story-body">
+          <p>Gov. Josh Shapiro and a bipartisan group of 13 states and the District of Columbia filed a complaint on Wednesday with the Federal Energy Regulatory Commission seeking governance changes at PJM Interconnection, which runs the grid and power auctions for Pennsylvania and 12 other states, according to reports. PJM&rsquo;s capacity auctions have pushed up electricity bills across the region as data-centre demand grows. FERC has not said when it will act.</p>
+        </div>
+        <p class="story-sourceline">Yahoo News (as reported). We did not read the filing.</p>
+      </article>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Rebounding, rates rising</span> <b>For risk:</b> S&amp;P +3.19% Thursday with all 11 sectors up; whole-market breadth 4,418 up to 1,217 down, the best this month; VIX 20.8 with a normal curve; high-yield spread narrowed to 3.89; SPY back within 3.2% of its 50-day average. <b>Against:</b> futures lower on Micron&rsquo;s demand warning; only 25.3% of stocks above their 50-day trend; the 10-year at 4.99% and the 2-year up 10 basis points in a day, with three Fed officials calling for more increases; real yields near 2.8%; gold and bitcoin falling; banks still near lows; oil firm on Hormuz claims. Confidence: moderate. Change since Thursday morning: better on breadth and volatility; worse on rates.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; <em>Previous close</em> Dec 17 &middot; distances from 50- and 200-day simple averages of daily closes (funds only).</caption>
+<thead><tr><th class="txt">Index / fund</th><th>Close</th><th>Change %</th><th>vs 50-day</th><th>vs 200-day</th><th>52-week low</th><th>52-week high</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,196.60</td><td class="up">+3.19</td><td>&mdash;</td><td>&mdash;</td><td>6,316.91</td><td>7,844.52</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>24,420.18</td><td class="up">+4.14</td><td>&mdash;</td><td>&mdash;</td><td>20,690.25</td><td>27,722.75</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>48,973.79</td><td class="up">+2.21</td><td>&mdash;</td><td>&mdash;</td><td>45,057.28</td><td>54,744.33</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,667.86</td><td class="up">+2.34</td><td>&mdash;</td><td>&mdash;</td><td>2,404.99</td><td>3,069.71</td></tr>
+<tr><td class="txt">SPY</td><td>719.14</td><td class="up">+3.30</td><td>&minus;3.2%</td><td>&minus;2.2%</td><td>629.28</td><td>781.62</td></tr>
+<tr><td class="txt">QQQ</td><td>667.39</td><td class="up">+4.45</td><td>&minus;1.8%</td><td>&minus;2.8%</td><td>555.60</td><td>762.86</td></tr>
+<tr><td class="txt">IWM</td><td>264.92</td><td class="up">+2.47</td><td>&minus;3.1%</td><td>&minus;5.4%</td><td>238.69</td><td>305.18</td></tr>
+<tr><td class="txt">DIA</td><td>490.23</td><td class="up">+2.25</td><td>&minus;4.0%</td><td>&minus;3.5%</td><td>450.44</td><td>546.75</td></tr>
+<tr><td class="txt">RSP (equal weight)</td><td>212.57</td><td class="up">+1.73</td><td>&minus;1.7%</td><td>+1.1%</td><td>187.36</td><td>224.20</td></tr>
+<tr><td class="txt">SMH (semiconductors)</td><td>468.28</td><td class="up">+8.33</td><td>&minus;4.5%</td><td>&minus;11.3%</td><td>345.83</td><td>671.83</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="data-table">
+<caption>Futures and overseas markets &middot; Yahoo Finance &middot; U.S. futures <em>Delayed (+10 min)</em>, 6:24 AM Dec 18, change vs Dec 17 settlement (March contracts); Asia <em>EOD official</em> Dec 18; Europe <em>Delayed</em>, 6:17 AM.</caption>
+<thead><tr><th class="txt">Market</th><th>Level</th><th>Change %</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500 futures</td><td>7,243.00</td><td class="down">&minus;0.24</td></tr>
+<tr><td class="txt">Nasdaq-100 futures</td><td>27,524.00</td><td class="down">&minus;0.52</td></tr>
+<tr><td class="txt">Dow futures</td><td>49,374</td><td class="up">+0.02</td></tr>
+<tr><td class="txt">Russell 2000 futures</td><td>2,687.40</td><td class="down">&minus;0.07</td></tr>
+<tr><td class="txt">Nikkei 225</td><td>60,482.35</td><td class="up">+1.20</td></tr>
+<tr><td class="txt">Taiex</td><td>38,437.38</td><td class="up">+0.44</td></tr>
+<tr><td class="txt">Kospi</td><td>5,150.48</td><td class="down">&minus;0.06</td></tr>
+<tr><td class="txt">Hang Seng</td><td>22,006.64</td><td class="up">+0.61</td></tr>
+<tr><td class="txt">Shanghai Composite</td><td>3,619.74</td><td class="up">+0.10</td></tr>
+<tr><td class="txt">ASX 200</td><td>8,788.30</td><td class="flat">&mdash;</td></tr>
+<tr><td class="txt">Euro Stoxx 50</td><td>6,083.44</td><td class="up">+0.53</td></tr>
+<tr><td class="txt">DAX</td><td>25,334.21</td><td class="up">+0.63</td></tr>
+<tr><td class="txt">FTSE 100</td><td>10,634.00</td><td class="up">+0.36</td></tr>
+<tr><td class="txt">CAC 40</td><td>8,115.61</td><td class="up">+0.51</td></tr>
+</tbody></table></div>
+          <p class="small muted">ASX 200 change unavailable: our source has no Dec 17 close.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>Whole-market counts (Massive grouped daily, <em>EOD official</em> Dec 17; U.S. common stocks over $1 with at least 100,000 shares traded): 4,418 advancers, 1,217 decliners, 98 unchanged, of 5,775. Up volume 13.74 billion shares, down volume 2.95 billion. Stocks above their 50-session trend: 25.3%, from 21.8% Wednesday and 21.4% Tuesday (<em>Estimated &mdash; EMA proxy, accumulating history (102/200 sessions)</em>). The 200-session measure is not yet available. The cumulative advance&ndash;decline line rose by 3,201 to &minus;25,437 since tracking began. A 3.6-to-1 day is broad by any standard, but the share of stocks above trend remains low: a single day lifted prices, not trends.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Sectors</summary>
+          <p>Select Sector SPDR funds (Yahoo Finance, <em>Previous close</em> Dec 17), day&rsquo;s change: technology +5.71%, energy +2.62%, industrials +2.20%, communication services +2.13%, financials +2.03%, utilities +1.81%, discretionary +1.79%, materials +1.11%, real estate +1.03%, health care +0.83%, staples +0.34%. Distance from 50-day average: communication services +3.5%, real estate +2.1%, utilities &minus;0.6%, discretionary &minus;1.1%, staples &minus;1.6%, industrials &minus;1.7%, health care &minus;1.9%, financials &minus;3.4%, technology &minus;3.8%, materials &minus;5.2%, energy &minus;8.2%. Every sector rose; technology&rsquo;s 5.7% gain cut its gap to the 50-day average from 9.3% to 3.8%. Micron&rsquo;s warning points this morning at technology again, now from the other side.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Watchlists</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; <em>Previous close</em> Dec 17 &middot; 52-week range includes intraday extremes; average volume is the prior three months.</caption>
+<thead><tr><th class="txt">Ticker</th><th>Close</th><th>Change %</th><th>vs 50-day</th><th>52-week low</th><th>52-week high</th><th>Volume</th><th>Avg vol</th></tr></thead><tbody>
+<tr><td class="txt">NVDA</td><td>137.77</td><td class="up">+11.75</td><td>&minus;21.7%</td><td>118.25</td><td>243.37</td><td>386M</td><td>219M</td></tr>
+<tr><td class="txt">AMD</td><td>507.18</td><td class="up">+11.60</td><td>+2.2%</td><td>188.22</td><td>658.52</td><td>31M</td><td>30M</td></tr>
+<tr><td class="txt">MU</td><td>859.81</td><td class="up">+7.24</td><td>+8.0%</td><td>245.00</td><td>1,255.00</td><td>51M</td><td>33M</td></tr>
+<tr><td class="txt">AVGO</td><td>389.05</td><td class="up">+7.87</td><td>+16.4%</td><td>278.00</td><td>495.00</td><td>42M</td><td>28M</td></tr>
+<tr><td class="txt">TSM</td><td>357.07</td><td class="up">+7.10</td><td>&minus;7.4%</td><td>281.75</td><td>487.47</td><td>16M</td><td>14M</td></tr>
+<tr><td class="txt">ASML</td><td>1,396.20</td><td class="up">+5.02</td><td>&minus;5.3%</td><td>1,035.15</td><td>1,999.96</td><td>1.9M</td><td>1.7M</td></tr>
+<tr><td class="txt">ARM</td><td>192.60</td><td class="up">+12.77</td><td>&minus;1.0%</td><td>100.02</td><td>452.70</td><td>13M</td><td>5.9M</td></tr>
+<tr><td class="txt">ORCL</td><td>120.01</td><td class="up">+6.75</td><td>+1.1%</td><td>92.27</td><td>250.25</td><td>47M</td><td>37M</td></tr>
+<tr><td class="txt">MSFT</td><td>439.20</td><td class="up">+4.00</td><td>&minus;12.7%</td><td>349.20</td><td>559.15</td><td>36M</td><td>26M</td></tr>
+<tr><td class="txt">AMZN</td><td>259.43</td><td class="up">+3.65</td><td>+1.2%</td><td>196.00</td><td>287.20</td><td>47M</td><td>43M</td></tr>
+<tr><td class="txt">GOOGL</td><td>279.92</td><td class="up">+5.23</td><td>&minus;6.3%</td><td>259.00</td><td>408.61</td><td>36M</td><td>35M</td></tr>
+<tr><td class="txt">META</td><td>703.80</td><td class="up">+3.82</td><td>+8.3%</td><td>520.26</td><td>779.82</td><td>17M</td><td>20M</td></tr>
+<tr><td class="txt">AAPL</td><td>328.73</td><td class="up">+0.66</td><td>&minus;4.9%</td><td>243.42</td><td>360.83</td><td>63M</td><td>43M</td></tr>
+<tr><td class="txt">TSLA</td><td>376.03</td><td class="up">+3.43</td><td>&minus;1.4%</td><td>297.38</td><td>498.83</td><td>27M</td><td>37M</td></tr>
+<tr><td class="txt">ANT</td><td>137.50</td><td class="up">+4.64</td><td>+24.1%</td><td>73.85</td><td>139.88</td><td>135M</td><td>68M</td></tr>
+<tr><td class="txt">JPM</td><td>300.90</td><td class="up">+3.04</td><td>&minus;8.0%</td><td>279.10</td><td>366.50</td><td>9.3M</td><td>7.8M</td></tr>
+<tr><td class="txt">BAC</td><td>46.11</td><td class="up">+2.97</td><td>&minus;6.6%</td><td>43.55</td><td>65.23</td><td>53M</td><td>41M</td></tr>
+<tr><td class="txt">GS</td><td>814.51</td><td class="up">+2.72</td><td>&minus;5.5%</td><td>770.09</td><td>1,153.99</td><td>1.9M</td><td>2.3M</td></tr>
+<tr><td class="txt">KRE</td><td>61.33</td><td class="up">+1.30</td><td>&minus;11.6%</td><td>59.88</td><td>78.35</td><td>30M</td><td>18M</td></tr>
+<tr><td class="txt">COIN</td><td>92.87</td><td class="up">+7.28</td><td>&minus;29.7%</td><td>84.70</td><td>263.07</td><td>9.3M</td><td>9.3M</td></tr>
+<tr><td class="txt">LEN</td><td>66.09</td><td class="down">&minus;5.49</td><td>&minus;18.5%</td><td>64.21</td><td>124.16</td><td>17M</td><td>4.7M</td></tr>
+<tr><td class="txt">NKE</td><td>34.01</td><td class="up">+1.25</td><td>&minus;6.7%</td><td>31.97</td><td>68.49</td><td>41M</td><td>31M</td></tr>
+<tr><td class="txt">ACN</td><td>213.98</td><td class="down">&minus;3.13</td><td>&minus;10.6%</td><td>118.15</td><td>291.09</td><td>12M</td><td>6.2M</td></tr>
+<tr><td class="txt">KMX</td><td>56.29</td><td class="up">+13.90</td><td>+8.2%</td><td>35.17</td><td>65.28</td><td>7.5M</td><td>2.9M</td></tr>
+<tr><td class="txt">CCL</td><td>29.34</td><td class="up">+2.30</td><td>+3.4%</td><td>21.45</td><td>34.03</td><td>25M</td><td>20M</td></tr>
+<tr><td class="txt">DRI</td><td>231.51</td><td class="up">+1.50</td><td>+2.4%</td><td>183.34</td><td>246.83</td><td>1.3M</td><td>1.1M</td></tr>
+<tr><td class="txt">FDX</td><td>299.65</td><td class="up">+2.55</td><td>&minus;2.7%</td><td>218.21</td><td>345.37</td><td>1.4M</td><td>1.4M</td></tr>
+<tr><td class="txt">RKLB</td><td>56.75</td><td class="up">+5.50</td><td>+1.5%</td><td>42.12</td><td>151.00</td><td>22M</td><td>19M</td></tr>
+<tr><td class="txt">ASTS</td><td>25.96</td><td class="up">+12.77</td><td>&minus;23.4%</td><td>21.74</td><td>133.86</td><td>16M</td><td>17M</td></tr>
+<tr><td class="txt">SPCX</td><td>152.41</td><td class="up">+3.53</td><td>+7.2%</td><td>104.83</td><td>225.64</td><td>114M</td><td>103M</td></tr>
+</tbody></table></div>
+          <p class="small muted">SPCX trading history begins 2026-06-12, and ANT&rsquo;s at its November listing, too short for a 200-day average.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S. Treasury daily par yield curve &middot; <em>EOD official</em> Dec 17 &middot; change in basis points vs Dec 16.</caption>
+<thead><tr><th class="txt">Tenor</th><th>Yield</th><th>1D</th></tr></thead><tbody>
+<tr><td class="txt">1-month</td><td>4.31%</td><td class="up">+1</td></tr>
+<tr><td class="txt">3-month</td><td>4.40%</td><td class="up">+1</td></tr>
+<tr><td class="txt">6-month</td><td>4.60%</td><td class="up">+2</td></tr>
+<tr><td class="txt">1-year</td><td>4.73%</td><td class="up">+4</td></tr>
+<tr><td class="txt">2-year</td><td>4.81%</td><td class="up">+10</td></tr>
+<tr><td class="txt">3-year</td><td>4.81%</td><td class="up">+11</td></tr>
+<tr><td class="txt">5-year</td><td>4.82%</td><td class="up">+9</td></tr>
+<tr><td class="txt">7-year</td><td>4.89%</td><td class="up">+9</td></tr>
+<tr><td class="txt">10-year</td><td>4.99%</td><td class="up">+9</td></tr>
+<tr><td class="txt">20-year</td><td>5.41%</td><td class="up">+8</td></tr>
+<tr><td class="txt">30-year</td><td>5.38%</td><td class="up">+8</td></tr>
+</tbody></table></div>
+          <p>Spreads (Treasury, Dec 17): 2s10s +18bp, 3m10y +59bp, 5s30s +56bp. FRED (<em>EOD official</em>): 10-year breakeven 2.13% (Dec 17), real 10-year 2.81% (Dec 16), SOFR 4.18% (Dec 16). Cboe 10-year yield index 4.97 at 3 PM Dec 17 (Yahoo). TLT $80.58 (&minus;1.30%), IEF $91.17 (&minus;0.68%) (<em>Previous close</em>).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 16): 3.89 percentage points, from 3.91 (Dec 15), 3.85, 3.80, 3.76 and 3.65 (Dec 9). Dec 17 not yet published. HYG $76.26 (+0.24%), LQD $103.45 (&minus;0.19%) (Yahoo Finance, <em>Previous close</em> Dec 17).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance: VIX 20.83 (<em>Delayed</em>, 6:19 AM Dec 18) from a 20.38 close; Dec 17 closes VIX9D 19.48, VIX3M 22.01 &mdash; contango. Quarterly expiry today, about $7.6 trillion notional as reported. The MOVE index has no allowlisted free source and is not available. Put/call ratios and dealer gamma are not tracked; the Morgan Stanley gamma estimate cited above is as reported.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Yahoo Finance (<em>Delayed</em>, 6:34 AM Dec 18; change vs prior session): ICE dollar index 106.13 (+0.08%; 52-week high 106.65), EUR/USD 1.0717 (&minus;0.13%), GBP/USD 1.2797 (+0.05%), USD/JPY 161.44 (0.00%). ECB reference rates via Frankfurter (<em>EOD official</em>, ECB reference Dec 17; per U.S. dollar): EUR 0.93362, GBP 0.78282, JPY 161.19, CNY 6.7051, CHF 0.86845, CAD 1.4438, AUD 1.5527, MXN 19.8562, BRL 5.7207, INR 92.30.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Futures (Yahoo Finance, <em>Delayed (+10 min)</em>, about 6:24 AM Dec 18; change vs Dec 17 settlement): WTI $80.12 (&minus;1.0%), Brent $87.07 (&minus;0.7%), natural gas $3.58 (&minus;0.8%), gold $3,668.00 (&minus;1.8%), silver $42.75 (&minus;2.2%), copper $5.44 (&minus;0.7%), soybeans $12.66 (+0.7%). Funds (<em>Previous close</em> Dec 17): USO $136.02, GLD $339.19. Other outlets quote Brent near $89.5, a different contract month.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>Yahoo Finance (<em>Delayed</em>, 6:34 AM Dec 18; CoinGecko unavailable without its key; change vs 24 hours earlier): bitcoin $44,454 (&minus;2.6%), ether $1,441 (+0.8%), solana $55.31 (&minus;2.7%). Total market value and bitcoin dominance are unavailable. The Grayscale Bitcoin Mini Trust closed Thursday at $20.37 (+5.3%), Coinbase at $92.87 (+7.3%).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Earnings</summary>
+          <p>Reported Thursday (Finnhub): Micron $39.93 vs $39.39 on $63.61B vs $63.85B (after the close); Scholastic $3.99 vs $3.59 on $573M vs $571M; Accenture $4.06 vs $3.98 on $19.44B vs $19.55B; FactSet $5.25 vs $5.04 on $644M vs $650M; CarMax $0.76 vs $0.46 on $6.68B vs $6.70B; Cintas $1.41 vs $1.39 on $3.07B vs $3.09B. Paychex ($1.30 / $1.66B est.) and Conagra ($0.35 / $2.95B est.) actuals not yet posted. Today before the open: Carnival ($0.22 / $6.46B), Darden ($2.28 / $3.30B). Next week&rsquo;s calendar is thin; Worthington Steel ($1.02 / $3.03B) on Dec 23.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect, this week: 4-week $100B (bid-to-cover 2.94), 8-week $95B (2.81), 17-week $75B (3.14), 6-week $90B (2.88), 13-week $95B (2.72), 26-week $82B (2.76). Announced for next week: 13-week $95B, 26-week $82B, 52-week $54B, 6-week $90B, 20-year bond reopening $13B, 2-year FRN reopening $28B, 5-year TIPS reopening $24B. SOFR 4.18% (Dec 16).</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> The U.S. Treasury par yield curve; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve press feed; the National Weather Service; Yahoo Finance (quotes, futures, global indexes, FX and crypto); ECB reference rates via Frankfurter; Massive whole-market daily data; FINRA daily short volume; the Finnhub earnings calendar; Launch Library 2; reporting from Reuters, Bloomberg, CNBC, NPR, CBS News, The Washington Post, The Hill, the Boston Globe, Nikkei Asia, The Moscow Times, WESA and others named in the source lines. News research relied on search-result summaries rather than full articles.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-17-pm.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
