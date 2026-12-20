@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Week Ahead — Week of Dec 21, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+  "date": "2026-12-20",
+  "slot": "sun",
+  "title": "Week Ahead — Week of Dec 21, 2026",
+  "path": "reports/2026/12/2026-12-20-sun.html",
+  "summary": "After a 3.3% rebound week, a holiday-shortened week brings Anthropic's Nasdaq-100 entry Monday, a 20-year bond sale Tuesday, November PCE inflation with final Q3 GDP Wednesday, and a 1 PM close Thursday before Christmas.",
+  "headlines": [
+    "Wednesday: November PCE inflation, final Q3 GDP and durable goods; core seen at 3.3% a year",
+    "Anthropic joins the Nasdaq-100 Monday as CoreWeave leaves; 20-year bond sale Tuesday",
+    "Stocks close at 1 PM Thursday, shut Christmas Day; Starship Flight 16 set for 4 PM today"
+  ],
+  "reading_minutes": 29,
+  "generated_at": "2026-12-20T09:18:31-05:00",
+  "timezone": "America/New_York"
+}
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="sun">
+<!--REPORT:START-->
+
+
+    <header class="paper-head">
+      <p class="paper-edition">Week Ahead</p>
+      <h1>A short Christmas week turns on Wednesday’s inflation report and Anthropic’s index debut</h1>
+      <p class="paper-dateline">
+        Sunday, December 20, 2026 <span class="sep">&middot;</span> Week of Dec 21 &ndash; Dec 24 <span class="sep">&middot;</span> 29 min read
+      </p>
+      <p class="paper-standfirst">
+        After a week that went from a correction low to a 3.3% gain, three and a half trading days before Christmas bring Anthropic’s entry into the Nasdaq-100 on Monday, a 20-year bond sale Tuesday, November’s PCE inflation report with the final reading of third-quarter growth on Wednesday, and a 1 PM close on Thursday, while Starship tries this afternoon to catch both its stages for the first time.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Where we start.</b> The S&amp;P 500 closed Friday at 7,301.33, up 3.33% on the week and 6.6% below its October record; the Nasdaq rose 5.51%. The VIX is 17.39, the 10-year Treasury yield 4.98% and high-yield spreads 3.71 points. Bitcoin has given back part of Saturday’s jump and is near $46,500 this morning.</li>
+          <li><b>Wednesday is the week.</b> November’s personal income and spending report brings the PCE price index, the Fed’s preferred inflation gauge. A Reuters poll expects core prices up 3.3% on the year, the same as October. The final estimate of third-quarter growth (4.3% annualised in the second estimate) and durable-goods orders come the same morning.</li>
+          <li><b>Anthropic joins the Nasdaq-100 before Monday’s open</b>, with CoreWeave leaving it. Index funds were expected to buy at Friday’s close, when the shares rose 12.8% to a record $155.07. The question now is what happens without that buyer; SpaceX fell nearly 7% after its own inclusion in July.</li>
+          <li><b>Bonds and the Fed.</b> A $13 billion 20-year bond reopening Tuesday, a 2-year floating-rate note and 5-year TIPS Wednesday. No Fed meeting until January 26&ndash;27, where markets lean toward another increase; a hot PCE would firm that up.</li>
+          <li><b>A short week.</b> Stocks close at 1 PM Thursday and are shut on Christmas Day. Russia’s announced holiday truce in Ukraine starts Thursday; Iran’s ban on ships that call at Israeli ports starts January 1; the U.S.&ndash;China trade truce expires January 10.</li>
+          <li><b>Today and at home.</b> Starship Flight 16 is listed “Go” for 4 PM Eastern from Texas. In Pittsburgh, county council fell one vote short of overturning the county executive’s cut to the sheriff’s budget. Mild and dry to Tuesday, rain Wednesday into Christmas Eve, then a cold, dry Christmas Day.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-today">
+      <h2 id="s-today">Today’s News</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Starship is set to fly this afternoon and try to catch both of its stages</h3>
+          <p class="story-deck">Flight 16 is listed “Go” for 4 PM Eastern from Starbase, with windows through Tuesday; a full recovery of both stages has never been attempted.</p>
+          <div class="story-body">
+            <p>Launch Library 2 lists Starship Flight 16 as “Go” for 4 PM Eastern on Sunday from SpaceX’s Starbase site in Texas, carrying a batch of Starlink satellites; trade outlets report 24 of the larger V3 version. SpaceX plans to catch both the Super Heavy booster and the Starship upper stage with the arms of its launch tower, the first attempt to recover a whole orbital rocket. Flight 15 on November 13 was the first to catch the upper stage. The booster, as reported, is Booster 23 on its first flight. One outlet said last week that SpaceX stands down until January 4 if it cannot fly by Tuesday; we could not confirm that with the company. A Falcon 9 is also scheduled to launch Starlink satellites from Vandenberg at about 3:59 PM.</p>
+            <p>Starship dates slip often, and one tracker this morning lists a later date than SpaceX’s; the outcome will be in Monday morning’s edition.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              <p>Catching both stages is the step that would make Starship reusable in the way Falcon 9 is, which is the premise of SpaceX’s Starlink V3 and Moon-lander plans and of much of the valuation of its shares (SPCX, $154.00 on Friday). A failure costs time, not the programme.</p>
+            </div>
+          </div>
+          <p class="story-sourceline">Launch Library 2 (The Space Devs, fetched Sunday morning) &middot; Light Reading, Drive Tesla Canada, Fox Weather, Advanced Television (as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin gives back part of Saturday’s jump</h3>
+          <p class="story-deck">The only market open this weekend is about 1.5% lower than a day ago; the short squeeze that lifted it has not been followed by new buying we can see.</p>
+          <div class="story-body">
+            <p>Bitcoin was $46,498 on CoinGecko’s aggregate on Sunday morning, down 1.5% over 24 hours, against about $47,250 on Saturday morning; ether was $1,540 (&minus;1.4%) and solana $60.30, unchanged. The whole crypto market was valued at about $1.75 trillion, with bitcoin 53.2% of it. We found no weekend catalyst. Saturday’s rise followed about $313 million of forced closing of bets against crypto, as CoinDesk reported citing CoinGlass, and moves of that kind often fade once the shorts are gone. Our open forecast that bitcoin is above $45,000 at 4 PM on Thursday stands; it has about $1,500 of room. U.S. stock-index futures reopen at 6 PM.</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (Live aggregate, Sunday morning) &middot; CoinDesk and CoinGlass (Saturday, as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>The Nasdaq-100 changes take effect before Monday’s open: Anthropic in, CoreWeave out</h3>
+          <p class="story-deck">The index’s annual reshuffle also adds General Motors, Hilton, Kimberly-Clark and Medline, according to several reports.</p>
+          <div class="story-body">
+            <p>Anthropic (ANT) enters the Nasdaq-100 before trading on Monday under the index’s fast-entry rule for new listings, as Nasdaq announced on December 3; funds tracking the index, including the roughly $440 billion Invesco QQQ Trust, sell CoreWeave to make room, according to reports citing the announcement. The annual reconstitution, effective the same day, adds General Motors, Hilton, Kimberly-Clark and Medline, as reported; we have not seen Nasdaq’s full list of removals. Estimates of index-fund demand for Anthropic ranged from about $12 billion to $18.7 billion in J.P. Morgan notes cited by different outlets; much of it was expected to be executed at Friday’s close, when 430 million shares changed hands.</p>
+            <p>CoreWeave rose 36% last week despite knowing it would be sold by index funds; Anthropic rose 27.5%. Both moves came before the trades they were supposedly waiting for. Our record of Anthropic’s listing still rests on press and exchange prices, as this paper’s access to SEC records remains paused.</p>
+          </div>
+          <p class="story-sourceline">Nasdaq announcement (Dec 3) as reported by Bloomberg, Crypto Briefing, Business Today and others &middot; Yahoo Finance (EOD official, Dec 18).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-themes">
+      <h2 id="s-themes">Top Themes</h2>
+      <p><b>1. Is inflation still stuck at 3.3%?</b> Core PCE prices rose 3.3% in the year to October, the fastest since late 2023. November’s pieces point both ways: core consumer prices rose about 0.25% on the month, gentle, but core producer prices rose 0.4%, and some PCE components (health care, portfolio-management fees) come from the producer index. Fed officials spent last week saying more increases are likely next year. A reading that holds at 3.3% or rises keeps a January increase as the base case; a soft one would be the first good inflation news for the Fed in months.</p>
+      <p><b>2. A rally that rose with yields.</b> Stocks gained 5.9% in three days while the 10-year yield rose 10 basis points to within 2 of 5%. That says investors bought earnings, chiefly AI earnings, not easier money. A 10-year through 5% would test that, and housing and small companies are where it would bite first.</p>
+      <p><b>3. After the index buyers.</b> Anthropic, CoreWeave and the chips led last week. With the index trades done and many desks thin for the holidays, the narrow leadership (equal weight +1.5% against the S&amp;P’s +3.3%) is exposed. Holiday weeks are often calm; they can also move further on less volume.</p>
+      <p><b>4. Deadlines pushed into January.</b> Iran’s January 1 ban on ships that call at Israeli ports, the U.S.&ndash;China truce on January 10, the Fed on January 27, a new Democratic Congress on January 3 and the unfinished defense bill all sit just past this week. Little is scheduled to resolve before Christmas; surprises would come from the Gulf or from Washington.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-days">
+      <h2 id="s-days">The Week Day by Day</h2>
+      <ul class="timeline">
+        <li><b>Sun Dec 20 (today and tonight).</b> Falcon 9 Starlink launch from Vandenberg about 3:59 PM and Starship Flight 16 from Texas at 4 PM. U.S. stock futures reopen at 6 PM. China’s Long March 8A launches internet satellites about 7:40 PM. <i>Sensitivity: low; SPCX.</i></li>
+        <li><b>Mon Dec 21.</b> <b>Anthropic joins the Nasdaq-100</b>, CoreWeave leaves it, and the annual reconstitution takes effect. Treasury sells $95 billion of 13-week and $82 billion of 26-week bills (11:30 AM). Friday’s high-yield spread reading is published. Ariane 6 launches Europe’s Metop-SG B1 weather satellite from Kourou about 7:36 PM, three days late; Rocket Lab’s Electron flies about 8:45 PM. <i>Sensitivity: medium, ANT and CRWV.</i></li>
+        <li><b>Tue Dec 22.</b> <b>$13 billion 20-year bond reopening (1 PM)</b>; $54 billion of 52-week and $90 billion of 6-week bills (11:30 AM). Enerpac reports. The Conference Board’s consumer confidence index is listed in previews for this week; we could not confirm the day. <i>Sensitivity: medium, mostly long bonds.</i></li>
+        <li><b>Wed Dec 23.</b> <b>November personal income, spending and PCE prices; third-quarter GDP (final estimate); November durable-goods orders</b>, all expected at 8:30 AM. $28 billion 2-year floating-rate note (11:30 AM) and $24 billion 5-year TIPS (1 PM) reopenings; 17-week bills. Weekly jobless claims are often moved up a day in Christmas week; we could not confirm that they are. Worthington Steel reports. Treasury is expected to size next week’s 2-, 5- and 7-year notes. Falcon 9 Starlink launch about 3:02 PM. <i>Sensitivity: the week’s highest.</i></li>
+        <li><b>Thu Dec 24.</b> <b>Stocks close at 1 PM</b> (NYSE early close); bond markets usually close early as well. Russia’s announced Christmas pause in strikes on Ukraine begins. 4- and 8-week bills. <i>Sensitivity: low volume, prone to drift.</i></li>
+        <li><b>Fri Dec 25.</b> Christmas Day: U.S. markets closed. Most European markets are also shut.</li>
+      </ul>
+      <p>We checked the week against the NYSE holiday table: a 1 PM close Thursday and a full closure Friday; next week ends with New Year’s Day, also a closure. Times are Eastern; launch times are targets. Data times are the agencies’ usual 8:30 AM slot; the Bureau of Labor Statistics calendar could not be read this morning, and the BEA’s feed lists only past releases.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy Ahead</h2>
+      <p><b>PCE prices, Wednesday 8:30 AM.</b> The Reuters poll cited in its weekly preview expects the core PCE price index, which excludes food and energy, to have risen 3.3% in the twelve months to November, unchanged from October; previews report that markets price about two more Fed increases in 2027 (LSEG data) and that a firmer reading could add to that. October’s figures were core +0.3% on the month and 3.3% on the year, and headline 3.8%. We found no published monthly consensus. The headline should be lower than the core this time on the month: gasoline prices fell 5.3% in November’s retail figures and energy fell 6.8% in producer prices. What would matter: a monthly core of 0.3% or more (our open forecast puts that at 30&ndash;45%) would be the third strong month in four and would make a January increase hard to doubt; 0.2% or less would be the first real relief in the inflation data since the summer.</p>
+      <p><b>Income and spending, same release.</b> November’s retail control group rose 0.7%, so real consumer spending should be firm. The question is how: payrolls have been flat near 159.2 million since September, so strong spending on flat hiring would show up as a lower saving rate.</p>
+      <p><b>Third-quarter GDP, Wednesday 8:30 AM.</b> The second estimate put growth at an annualised 4.3%, revised up from 3.4% on investment, including software, and consumer spending; Trading Economics expects the final estimate to confirm it. A revision of half a point either way would change little; the fourth quarter is what the Fed is watching.</p>
+      <p><b>Durable goods, Wednesday 8:30 AM.</b> Trading Economics forecasts a 0.5% fall in November orders. Aircraft orders swing the headline; business equipment orders excluding aircraft and defense are the figure to read for investment, particularly AI-related equipment.</p>
+      <p><b>Consumer confidence.</b> The Conference Board’s December index is listed in the Reuters preview for this week. The University of Michigan’s final December reading rose to 56.4, a ten-month high, with year-ahead inflation expectations easing to 3.5%; a second survey moving the same way would suggest households feel better about prices than the Fed does.</p>
+      <p><b>The Fed.</b> The range is 4.00&ndash;4.25% after the December 9 increase, and SOFR fixed at 4.17% on Thursday (FRED). There is no meeting until January 26&ndash;27 and we found no scheduled speeches this week, which is normal for Christmas week; Chair Warsh avoids forward guidance, so Wednesday’s data is the week’s only signal. Reports have put the chance of a January increase near 80%, which we could not check against a primary source.</p>
+      <p><b>Treasury.</b> This week (TreasuryDirect): Monday $95 billion of 13-week and $82 billion of 26-week bills; Tuesday $54 billion of 52-week and $90 billion of 6-week bills and the $13 billion reopening of the 20-year bond at 1 PM; Wednesday the $28 billion 2-year floating-rate note and the $24 billion 5-year TIPS reopenings and a 17-week bill; Thursday 4- and 8-week bills. The 2-, 5- and 7-year notes auction on December 28&ndash;29, sizes to come. The 20-year is the one to watch: it is the least liquid part of the curve and sells into a 30-year yield of 5.37%, the highest since early December. The curve ended Friday at 4.81% for the 2-year and 4.98% for the 10-year, a gap of 17 basis points; the 10-year real yield was 2.86% and the breakeven 2.14% (Treasury, FRED).</p>
+      <p><b>Abroad.</b> A quiet week after Thursday and Friday’s ECB and Bank of Japan increases and the Bank of England’s 5&ndash;4 hold. The ECB’s increase to 2.75% takes effect Wednesday. The yen sits at 161.5 per dollar after the BoJ’s move to 1.50%; Japan has not intervened. China’s commerce ministry said Thursday that both sides would implement a further extension of the trade truce, without giving a date or terms.</p>
+      <p class="story-sourceline">Reuters “Wall St Week Ahead” (Dec 18) and Yahoo Finance preview, as reported &middot; Trading Economics week-ahead preview (Dec 18), as reported &middot; BEA (October PCE, Q3 GDP second estimate, Nov 25) &middot; BLS (PPI) &middot; FRED (SOFR, DFII10, T10YIE; EOD official) &middot; U.S. Treasury par yield curve (Dec 18) &middot; TreasuryDirect upcoming auctions (fetched Sunday) &middot; China’s commerce ministry as reported by Bloomberg and the AP.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Earnings &amp; Business</h2>
+      <p><b>The thinnest calendar of the year.</b> Finnhub lists no large-company results this week. The largest are Enerpac Tool on Tuesday (consensus about $0.35 a share on $170 million) and Worthington Steel on Wednesday (about $1.02 on $3.03 billion), a small read on steel demand. Last week’s results, Oracle’s financing answer, Micron’s caution about 2027&ndash;28 and Nike’s fall in China, are the material the market will trade on until January.</p>
+      <p><b>Index flows.</b> Anthropic and CoreWeave (Today’s News). The other effect is quieter: QQQ and its peers rebalance across about 100 stocks, and the new members (General Motors, Hilton, Kimberly-Clark, Medline) were also bought ahead of Monday. After SpaceX joined in July, its shares fell nearly 7%; after its December lock-up, they rose. Supply and demand events this autumn have mostly been priced before they arrived.</p>
+      <p><b>AI financing.</b> The deals that turned last week around are not finished: Anthropic’s reported $17 billion chip loan with Nvidia backing about a quarter is in early talks, as Bloomberg reported; Nscale expects to close its financing for an Anthropic campus in the first quarter; Oracle says it is funded through fiscal 2030. Any confirmation or collapse would move the AI builders, CoreWeave and Oracle first.</p>
+      <p><b>Credit.</b> High-yield spreads fell 20 basis points in two days to 3.71 on Thursday (FRED); Friday’s reading arrives Monday. December issuance usually stops by now, so a holiday-week move in spreads would come from prices, not new supply. Our open forecasts put a reading above 3.90 this week at 10&ndash;20%.</p>
+      <p><b>Year-end.</b> Holiday sales, which several retailers will describe in January, and any early guidance from companies that report in mid-January (banks start around January 13&ndash;15) are the only other scheduled items; neither falls this week.</p>
+      <p class="story-sourceline">Finnhub earnings calendar (fetched Sunday) &middot; Nasdaq announcement as reported &middot; Bloomberg and Reuters (Anthropic chip-loan talks, as reported) &middot; FRED (BAMLH0A0HYM2; EOD official).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-setup">
+      <h2 id="s-setup">Market Setup</h2>
+      <p><b>Index levels.</b> The S&amp;P 500 is at 7,301.33, back above its 20-day average but about 2% below its 50-day and 1% below its 200-day (SPY, Yahoo), and 6.6% below its record close of 7,818.93. Tuesday’s 6,893.46 is the low that defines the correction; a close below it would undo the week. The Nasdaq Composite is at 24,888.18, the Dow 49,574.63, the Russell 2000 2,687.17. The VIX at 17.39 is down from 25.40 on Tuesday, with the 9-day index at 14.29 and the 3-month at 20.29: traders are paying little for protection over the holiday and more for January.</p>
+      <p><b>Sectors.</b> Most exposed this week: technology and chips (+7.8% and +10.2% last week, the leaders and the most extended), homebuilders and small caps (a 10-year near 5%), and energy (oil up 5% last week on the Gulf). Rate-sensitive utilities and real estate respond to Wednesday’s data. Regional banks (KRE, at a 52-week low on Tuesday) did not join the rebound.</p>
+      <p><b>Company catalysts.</b> Anthropic ($155.07) and CoreWeave ($55.51) on the index change. Nvidia ($141.22, 18% above Tuesday’s low) on any China-export or Megaspeed news; Commerce Secretary Lutnick said an indictment of a Megaspeed executive would come “very soon,” and nothing has been filed. Oracle ($120.46) and Micron ($806.37) on analysts’ year-end revisions. SpaceX ($154.00) on Starship today.</p>
+      <p><b>What we expect.</b> Saturday’s edition logged calls for the week: the S&amp;P above 7,301.33 at Thursday’s close (52&ndash;62%), the 10-year between 4.85% and 5.10% on Thursday (65&ndash;78%), a monthly core PCE of 0.3% or more (30&ndash;45%), high-yield spreads above 3.90 (10&ndash;20%), bitcoin above $45,000 on Thursday (55&ndash;70%) and Starship flying by Tuesday (50&ndash;65%). Friday’s closing edition logged calls on Monday’s S&amp;P and Anthropic closes. We keep them all and add these. We put the chance that the core PCE price index rises 3.3% or more on the year (rounded) at 55&ndash;70%: the poll says 3.3%, October was 3.3%, and the hot producer-price core argues against a drop. That the final third-quarter GDP estimate is 4.0% or higher: 75&ndash;88%, since final revisions are usually small. That Anthropic closes Thursday below Friday’s $155.07: 55&ndash;68%, now that the index buyer has been and gone; against: the stock has set records through every supply event so far. That the VIX closes Thursday below 20: 65&ndash;78%, given a steep curve and a holiday week. That West Texas crude settles Thursday at or above $78: 60&ndash;75%, after four days of gains on confirmed attacks at sea.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risks">
+      <h2 id="s-risks">Risk Register</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Probabilities are our estimates for the week to Thursday, December 24, with the basis in the text. Entries are logged and graded next Saturday.</caption>
+          <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Trigger &amp; early signs</th><th>Most affected</th><th>Mitigants</th></tr></thead>
+          <tbody>
+            <tr><td><b>Hot inflation</b>: core PCE 0.3%+ on the month (logged Saturday)</td><td>30&ndash;45%</td><td>High</td><td>Health care and portfolio-fee components; spending strong</td><td>2-year Treasuries, rate-sensitive stocks, the dollar</td><td>Core CPI was soft; energy fell</td></tr>
+            <tr><td><b>The 10-year through 5%</b>, closing outside 4.85&ndash;5.10% on Thursday (complement of Saturday’s call)</td><td>22&ndash;35%</td><td>Medium-high</td><td>A weak 20-year auction Tuesday; hot PCE</td><td>Homebuilders, small caps, long bonds</td><td>Holiday demand for safety; light supply</td></tr>
+            <tr><td><b>Post-index selling</b>: Anthropic below $155.07 on Thursday</td><td>55&ndash;68%</td><td>Medium</td><td>Heavy volume Monday morning with a falling price</td><td>ANT, AI-linked IPOs, QQQ</td><td>Record momentum; lock-up next on January 5</td></tr>
+            <tr><td><b>A Gulf shock</b>: oil up sharply on a confirmed loss of capacity or a strike on a U.S. warship</td><td>5&ndash;12%</td><td>High</td><td>UKMTO notices; Iranian claims about U.S. ships; insurers’ war-risk rates</td><td>Oil, airlines, Treasuries, the dollar</td><td>Gulf exports have held above pre-war levels, as reported</td></tr>
+            <tr><td><b>Credit widens again</b>: high-yield spread above 3.90 (logged Saturday)</td><td>10&ndash;20%</td><td>High</td><td>A failed AI financing; a fall in HYG on volume</td><td>High yield, private credit, AI builders</td><td>Spreads just fell 20 basis points</td></tr>
+            <tr><td><b>Washington surprise</b>: the House passes the defense bill by Thursday</td><td>6&ndash;15%</td><td>Low-medium</td><td>A new rule or a slimmed-down bill posted for a vote</td><td>Defense contractors</td><td>No vote scheduled; three failures this month</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The rate line is the complement of Saturday’s 65&ndash;78% call and not a separate forecast. The Gulf shock is a watched risk without a gradable threshold; it is not logged. The November 24 auction call remains open and cannot be graded.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-scen">
+      <h2 id="s-scen">Scenarios</h2>
+      <p>The window is Thursday’s 1 PM close, measured against Friday’s 7,301.33. Saturday’s Scorecard said our ranges have been too narrow and our tails lopsided two weeks running; these are wider and the tails equal.</p>
+      <p><b>Base case: a quiet holiday drift within 3% (66&ndash;76%).</b> The S&amp;P 500 closes Thursday between about 7,082 and 7,520. <i>Conditions:</i> core PCE near 3.3% on the year; an orderly 20-year auction; no new Gulf escalation. <i>Behaviour:</i> the VIX between 15 and 20; the 10-year between 4.85% and 5.05%; light volume. <i>Confirmers:</i> spreads steady near 3.7; Anthropic’s move absorbed without a broad AI sell-off. <i>Invalidators:</i> a daily move of 2% or more.</p>
+      <p><b>Bull case: a Santa Claus extension (10&ndash;16%).</b> A gain of more than 3%, above about 7,520. <i>Conditions:</i> a soft PCE that lowers January odds; yields back toward 4.85%; a confirmed truce extension from China. <i>Behaviour:</i> breadth widening beyond chips, the VIX near 14. <i>Confirmers:</i> equal weight outperforming; small caps up. <i>Invalidators:</i> a rally led only by a handful of AI names on thin volume.</p>
+      <p><b>Bear case: rates bite (10&ndash;16%).</b> A fall of more than 3%, below about 7,082. <i>Conditions:</i> hot PCE and a weak 20-year auction take the 10-year through 5.05%; post-index selling in Anthropic spreads to the AI leaders. <i>Behaviour:</i> the VIX above 22; regional banks and homebuilders lead lower. <i>Confirmers:</i> the 2-year above 4.90%; high-yield spreads above 3.85. <i>Invalidators:</i> a dip bought on Wednesday afternoon.</p>
+      <p><b>Shock (2&ndash;4%).</b> A fall of 6% or more, below about 6,863, through Tuesday’s correction low. <i>Conditions:</i> a confirmed Iranian strike on a U.S. warship or a large loss of Gulf export capacity, a failed AI financing, or a disorderly yen. <i>Indicators:</i> the VIX above 30, high-yield spreads through 4.00.</p>
+      <p><b>What would change the outlook.</b> Wednesday’s core PCE first, then the 10-year’s reaction to it and to Tuesday’s auction. The Gulf is the one risk that does not take a holiday.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <p><b>Congress’s last days.</b> We found no House or Senate votes scheduled this week. The $1.15 trillion defense authorization has failed on the House floor three times this month, twice on its rule (197&ndash;224 on December 10, 212&ndash;216 on Tuesday) and once on passage under a two-thirds procedure (205&ndash;216 on Wednesday). Democrats want limits on Iran-war spending; the president has threatened to veto such limits. Senate Majority Leader John Thune did not sound optimistic about the Senate’s version, Roll Call reported. Reports say Congress is likely to adjourn without passing the bill, which would be the first lapse in more than six decades; it would be taken up again by a Congress controlled by Democrats from January 3, with Hakeem Jeffries as Speaker and Chuck Schumer as majority leader.</p>
+      <p><b>On the president’s desk.</b> The farm bill, H.R. 11270, passed the Senate 88&ndash;9 on Friday after the House’s 376&ndash;43; we have not seen a report that the president has signed it, though he has welcomed it. It runs five years, about $1.4 trillion, makes year-round E15 gasoline sales permanent and delays shifting food-aid costs to the states for two years. The Epstein Files Transparency Act II became law over his veto on Thursday; it lets state attorneys general, members of Congress and victims sue over withheld records, and the first filings are the thing to watch.</p>
+      <p><b>The administration.</b> The president is spending the holiday at Mar-a-Lago, according to published schedules. The voluntary AI safety accord, now including Amazon and Microsoft, holds its first compliance meetings by January 31. Commerce Secretary Lutnick faces bipartisan criticism after last week’s hearing on Nvidia’s China sales; one Democratic senator has called for his resignation.</p>
+      <p><b>The courts.</b> The Supreme Court has no arguments until January. In Minnesota, the second-degree murder charge against a Border Patrol agent over the January killing of Alex Pretti is at the charging stage; no arrest or first appearance has been reported.</p>
+      <p class="story-sourceline">Roll Call (Dec 17), ABC News, Stars and Stripes, Military Times (as reported) &middot; Saturday’s edition for vote tallies.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World Ahead</h2>
+      <p><b>Ukraine’s holiday truces.</b> Russia’s Kremlin envoy Kirill Dmitriev announced a Christmas pause in hostilities after a request from the U.S. president, starting Thursday, December 24. Accounts of the dates differ: Al Jazeera and Russia’s Defense Ministry, as we reported Saturday, give December 24&ndash;26, December 31&ndash;January 2 and January 6&ndash;8; the Kyiv Independent gives December 24&ndash;25, December 31&ndash;January 1 and January 5&ndash;7. Both describe a halt to long-range strikes. President Zelensky said on Friday that Ukraine has proposed extending the pauses into a lasting ceasefire; Russia has rejected that before. Past holiday truces were violated thousands of times by Ukraine’s count. Watch for strikes in the days just before Thursday, which happened last year, and for the second prisoner exchange promised before year-end.</p>
+      <p><b>Iran and the Gulf.</b> Iran’s Revolutionary Guard has declared a “new phase” in which ships need clearance from its new strait authority, and announced a two-year ban from January 1 on vessels that call at Israeli ports. The UK’s maritime agency recorded six tanker incidents on December 16&ndash;17; reports citing Reuters and Al Jazeera put the Thursday count at up to eight, the most in a day since the war began. Iran blames mines and “unauthorized routes”; U.S. Central Command says the main lanes are clear. We found no new confirmed incident since Friday. The U.S. blockade of Iranian ports continues and indirect talks through Qatar are stalled.</p>
+      <p><b>Israel and Gaza.</b> Prime Minister Gadi Eisenkot’s government enters its third week; Israeli Army Radio reported that he has told the army to carry out targeted killings in Gaza without seeking political approval for each strike. The UN Security Council has voted to withdraw its UNIFIL force from southern Lebanon during 2027.</p>
+      <p><b>China.</b> After the Doral dinner, Beijing said both sides would “work toward” extending the trade truce that expires January 10, and its commerce ministry said Thursday the extension would be implemented, without saying for how long. A U.S. official said chip-export policy had not changed despite Xinhua’s account. A written extension, with dates, is what to look for.</p>
+      <p class="story-sourceline">Al Jazeera (Dec 14), Kyiv Independent (Dec 18), Charter97 (as reported) &middot; UK Maritime Trade Operations, Reuters and Al Jazeera via HNGN and TLDR Daily (Dec 17, as reported) &middot; Bloomberg and AP (China commerce ministry, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology Ahead</h2>
+      <p><b>The AI trade without its buyers.</b> Anthropic’s first days in the Nasdaq-100 and CoreWeave’s first outside it are the week’s cleanest test of how much of last week’s rally was flows. Nvidia’s reported role in financing a quarter of Anthropic’s $17 billion chip purchase makes the chipmaker a lender to its customer; terms, if they are announced, will show how much risk it carries.</p>
+      <p><b>Chips and China.</b> No rule changed last week, though Nvidia rose 11.75% in a day on a Chinese state-media sentence. Watch for an indictment in the Megaspeed case, which Secretary Lutnick said would come “very soon,” and for any text from Washington or Beijing on exports when the truce is extended.</p>
+      <p><b>Law.</b> The four-state lawsuit against nine frontier-model developers, filed in federal court in Rhode Island, awaits first responses; no hearing is scheduled that we found. The White House safety accord’s compliance meetings are due by January 31.</p>
+      <p><b>Releases.</b> Model launches usually pause over Christmas; we found nothing scheduled. Google’s Gemini Titanium security model, released last week to vetted users, and OpenAI’s GPT-6.3 Astra are the latest releases; independent tests of Google’s claim that Titanium found more than 100 critical vulnerabilities in 48 hours would be worth reading when they appear.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-sci">
+      <h2 id="s-sci">Science Ahead</h2>
+      <p><b>The superconductivity claim.</b> Last week’s Nature paper reporting superconductivity above 270 kelvin in a lanthanum&ndash;scandium hydride at more than a million atmospheres is the result to watch for replication; other high-pressure groups usually respond within weeks, and the field retracted a room-temperature claim in 2023. A confirmation would set a record without changing practical use.</p>
+      <p><b>The solstice and a weather satellite.</b> The winter solstice is Monday, December 21, at about 3:50 PM Eastern, the shortest day of the year. Europe’s Metop-SG B1, launching Monday evening after a three-day slip, is the first of the second-generation polar satellites to measure ocean winds, rain and sea ice; it feeds the forecasts that U.S. and European weather models share.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space Ahead</h2>
+      <p><b>Launch calendar</b> (Launch Library 2, Eastern times, all targets). Sunday about 3:59 PM: Falcon 9, Starlink 15-21, Vandenberg; 4 PM: Starship Flight 16, Starbase (Today’s News); about 7:40 PM: Long March 8A with China’s national internet constellation, Wenchang. Monday about 1:35 PM: Kuaizhou 11, Jiuquan; about 7:36 PM: Ariane 6 with Metop-SG B1, Kourou; about 8:45 PM: Rocket Lab Electron, “LOX’d &amp; Loaded,” a liquid-oxygen storage demonstration satellite, from New Zealand. Wednesday about 4:44 AM: Vega-C with Italy’s IRIDE 1 Earth-observation satellites, Kourou; about 3:02 PM: Falcon 9, Starlink 15-19, Vandenberg. Thursday about 9:25 AM: Long March 2C, Xichang. Saturday about 6:40 AM: Long March 4B, Jiuquan.</p>
+      <p><b>The industry.</b> SpaceX (SPCX) rose 6.4% last week to $154.00; Rocket Lab 7.3% to $59.93. Amazon’s Leo launch on a Falcon 9 on Saturday, the fourth of 13 it has bought, shows SpaceX carrying a rival’s satellites while Amazon waits on its own rockets after losing 40 satellites on a Vulcan in November; we have not seen confirmation that Saturday’s satellites deployed.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local Week Ahead</h2>
+      <p>Partly sunny and 45 today, then dry and mild: about 47 Monday and 58 Tuesday. Rain arrives early Wednesday, with a high near 62, and lasts into Christmas Eve morning; a cold front drops Thursday night to about 25. Christmas Day is partly sunny with a high near 38, so no white Christmas. No weather alerts were active when we checked (National Weather Service, Pittsburgh office).</p>
+      <div class="stories">
+        <article class="story">
+          <p class="local-place">Pittsburgh &middot; Allegheny County</p>
+          <h3>County council falls short on the sheriff’s budget, so the executive’s veto stands</h3>
+          <div class="story-body">
+            <p>Allegheny County Council voted 8&ndash;7 on Friday against a measure to overturn County Executive Sara Innamorato’s line-item veto of $877,825 from the sheriff’s 2027 budget, the Post-Gazette reported; an override needs 10 of 15 votes. It was her first veto in nearly three years in office. The dispute is over the sheriff’s halt to guarding jail inmates in hospitals: council separately passed, 10&ndash;4, an ordinance letting jail staff supervise hospital visits for up to four hours before deputies take over, and a judge vacated a 1996 order in a ruling reported as favouring the sheriff. How the hospital duty is staffed from January is the open question. In the city, Mayor Corey O’Connor’s 2027 budget, passed 6&ndash;3 on Thursday with no tax increase and reserves drawn down by about $28&ndash;30 million, takes effect January 1.</p>
+          </div>
+          <p class="story-sourceline">Pittsburgh Post-Gazette and WPXI (as reported) &middot; Saturday’s edition (city budget).</p>
+        </article>
+        <article class="story">
+          <p class="local-place">Bridgeville &middot; South Fayette &middot; South Hills</p>
+          <h3>Bridgeville’s 2027 budget result still unpublished; Chartiers Street detour runs to April</h3>
+          <div class="story-body">
+            <p>We have still found no published result of Bridgeville council’s December 14 budget and tax-ordinance vote; the 2026 rates were 6.5 mills on buildings and 10 mills on land on a budget of about $7.5 million. The Chartiers Street water-main relocation between Dewey Avenue and Bank Street keeps weekday detours, 7 AM to 5 PM, through about April.</p>
+          </div>
+          <p class="story-sourceline">Bridgeville Borough budget page and TribLive (2026 budget) &middot; WPXI (Chartiers Street).</p>
+        </article>
+        <article class="story">
+          <p class="local-place">Pennsylvania</p>
+          <h3>Rebate applications close December 31; Harrisburg waits for a single-party year</h3>
+          <div class="story-body">
+            <p>Applications for the state’s rent and property-tax rebate, up to $1,000 for eligible older and disabled residents, close December 31. Gov. Shapiro begins his second term in January with Democrats holding both chambers. His opt-in last week to the federal K&ndash;12 scholarship tax credit and his complaint with 13 other states to federal regulators over the PJM grid operator’s governance, which bears on Pennsylvania power bills, are the items with next steps in the new year.</p>
+          </div>
+          <p class="story-sourceline">Pennsylvania governor’s office &middot; Post-Gazette and PennLive (as reported).</p>
+        </article>
+      </div>
+    </section>
+
+<section class="paper-section appendix" aria-labelledby="s-appendix"><h2 id="s-appendix">Market Appendix</h2><details class="appendix-shell"><summary>Open the full market &amp; economic analysis</summary>
+<details class="appendix-block"><summary>Market regime</summary><p><b>Neutral, leaning risk-on.</b> For risk: the S&amp;P up 3.3% and the Nasdaq 5.5% last week; the VIX at 17.39 with a steep normal curve; high-yield spreads 20 basis points tighter in two days; all eleven sectors up on Thursday and Friday. Against: the rally was narrow (equal weight +1.5%); the 10-year at 4.98% with the Fed signalling more increases; the dollar near its 52-week high; the S&amp;P below its 50- and 200-day averages; oil up on the Gulf. Confidence: moderate. No market has traded since Friday except crypto, which is about 1.5% lower on the day.</p></details>
+<details class="appendix-block"><summary>Broad equities</summary><div class="table-wrap"><table class="data-table"><caption>Fri Dec 18 close &middot; EOD official (Yahoo Finance, as fetched Dec 18&ndash;19; Yahoo’s API was rate-limited this morning)</caption><thead><tr><th>Index</th><th>Dec 18</th><th>1W</th><th>52-week range</th></tr></thead><tbody><tr><td class="txt">S&amp;P 500</td><td>7,301.33</td><td class="up">+3.33%</td><td>6,316.91 &ndash; 7,844.52</td></tr><tr><td class="txt">Nasdaq Composite</td><td>24,888.18</td><td class="up">+5.51%</td><td>20,690.25 &ndash; 27,722.75</td></tr><tr><td class="txt">Dow Jones Industrial Average</td><td>49,574.63</td><td class="up">+1.19%</td><td>45,057.28 &ndash; 54,744.33</td></tr><tr><td class="txt">Russell 2000</td><td>2,687.17</td><td class="up">+1.55%</td><td>2,404.99 &ndash; 3,069.71</td></tr></tbody></table></div><p>Distance from moving averages (SPY / QQQ / IWM): 20-day +1.3% / +4.6% / &minus;0.5%; 50-day &minus;2.0% / 0.0% / &minus;2.3%; 200-day &minus;1.2% / &minus;1.3% / &minus;4.7%. Saturday’s edition carries the full weekly tables. U.S. index futures reopen at 6 PM Sunday; futures are not a guaranteed open.</p></details>
+<details class="appendix-block"><summary>Breadth</summary><p>Last whole-market reading (Massive grouped daily, EOD official): Thursday Dec 17, 4,418 advancers against 1,217 decliners. Friday’s file is processed in Monday’s morning edition. The equal-weight S&amp;P (RSP) rose 1.48% on the week against 3.13% for SPY. The 200-session measure remains Estimated (EMA proxy, accumulating history).</p></details>
+<details class="appendix-block"><summary>Sectors &amp; industries</summary><p>Last week (SPDR funds, EOD official Dec 18): technology +7.8%, utilities +2.8%, communication services +2.7%, energy +2.1%, discretionary +2.1%, real estate +1.7%, industrials +1.5%, financials +1.1%, staples &minus;0.2%, health care &minus;0.8%, materials &minus;1.8%. Semiconductors (SMH) +10.2%; regional banks (KRE) &minus;2.2%. This week’s sector catalysts: rates (homebuilders, utilities, real estate) on Wednesday’s data and Tuesday’s 20-year auction; AI hardware on index flows.</p></details>
+<details class="appendix-block"><summary>Watchlists</summary><div class="table-wrap"><table class="data-table"><caption>Fri Dec 18 close vs Fri Dec 11 close &middot; EOD official (Yahoo Finance)</caption><thead><tr><th>Name</th><th>Dec 18</th><th>1W</th><th>52-week range</th><th>This week</th></tr></thead><tbody><tr><td class="txt">Anthropic (ANT)</td><td>155.07</td><td class="up">+27.48%</td><td>73.85 &ndash; 155.99</td><td>Joins Nasdaq-100 Mon</td></tr><tr><td class="txt">CoreWeave</td><td>55.51</td><td class="up">+36.22%</td><td>37.40 &ndash; 138.25</td><td>Leaves Nasdaq-100 Mon</td></tr><tr><td class="txt">Nvidia</td><td>141.22</td><td class="up">+10.73%</td><td>118.25 &ndash; 243.37</td><td>&mdash;</td></tr><tr><td class="txt">Oracle</td><td>120.46</td><td class="up">+23.96%</td><td>92.27 &ndash; 250.25</td><td>&mdash;</td></tr><tr><td class="txt">Micron</td><td>806.37</td><td class="up">+6.56%</td><td>268.29 &ndash; 1,255.00</td><td>&mdash;</td></tr><tr><td class="txt">SpaceX (SPCX)</td><td>154.00</td><td class="up">+6.38%</td><td>104.83 &ndash; 225.64</td><td>Starship Sun</td></tr><tr><td class="txt">Rocket Lab</td><td>59.93</td><td class="up">+7.32%</td><td>42.12 &ndash; 151.00</td><td>Electron Mon</td></tr><tr><td class="txt">Coinbase</td><td>93.67</td><td class="down">&minus;3.96%</td><td>84.70 &ndash; 263.07</td><td>&mdash;</td></tr></tbody></table></div><p class="small muted">SpaceX (SPCX) history begins at its June 12, 2026 IPO. Anthropic (ANT) began trading November 19, 2026, as reported; its status in our registry is pending SEC verification.</p></details>
+<details class="appendix-block"><summary>Rates &amp; curve</summary><div class="table-wrap"><table class="data-table"><caption>U.S. Treasury par yield curve &middot; EOD official</caption><thead><tr><th>Date</th><th>3M</th><th>2Y</th><th>5Y</th><th>10Y</th><th>30Y</th><th>2s10s</th></tr></thead><tbody><tr><td>Dec 16</td><td>4.39%</td><td>4.71%</td><td>4.73%</td><td>4.90%</td><td>5.30%</td><td>+19 bp</td></tr><tr><td>Dec 17</td><td>4.40%</td><td>4.81%</td><td>4.82%</td><td>4.99%</td><td>5.38%</td><td>+18 bp</td></tr><tr><td>Dec 18</td><td>4.42%</td><td>4.81%</td><td>4.82%</td><td>4.98%</td><td>5.37%</td><td>+17 bp</td></tr></tbody></table></div><p>3m10y +56 bp; 5s30s +55 bp (Dec 18). FRED (EOD official): 10-year real yield 2.86% (Dec 17); 10-year breakeven 2.14% (Dec 18); 2s10s 0.17 (Dec 18); SOFR 4.17% (Dec 17). Fed funds target 4.00&ndash;4.25%.</p></details>
+<details class="appendix-block"><summary>Credit</summary><div class="table-wrap"><table class="data-table"><caption>ICE BofA US high-yield option-adjusted spread via FRED (BAMLH0A0HYM2) &middot; EOD official (latest Dec 17) &middot; percentage points</caption><thead><tr><th>Dec 11</th><th>Dec 14</th><th>Dec 15</th><th>Dec 16</th><th>Dec 17</th></tr></thead><tbody><tr><td>3.80</td><td>3.85</td><td>3.91</td><td>3.89</td><td>3.71</td></tr></tbody></table></div><p>Friday’s reading is published Monday. HYG $76.04, LQD $103.20 (Dec 18, EOD official).</p></details>
+<details class="appendix-block"><summary>Volatility &amp; options</summary><p>VIX 17.39, VIX9D 14.29, VIX3M 20.29 at Friday’s close (Cboe via Yahoo, EOD official): a steep normal curve after the record quarterly expiry. Holiday weeks usually see low realised volatility and thin volume. The MOVE index has no free source we can use. Dealer gamma is not tracked (no legitimate free source).</p></details>
+<details class="appendix-block"><summary>FX</summary><div class="table-wrap"><table class="data-table"><caption>ECB reference rates via Frankfurter &middot; EOD official (ECB fix, Dec 18)</caption><thead><tr><th>Pair</th><th>Dec 18</th></tr></thead><tbody><tr><td class="txt">EUR/USD</td><td>1.0704</td></tr><tr><td class="txt">USD/JPY</td><td>161.50</td></tr><tr><td class="txt">GBP/USD</td><td>1.2797</td></tr><tr><td class="txt">USD/CHF</td><td>0.8682</td></tr><tr><td class="txt">USD/CAD</td><td>1.4437</td></tr><tr><td class="txt">AUD/USD</td><td>0.6468</td></tr><tr><td class="txt">USD/CNY</td><td>6.7038</td></tr><tr><td class="txt">USD/MXN</td><td>19.9888</td></tr><tr><td class="txt">USD/BRL</td><td>5.6756</td></tr><tr><td class="txt">USD/INR</td><td>92.31</td></tr></tbody></table></div><p>ICE dollar index 106.29 at Friday’s close (Yahoo, EOD official), 52-week range 95.55&ndash;106.65.</p></details>
+<details class="appendix-block"><summary>Commodities</summary><p>Front-month futures, Friday close (Yahoo, EOD official; may differ slightly from settlements): WTI $81.25 (+5.3% on the week), Brent $90.02, natural gas $3.57, gold $3,677.90, silver $42.75, copper $5.38. Gulf shipping sets the tone for oil; a mild forecast for the eastern U.S. this week weighs on natural gas.</p></details>
+<details class="appendix-block"><summary>Crypto</summary><div class="table-wrap"><table class="data-table"><caption>CoinGecko aggregate &middot; Live, Sunday morning Dec 20</caption><thead><tr><th>Asset</th><th>Price ($)</th><th>24h</th><th>Market cap</th></tr></thead><tbody><tr><td class="txt">Bitcoin</td><td>46,498</td><td class="down">&minus;1.55%</td><td>935B</td></tr><tr><td class="txt">Ether</td><td>1,539.69</td><td class="down">&minus;1.39%</td><td>188B</td></tr><tr><td class="txt">Solana</td><td>60.30</td><td class="up">+0.13%</td><td>36B</td></tr><tr><td class="txt">Cardano</td><td>0.1332</td><td class="down">&minus;0.49%</td><td>5B</td></tr></tbody></table></div><p>Total crypto market value $1.75 trillion; bitcoin dominance 53.2%.</p></details>
+<details class="appendix-block"><summary>Earnings</summary><p>This week (Finnhub consensus, EPS / revenue): Tue Enerpac Tool $0.35 / $0.17B. Wed Worthington Steel $1.02 / $3.03B. No large-company reports listed Monday, Thursday or Friday.</p></details>
+<details class="appendix-block"><summary>Auctions &amp; liquidity</summary><p>TreasuryDirect (fetched Sunday): Mon Dec 21 13-week $95B and 26-week $82B (11:30 AM); Tue Dec 22 52-week $54B and 6-week $90B (11:30 AM), 20-year bond reopening $13B (1 PM); Wed Dec 23 2-year FRN reopening $28B (11:30 AM), 5-year TIPS reopening $24B (1 PM), 17-week bill; Thu Dec 24 4- and 8-week bills. Following week: 2- and 5-year notes and 13-/26-week bills Dec 28, 7-year note and 6-week bill Dec 29, sizes to come. SOFR 4.17% (Dec 17).</p></details>
+</details></section>
+
+
+    <footer class="colophon">
+      <p><b>Sources.</b> The U.S. Treasury par yield curve and TreasuryDirect’s upcoming-auction list; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve’s press releases; the Bureau of Economic Analysis; Yahoo Finance (EOD official Friday, December 18, as fetched for Saturday’s edition); ECB reference rates via Frankfurter; CoinGecko; Finnhub’s earnings calendar; Launch Library 2; the National Weather Service; and reporting and previews from Reuters, Bloomberg, the Associated Press, Trading Economics, Roll Call, ABC News, Al Jazeera, the Kyiv Independent, CoinDesk and Pittsburgh’s Post-Gazette and WPXI. Weekend news research relied on search-result summaries rather than full articles, and the Bureau of Labor Statistics calendar could not be read, so some release days come from previews. The weekly check of private companies against SEC records remains paused.</p>
+      <p><b>Corrections.</b> None in this edition. Accounts of the dates of Russia’s holiday truces differ; Saturday’s dates and the Kyiv Independent’s are both given above.</p>
+      <p><b>Method.</b> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Probabilities are our estimates, logged and graded the following Saturday. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-19-sat.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
