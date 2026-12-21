@@ -1,24 +1,8 @@
 {
- "fetched": "2026-12-20T09:18:31-05:00",
+ "fetched": "2026-12-21T06:42:21-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-15 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 15-18), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-16 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-18), NWS refreshed; AV, BLS ICS, BEA not fetched; Nike date corrected to Dec 17 per company. 2026-12-17 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-21), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-20 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (past releases only), LL2, Finnhub (Dec 21-25), NWS ok; BLS ICS 403; AV not fetched.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-15 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 15-18), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-16 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-18), NWS refreshed; AV, BLS ICS, BEA not fetched; Nike date corrected to Dec 17 per company. 2026-12-17 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-21), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-20 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (past releases only), LL2, Finnhub (Dec 21-25), NWS ok; BLS ICS 403; AV not fetched. 2026-12-21 am: TreasuryDirect, Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 21-24), NWS refreshed; AV, BLS ICS, BEA not fetched; Starship moved to Dec 21 4 PM, Electron to Dec 22 8:45 PM.",
  "events": [
-  {
-   "ts_et": "2026-12-20T16:00",
-   "type": "launch",
-   "name": "Starship Flight 16 (Starlink 31-3), Starbase; Falcon 9 Starlink 15-21 Vandenberg 15:59",
-   "importance": "Medium",
-   "reason": "SPCX/Starship reuse",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-20T18:00",
-   "type": "market",
-   "name": "US index futures reopen",
-   "importance": "Low",
-   "reason": "Weekend gap",
-   "source": "Standard"
-  },
   {
    "ts_et": "2026-12-21T09:30",
    "type": "market",
@@ -36,19 +20,27 @@
    "source": "TreasuryDirect"
   },
   {
+   "ts_et": "2026-12-21T16:00",
+   "type": "launch",
+   "name": "Starship Flight 16 (Starlink 31-3), Starbase - rescheduled after Dec 20 scrub",
+   "importance": "Medium",
+   "reason": "SPCX/Starship reuse",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-21T18:00",
+   "type": "policy",
+   "name": "House suspension votes on Senate-passed chip export-control bills (time not published)",
+   "importance": "High",
+   "reason": "NVDA/AMD/ASML China exposure",
+   "source": "As reported"
+  },
+  {
    "ts_et": "2026-12-21T19:36",
    "type": "launch",
    "name": "Ariane 6 Metop-SG B1 (Kourou)",
    "importance": "Low",
    "reason": "Weather satellite",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-21T20:45",
-   "type": "launch",
-   "name": "Electron LOXSAT 1 (Mahia)",
-   "importance": "Low",
-   "reason": "Rocket Lab",
    "source": "Launch Library 2"
   },
   {
@@ -74,6 +66,30 @@
    "importance": "High",
    "reason": "Long-end demand near 5%",
    "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-22T17:00",
+   "type": "policy",
+   "name": "Trump-Eisenkot meeting, Mar-a-Lago",
+   "importance": "Medium",
+   "reason": "Iran/Gaza",
+   "source": "As reported (i24, Times of Israel)"
+  },
+  {
+   "ts_et": "2026-12-22T20:45",
+   "type": "launch",
+   "name": "Electron LOXSAT 1 (Mahia)",
+   "importance": "Low",
+   "reason": "Rocket Lab",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-23T04:44",
+   "type": "launch",
+   "name": "Vega-C IRIDE 1 (Kourou)",
+   "importance": "Low",
+   "reason": "EO constellation",
+   "source": "Launch Library 2"
   },
   {
    "ts_et": "2026-12-23T07:00",
