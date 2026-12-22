@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  CFA Morning Lesson 37 (2026-12-22), a study day. No workbook update since
+  Dec 14. Today's plan day is main FSA Module 5, already taught in Lesson 32
+  but not logged, so Part 2 builds on it with what it left out: reading the
+  investing and financing sections, why the two FCFF routes agree, the IFRS
+  adjustments, common-size forecasting, and the full ratio set. Part 1
+  refreshes Economics Module 1 oligopoly and concentration ahead of the Dec 31
+  month-end quiz. No score belongs on this page. This comment must never
+  contain a literal tag written with angle brackets.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Free cash flow, two roads to one number — CFA Morning Lesson, Tue, Dec 22, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-22",
+    "slot": "cfa1",
+    "title": "Free cash flow, two roads to one number",
+    "path": "reports/2026/12/2026-12-22-cfa1.html",
+    "summary": "Lesson 37: a refresher on Economics Module 1 oligopoly and concentration, then main FSA Module 5 on its plan day, building on Lesson 32: reading investing and financing, why the two FCFF routes agree, IFRS adjustments, common-size forecasting and the full set of cash flow ratios.",
+    "headlines": [
+      "Lesson 37 · Financial Statement Analysis: Analyzing Statements of Cash Flows II (printed pp.155–172)",
+      "Refresher: oligopoly is interdependence; concentration is only a proxy",
+      "Start from net income or from CFO: both FCFF routes land on the same cash, once interest is added back after tax"
+    ],
+    "reading_minutes": 6,
+    "generated_at": "2026-12-22T04:52:35-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="cfa1">
+<!--REPORT:START-->
+    <header class="paper-head">
+      <p class="paper-edition">CFA Morning Lesson &middot; Level I</p>
+      <h1>Free cash flow, two roads to one number</h1>
+      <p class="paper-dateline">
+        Tuesday, December 22, 2026 <span class="sep">&middot;</span> 6 min read
+      </p>
+      <p class="paper-standfirst">
+        A refresher on oligopoly for the month-end quiz, then Module 5 on its own plan day: the pieces Lesson 32
+        left out, so tonight&rsquo;s four questions find no gaps.
+      </p>
+    </header>
+
+    <div class="track-head">
+      <p class="track-subject">Financial Statement Analysis</p>
+      <span class="track-progress">Lesson 37 &middot; Module 5 of 12 &middot; Analyzing Statements of Cash Flows II &middot; 144 days to the exam</span>
+    </div>
+
+    <article class="lesson-body">
+
+      <div class="sie-plan">
+        <b>Where you are</b>
+        <ul>
+          <li>No workbook update since yesterday&rsquo;s lesson; last saved Dec 14, 7:56 PM. Rows through Dec 7 are
+          Done; no main FSA row is marked yet.</li>
+          <li>Interpretation (your Dec 14 note): main FSA Modules 1&ndash;3 are covered; Modules 4 and 5 were taught
+          (<a href="./2026-12-17-cfa1.html">Lesson 32</a> for Module 5) but are not logged. By the strict workbook count
+          you are five modules behind: the prerequisite Modules 5&ndash;8 practice you set aside, and main FSA Module 4.
+          Claude on your PC re-flows the plan and your Daily Plan when you ask.</li>
+          <li>Tonight: Volume 4, Learning Module 5, printed pp.155&ndash;172 (PDF 167&ndash;184), then its four-question
+          quiz; about an hour. If Module 4 is unfinished, do it first. Plan unchanged.</li>
+        </ul>
+      </div>
+
+<!--PART1:START-->
+      <h3>1 &middot; Refresher: oligopoly is interdependence</h3>
+      <p>Economics Module 1 is Done in your workbook, with its market-structure items marked Needs work, and it is on
+      the Dec 31 month-end quiz. Lesson 19 covered shutdown and breakeven; this is the other half.</p>
+      <p><b>With few sellers, every price is a guess about rivals</b> (printed pp.30&ndash;31, PDF 38&ndash;39). In the
+      kinked-demand story rivals match a price cut but ignore a rise. Raise price and you lose customers fast; cut it
+      and you gain few. So price sticks, and cost can shift a little without moving it. The model explains stability,
+      not where the price came from.</p>
+      <p><b>Cournot and Nash: stable, but not the best joint outcome</b> (printed pp.32&ndash;35, PDF 40&ndash;43). In
+      Cournot each firm picks output taking the rival&rsquo;s as fixed; total output lands between monopoly and
+      competition. A Nash equilibrium is a point where no firm gains by changing alone, yet together they would earn
+      more by restricting output. That gap is the pull toward collusion, which holds best with few firms, similar
+      costs and credible punishment.</p>
+      <p><b>Concentration is a proxy</b> (printed pp.42&ndash;44, PDF 50&ndash;52). The concentration ratio adds the top
+      firms&rsquo; shares; the HHI adds squared shares, so a merger of leaders barely moves the ratio but lifts the
+      HHI sharply. Neither sees entry barriers: a few firms facing easy entry still behave competitively.</p>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Kinked demand: elastic above the price, inelastic below; explains sticky prices</li>
+          <li>Nash: no one gains by deviating alone; not the joint-profit maximum</li>
+          <li>HHI = sum of squared decimal shares; four equal firms = 0.25</li>
+        </ul>
+      </div>
+<!--PART1:END-->
+
+      <h3>2 &middot; Today: what Lesson 32 left out</h3>
+      <p>Lesson 32 taught the sources-and-uses test, CFO versus net income, both common-size methods and the two
+      free cash flow formulas. Tonight&rsquo;s gaps: reading the investing and financing lines, why the FCFF routes
+      agree, the IFRS fixes, forecasting with common-size, and all eleven ratios.</p>
+
+      <p><b>Read investing and financing line by line</b> (printed pp.157&ndash;159, PDF 169&ndash;171). Steps 3 and 4
+      ask questions, not formulas. Investing: what was bought (capex, acquisitions, securities), what was sold and
+      why, and how a big outlay was paid for. Financing: was money raised or repaid, as debt or equity, when does the
+      debt fall due, and how is cash returned to owners. Selling assets to fund dividends is a different story from
+      funding them out of operations.</p>
+
+      <p><b>Two FCFF routes, one number</b> (printed pp.166&ndash;167, PDF 178&ndash;179). The indirect method already
+      builds CFO from net income: add back non-cash charges (NCC) and subtract the working capital the business
+      absorbed (WCInv). So starting from net income just does that step by hand. Either way, add back interest after
+      tax, because it is a payment to a capital provider and its tax saving stays in the firm, then subtract
+      fixed-capital investment net of asset-sale proceeds.</p>
+      <div class="formula">
+        <p class="expr">FCFF = NI + NCC + Int &times; (1 &minus; t) &minus; FCInv &minus; WCInv</p>
+        <dl>
+          <dt>NI</dt><dd>net income, currency (p.166)</dd>
+          <dt>NCC</dt><dd>non-cash charges such as depreciation and amortization, currency (p.167)</dd>
+          <dt>Int, t</dt><dd>interest expense, currency; tax rate as a decimal</dd>
+          <dt>FCInv, WCInv</dt><dd>net capital spending and investment in working capital, currency (p.167)</dd>
+        </dl>
+      </div>
+
+      <p><b>Under IFRS, undo the classification first</b> (printed p.167, PDF 179). The from-CFO formula assumes
+      interest paid sits inside CFO. If an IFRS firm put it in financing, CFO never lost it: add nothing back. If
+      interest or dividends received were put in investing, add them to CFO. If dividends paid were put in operating,
+      add them back, since paying owners is not an operating cost.</p>
+
+      <p><b>Common-size by revenue lets you forecast</b> (printed pp.160&ndash;163, PDF 172&ndash;175). Once each line
+      is a share of revenue, a revenue forecast carries the lines with it.</p>
+      <div class="worked">
+        <b>Everyday picture</b>
+        <p>Hypothetical firm: revenue 2,000, CFO 15% of it, capex 6%. Forecast revenue of 2,400 with the same shares
+        gives CFO 360 and capex 144, so free cash flow rises from 180 to 216. The assumption doing the work is that
+        the shares hold; let the CFO share slip to 12% and free cash flow falls to 144.</p>
+      </div>
+
+      <p><b>The eleven ratios, sorted by question</b> (printed pp.168&ndash;170, PDF 180&ndash;182). Every one has CFO
+      on top. Performance asks how much cash each unit of revenue, assets, equity or operating income produced.
+      Coverage asks how many times CFO would pay a given obligation. Averages use the opening and closing balances.</p>
+      <div class="sie-block traps">
+        <b>Assumptions and exceptions</b>
+        <ul>
+          <li>Interest coverage puts interest and taxes paid back on top, since both were paid out of the cash that covers interest; if IFRS interest sits in financing, do not add it back.</li>
+          <li>Cash flow per share subtracts preferred dividends; under IFRS with dividends paid in operating, add them back first.</li>
+          <li>A falling cash return on assets can reflect a growing pile of financial assets, not weaker operations (p.170).</li>
+          <li>The solutions note that interest coverage is also commonly built from EBITDA (printed p.172, PDF 184).</li>
+        </ul>
+      </div>
+      <div class="sie-block memorize">
+        <b>Memorize</b>
+        <ul>
+          <li>Performance: CFO over revenue, average assets, average equity, operating income; (CFO &minus; preferred dividends) per common share</li>
+          <li>Coverage: CFO over total debt, long-term asset purchases, debt repaid, dividends paid, investing plus financing outflows</li>
+          <li>Interest coverage = (CFO + interest paid + taxes paid) / interest paid</li>
+          <li>FCFF from CFO: add Int(1 &minus; t) only if interest paid is inside CFO</li>
+        </ul>
+      </div>
+
+      <h3>References</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>CFA Program Curriculum 2027, Level I, Volume 4: Financial Statement Analysis, Learning Module 5: Analyzing Statements of Cash Flows II (printed pages, PDF pages)</caption>
+          <thead><tr><th>Section</th><th>Printed</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Learning outcomes and Introduction (SKIM)</td><td>155</td><td>167</td></tr>
+            <tr><td class="txt">Evaluating Sources and Uses of Cash</td><td>156&ndash;159</td><td>168&ndash;171</td></tr>
+            <tr><td class="txt">Ratios and Common-Size Analysis</td><td>160&ndash;165</td><td>172&ndash;177</td></tr>
+            <tr><td class="txt">Free Cash Flow Measures (CLOSE)</td><td>166&ndash;167</td><td>178&ndash;179</td></tr>
+            <tr><td class="txt">Cash Flow Statement Analysis: Cash Flow Ratios (CLOSE)</td><td>168&ndash;170</td><td>180&ndash;182</td></tr>
+            <tr><td class="txt">Practice Problems</td><td>171</td><td>183</td></tr>
+            <tr><td class="txt">Solutions</td><td>172</td><td>184</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="recap">
+        <b>Worth opening separately</b>
+        <ul>
+          <li>Exhibit 6, &ldquo;Apple Inc. Common-Size Statements of Cash &hellip;&rdquo; (printed p.164, PDF 176): the revenue method on a real company.</li>
+          <li>Exhibit 7, &ldquo;FCFF for Acme Corporation&rdquo; (printed p.167, PDF 179), and Exhibit 8, &ldquo;FCFE for Acme Corporation&rdquo; (printed p.168, PDF 180): both formulas worked on one firm.</li>
+          <li>Exhibit 9, &ldquo;Cash Flow Ratios&rdquo; (printed p.168, PDF 180): the eleven definitions and their footnotes, to memorize.</li>
+          <li>Book slip: in Exhibit 3 (printed p.161, PDF 173) the printed financing subtotal does not match its items; trust the sum.</li>
+          <li>Volume 2: Economics, Module 1, Oligopoly and Determining Market Structure (printed pp.29&ndash;44, PDF 37&ndash;52) for the refresher.</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> CFA Institute, CFA Program Curriculum 2027, Level I, Volume 4: Financial Statement Analysis, Learning Module 5, and Volume 2: Economics, Learning Module 1. Printed pages are the book&rsquo;s own page numbers; PDF pages are the file&rsquo;s page count. The explanations are original; all amounts in the examples are hypothetical.</p>
+      <p><strong>Progress.</strong> Read from your study workbook&rsquo;s status fields. Your notes are read but never published, and a lesson being sent never counts as studying.</p>
+      <p><strong>Corrections.</strong> None.</p>
+      <p><a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-21-cfa1.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+</body>
+</html>
