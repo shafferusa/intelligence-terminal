@@ -1,6 +1,94 @@
 {
  "stories": [
   {
+   "id": "stocks-rebound-dec23",
+   "first_seen": "2026-12-23",
+   "headline": "S&P 500 +0.82% to 7,378.44, all 11 sectors up; NVDA +4.4%, SMH +1.8% on thin volume",
+   "status": "New",
+   "rationale": "Lead; markets",
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm",
+   "keep_on_watchlist": true
+  },
+  {
+   "id": "us-china-truce-july10",
+   "first_seen": "2026-12-23",
+   "headline": "Bessent/Greer: Busan truce extended six months to Jul 10, 2027 (AP and others); MP reverses from +11% to -1.8%",
+   "status": "New",
+   "rationale": "Trade/China; removes Jan 10 cliff",
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm",
+   "keep_on_watchlist": true
+  },
+  {
+   "id": "pce-nov-dec23",
+   "first_seen": "2026-12-19",
+   "headline": "Nov core PCE +0.2% m/m (0.25), 3.4% y/y; headline 0.1%/3.8%; Oct revised up; Q3 GDP 4.3%; durables -1.6%; new home sales 562K",
+   "status": "Resolved",
+   "rationale": "Fed path; forecasts am-1, sun-5, sun-6 true",
+   "keep_on_watchlist": false,
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm"
+  },
+  {
+   "id": "spacex-nvidia-250b",
+   "first_seen": "2026-12-23",
+   "headline": "NYT: SpaceX expects ~$250B Nvidia chip spend in 2027; rebates; Nvidia denies preferential treatment",
+   "status": "New",
+   "rationale": "AI/chips; single-outlet report relayed",
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm",
+   "keep_on_watchlist": true
+  },
+  {
+   "id": "anthropic-rebound-dec23",
+   "first_seen": "2026-12-23",
+   "headline": "Anthropic +10.9% to 152.91 on Jefferies top pick, Citi buy; 1.4% below record",
+   "status": "Materially changed",
+   "rationale": "Forecast sun-7 at risk",
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm",
+   "keep_on_watchlist": true
+  },
+  {
+   "id": "hormuz-oil",
+   "first_seen": "2026-12-22",
+   "headline": "WTI ~-3.7% to ~81.18 after no-immediate-strike remark; crude build reported; settlement unconfirmed",
+   "status": "Materially changed",
+   "rationale": "Energy/inflation",
+   "keep_on_watchlist": true,
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm"
+  },
+  {
+   "id": "chip-export-bills-house",
+   "first_seen": "2026-12-21",
+   "headline": "S.6088 still unsigned; Trump unsure (Politico); deadline ~Jan 2",
+   "status": "Continuing",
+   "rationale": "Policy; forecast pm-5",
+   "keep_on_watchlist": true,
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm"
+  },
+  {
+   "id": "hub-group-auditor",
+   "first_seen": "2026-12-23",
+   "headline": "Hub Group ~-18% after EY declines reappointment citing accounting investigation (as reported)",
+   "status": "New",
+   "rationale": "Corporate governance",
+   "last_seen": "2026-12-23",
+   "last_report": "reports/2026/12/2026-12-23-pm.html",
+   "updated": "2026-12-23-pm",
+   "keep_on_watchlist": true
+  },
+  {
    "id": "ai-models-dec21",
    "first_seen": "2026-12-23",
    "headline": "Anthropic Claude Opus/Sonnet 5.6 and OpenAI GPT-6.2 Cyber released Dec 21 (CNBC, Hacker News)",
@@ -111,17 +199,6 @@
    "updated": "2026-12-22-am"
   },
   {
-   "id": "hormuz-oil",
-   "first_seen": "2026-12-22",
-   "headline": "WTI $81.53 (-3.5%) 6:22 AM Dec 23 after Trump 'no immediate plan' on Iran; Reuters Feb Brent $93.42 early Asia vs Yahoo 88.38 unreconciled; NG -10% unexplained",
-   "status": "Materially changed",
-   "rationale": "Energy/inflation",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-23",
-   "last_report": "reports/2026/12/2026-12-23-am.html",
-   "updated": "2026-12-23-am"
-  },
-  {
    "id": "ten-year-5pct-20y-auction",
    "first_seen": "2026-12-22",
    "headline": "20Y reopening $13B 5.440% vs 5.439% WI (0.1bp tail, as reported), btc 2.80, dealers 6.3%; 10Y par 5.02% unch Dec 22, 2Y 4.85%",
@@ -149,17 +226,6 @@
    "headline": "Anthropic $140.82 pm Dec 23 (+2.2%) after $137.85 close; Opus/Sonnet 5.6 released Dec 21 (correction); Jan 5 lock-up",
    "status": "Continuing",
    "rationale": "Index-inclusion reversal; AI-infra selloff",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-23",
-   "last_report": "reports/2026/12/2026-12-23-am.html",
-   "updated": "2026-12-23-am"
-  },
-  {
-   "id": "chip-export-bills-house",
-   "first_seen": "2026-12-21",
-   "headline": "S.6088 awaits president; Trump 'We'll see', WSJ: could drive chip stocks down 'very substantially', 'large-scale trade war'; 2 AM text: shield only Blackwell+; deadline ~Jan 2; chips flat pm Dec 23",
-   "status": "Materially changed",
-   "rationale": "Lead; confirmed catalyst; sector repricing (9 of 11 sectors up)",
    "keep_on_watchlist": true,
    "last_seen": "2026-12-23",
    "last_report": "reports/2026/12/2026-12-23-am.html",
@@ -332,14 +398,14 @@
   },
   {
    "id": "starship-flight16",
-   "first_seen": "2026-12-16",
-   "headline": "Starship Flight 16 scrubbed Dec 20 (ground fuel leak, AP); LL2 Go for Dec 21 4 PM ET; stand-down to Jan 4 if not by Dec 22",
+   "headline": "Starship Flight 16 Go for Dec 20 4 PM ET; first attempt to catch both stages; windows through Dec 22",
    "status": "Developing",
-   "rationale": "Space/SPCX; ledger sat-5, am-4",
+   "rationale": "SpaceX/SPCX",
+   "first_seen": "2026-12-20",
    "keep_on_watchlist": true,
-   "last_seen": "2026-12-21",
-   "last_report": "reports/2026/12/2026-12-21-am.html",
-   "updated": "2026-12-21-am"
+   "last_seen": "2026-12-20",
+   "last_report": "reports/2026/12/2026-12-20-sun.html",
+   "updated": "2026-12-20-sun"
   },
   {
    "id": "ant-ndx-entry",
@@ -351,17 +417,6 @@
    "last_seen": "2026-12-21",
    "last_report": "reports/2026/12/2026-12-21-am.html",
    "updated": "2026-12-21-am"
-  },
-  {
-   "id": "starship-flight16",
-   "headline": "Starship Flight 16 Go for Dec 20 4 PM ET; first attempt to catch both stages; windows through Dec 22",
-   "status": "Developing",
-   "rationale": "SpaceX/SPCX",
-   "first_seen": "2026-12-20",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-20",
-   "last_report": "reports/2026/12/2026-12-20-sun.html",
-   "updated": "2026-12-20-sun"
   },
   {
    "id": "ukraine-holiday-truces",
@@ -384,17 +439,6 @@
    "last_seen": "2026-12-20",
    "last_report": "reports/2026/12/2026-12-20-sun.html",
    "updated": "2026-12-20-sun"
-  },
-  {
-   "id": "pce-nov-dec23",
-   "first_seen": "2026-12-19",
-   "headline": "Nov PCE Wed Dec 23; ledger sat-4 core >=0.3% at 30-45%",
-   "status": "New",
-   "rationale": "Fed path",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-19",
-   "last_report": "reports/2026/12/2026-12-19-sat.html",
-   "updated": "2026-12-19-sat"
   },
   {
    "id": "amazon-leo-lf04",
@@ -615,51 +659,7 @@
    "last_seen": "2026-12-18",
    "last_report": "reports/2026/12/2026-12-18-am.html",
    "updated": "2026-12-18-am"
-  },
-  {
-   "id": "boj-hike-dec18",
-   "first_seen": "2026-12-18",
-   "headline": "BoJ raises to 1.50% (7-2), highest since 1995, third hike of 2026; Ueda noncommittal; USDJPY ~161.4; Nikkei +1.2%",
-   "status": "Resolved",
-   "rationale": "Global rates; ledger 2026-12-17-am-3 came true",
-   "keep_on_watchlist": false,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-am.html",
-   "updated": "2026-12-18-am"
-  },
-  {
-   "id": "sp500-3pct-chip-rally-dec17",
-   "first_seen": "2026-12-17",
-   "headline": "S&P +1.46% to 7,301.33 Dec 18 (3rd gain, +5.9% in 3 days, +3.3% week); all sectors up; VIX 17.39",
-   "status": "Materially changed",
-   "rationale": "Lead: rebound broadens; ledger pm-1",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
-  },
-  {
-   "id": "micron-fq1-2027",
-   "first_seen": "2026-12-17",
-   "headline": "Micron -6.2% to $806.37 Dec 18 (low $764.38) on 2027-28 demand warning; SNDK -4.4%, WDC -3.9%; ledger am-2 came true",
-   "status": "Materially changed",
-   "rationale": "AI hardware; memory cycle",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
-  },
-  {
-   "id": "claims-181k-yields-dec17",
-   "first_seen": "2026-12-17",
-   "headline": "10Y 4.98% (-1bp) Dec 18 after trading near 5%; 2Y 4.81%; week +10bp/+7bp",
-   "status": "Continuing",
-   "rationale": "Rates",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
   }
  ],
- "updated": "2026-12-23-am"
+ "updated": "2026-12-23-pm"
 }
