@@ -1,25 +1,75 @@
 {
  "stories": [
   {
+   "id": "stocks-christmas-eve-dec24",
+   "first_seen": "2026-12-24",
+   "headline": "S&P +0.71% to 7,430.93 in 1 PM half day; all 11 sectors up; week +1.8%; above 50/200-DMA; chips -0.7%",
+   "status": "New",
+   "rationale": "Lead: market close, thin volume",
+   "last_seen": "2026-12-24",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm"
+  },
+  {
+   "id": "anthropic-record-close-dec24",
+   "first_seen": "2026-12-24",
+   "headline": "Anthropic closes at record $157.05 (+2.7%), intraday high $161.87",
+   "status": "New",
+   "rationale": "Watchlist megacap; forecast outcome",
+   "last_seen": "2026-12-24",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm"
+  },
+  {
+   "id": "bitcoin-rebound-dec24",
+   "first_seen": "2026-12-24",
+   "headline": "Bitcoin ~$48,461 (+3.3%); MSTR +7.3%, COIN +3.6%, GLXY +8.9%, IREN +8.6%",
+   "status": "New",
+   "rationale": "Crypto and crypto equities",
+   "last_seen": "2026-12-24",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm"
+  },
+  {
+   "id": "ten-year-504-dec24",
+   "first_seen": "2026-12-24",
+   "headline": "10Y par 5.04% Dec 24, 2Y 4.85%; 2s10s 19bp; HY OAS 3.55 Dec 23 (month low)",
+   "status": "New",
+   "rationale": "Rates and credit",
+   "last_seen": "2026-12-24",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm"
+  },
+  {
+   "id": "mp-whipsaw-dec24",
+   "first_seen": "2026-12-24",
+   "headline": "MP Materials swings 36.80 -> 41.56 (+3.7%) on 3x volume, no news found",
+   "status": "New",
+   "rationale": "Rare earths / China read-through",
+   "last_seen": "2026-12-24",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm"
+  },
+  {
    "id": "s6088-pending-dec24",
    "first_seen": "2026-12-24",
-   "headline": "S.6088 chip bill still unsigned; pocket-veto question raised; deadline ~Jan 2",
+   "headline": "S.6088 chip bill still unsigned at Christmas Eve close; deadline ~Jan 2",
    "status": "Continuing",
    "rationale": "Chips policy",
    "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-am.html",
-   "updated": "2026-12-24-am",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm",
    "keep_on_watchlist": true
   },
   {
    "id": "ukraine-christmas-truce-dec23",
    "first_seen": "2026-12-23",
-   "headline": "US-brokered Russia-Ukraine Christmas truce began Dec 23 21:01 GMT after strikes killed 20+; end Dec 25 or 26 disputed",
-   "status": "New",
+   "headline": "Ukraine Christmas truce in second day; no confirmed breakdown found",
+   "status": "Continuing",
    "rationale": "World",
    "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-am.html",
-   "updated": "2026-12-24-am",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm",
    "keep_on_watchlist": true
   },
   {
@@ -36,12 +86,12 @@
   {
    "id": "oil-iran-mines-dec24",
    "first_seen": "2026-12-24",
-   "headline": "WTI settled 81.29 (-3.05), Brent 90.65; Iran army claims 4 more tankers hit mines overnight (unverified); WTI flat 81.26",
-   "status": "Developing",
+   "headline": "WTI ~80.93 (-0.4%) Dec 24; no new confirmed shipping attack; Iranian mine claims unverified",
+   "status": "Continuing",
    "rationale": "Energy/geopolitics",
    "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-am.html",
-   "updated": "2026-12-24-am",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm",
    "keep_on_watchlist": true
   },
   {
@@ -59,11 +109,11 @@
    "id": "china-confirms-truce-dec24",
    "first_seen": "2026-12-24",
    "headline": "China MOFCOM confirms truce to Jul 10, 2027; repeats chip-bill countermeasure warning; Taiex +2.1%, ES +0.24%",
-   "status": "New",
+   "status": "Continuing",
    "rationale": "Lead; markets, trade",
    "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-am.html",
-   "updated": "2026-12-24-am",
+   "last_report": "reports/2026/12/2026-12-24-pm.html",
+   "updated": "2026-12-24-pm",
    "keep_on_watchlist": true
   },
   {
@@ -604,62 +654,7 @@
    "last_seen": "2026-12-18",
    "last_report": "reports/2026/12/2026-12-18-pm.html",
    "updated": "2026-12-18-pm"
-  },
-  {
-   "id": "ant-nasdaq100-entry",
-   "first_seen": "2026-12-18",
-   "headline": "ANT +12.8% to record $155.07 on 430M shares before Nasdaq-100 entry Mon Dec 21; JPM est. $18.7B index buying",
-   "status": "New",
-   "rationale": "Index flow; ledger pm-2",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
-  },
-  {
-   "id": "pjm-ferc-complaint",
-   "first_seen": "2026-12-18",
-   "headline": "Shapiro + 13 states and DC file FERC complaint seeking PJM governance changes (Dec 16)",
-   "status": "New",
-   "rationale": "PA; power prices",
-   "keep_on_watchlist": false,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-am.html",
-   "updated": "2026-12-18-am"
-  },
-  {
-   "id": "allegheny-sheriff-veto-pension",
-   "first_seen": "2026-12-15",
-   "headline": "Sheriff wins order vacating 1996 hospital-watch order; council special meeting on $877,825 line-item veto Dec 18 4:30 PM (result after deadline)",
-   "status": "Developing",
-   "rationale": "Local",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
-  },
-  {
-   "id": "la-sc-h-superconductor",
-   "first_seen": "2026-12-18",
-   "headline": "Nature (Dec 16 listing): La-Sc-H superconductivity onset >270 K at 187-276 GPa; unreplicated",
-   "status": "New",
-   "rationale": "Science; single source",
-   "keep_on_watchlist": false,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-am.html",
-   "updated": "2026-12-18-am"
-  },
-  {
-   "id": "farm-bill-2026",
-   "first_seen": "2026-12-14",
-   "headline": "Senate passes farm bill 88-9 Dec 18 (H.R. 11270, ~$1.4T, 5 years); to president; first since 2018",
-   "status": "Resolved",
-   "rationale": "Congress year-end; E15",
-   "keep_on_watchlist": true,
-   "last_seen": "2026-12-18",
-   "last_report": "reports/2026/12/2026-12-18-pm.html",
-   "updated": "2026-12-18-pm"
   }
  ],
- "updated": "2026-12-24-am"
+ "updated": "2026-12-24-pm"
 }
