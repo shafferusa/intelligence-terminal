@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Morning Brief — Fri, Dec 25, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-25",
+    "slot": "am",
+    "title": "Morning Brief — Fri, Dec 25, 2026",
+    "path": "reports/2026/12/2026-12-25-am.html",
+    "summary": "With U.S. markets closed for Christmas, President Trump's pledge to sign the chip-export bill set the tone for Tokyo and Shanghai, which both fell; bitcoin topped $50,000, Tokyo core inflation crossed 3%, the Ukraine truce nears its end amid mutual accusations, and Pittsburgh has snow showers and slick roads.",
+    "headlines": [
+      "Trump says he will sign the chip-export bill; no veto",
+      "Nikkei -0.6%, Shanghai -0.7% in thin Christmas trade; U.S. markets closed",
+      "Bitcoin tops $50,000; Tokyo core inflation 3.1%"
+    ],
+    "reading_minutes": 18,
+    "generated_at": "2026-12-25T06:37:23-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="am">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Morning Edition</p>
+      <h1>Trump says he will sign the chip-export bill, and Asia&rsquo;s chip-heavy markets slip</h1>
+      <p class="paper-dateline">
+        Friday, December 25, 2026 <span class="sep">&middot;</span> 18 min read
+      </p>
+      <p class="paper-standfirst">
+        With U.S. markets closed for Christmas, the president&rsquo;s pledge to sign the chip-export bill he had warned could start a trade war set the tone for the only big markets open, Tokyo and Shanghai, which both fell; bitcoin topped $50,000, Tokyo&rsquo;s inflation crossed 3%, the Ukraine truce is fraying at the edges as it nears its end, and Pittsburgh wakes to snow showers and slick roads.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Closed today.</b> U.S. stock and bond markets and CME futures are shut for Christmas, as are Europe and most of Asia. Thursday&rsquo;s closes stand: S&amp;P 500 7,430.93, 10-year Treasury 5.04%, WTI crude about $80.93. Trading resumes Sunday evening in futures and Monday in stocks.</li>
+          <li><b>The chip bill.</b> President Trump told NBC News on Thursday he will sign S. 6088, the export-control bill Congress passed without dissent: &ldquo;I&rsquo;m going to sign it. I&rsquo;m not going to do a veto,&rdquo; as reported. Earlier in the week he had warned it could cause a trade war and hurt chip stocks.</li>
+          <li><b>Asia.</b> The Nikkei fell 0.6% and the Shanghai Composite 0.7% in thin holiday trade; AP cited the chip curbs as a weight on Chinese sentiment despite the trade truce running to July.</li>
+          <li><b>Japan&rsquo;s inflation.</b> Tokyo&rsquo;s core consumer prices rose 3.1% from a year earlier in December, above 3% for the first time in 18 months but a touch under the 3.2% forecast; the Bank of Japan meets Jan. 21&ndash;22.</li>
+          <li><b>Crypto.</b> Bitcoin is about $50,200, up 4.1% in 24 hours and about 12% since Sunday evening.</li>
+          <li><b>The world.</b> Russia and Ukraine accuse each other of hundreds of violations of the Christmas truce, which both sides&rsquo; terms put ending around 4 PM Eastern today; the Kremlin says it is &ldquo;still working.&rdquo; Separately, the president said he will decide &ldquo;over the next couple of weeks&rdquo; whether military action against Cuba is needed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Trump says he will sign the chip-export bill he warned could start a trade war</h3>
+          <p class="story-deck">The pledge, made by phone to NBC News on Thursday, ends the veto question that hung over chip stocks all week, though he said many of the details are his to set.</p>
+          <div class="story-body">
+            <p>&ldquo;I think it&rsquo;s a bill that can cause lots of problems, but I&rsquo;m going to sign it,&rdquo; the president told NBC News in a phone interview on Thursday, as reported by ABC News, UPI and The Hill. &ldquo;I&rsquo;m not going to do a veto.&rdquo; He said the bill had just been delivered and that he would read it around Christmas. The Hill reported him saying that many of the specifics of how it is carried out would be left to his discretion. The bill has not yet been signed; the White House has not announced a signing.</p>
+            <p>S. 6088, the Export Controls Modernization Act of 2026, passed the Senate by unanimous consent on Dec. 20 and the House 331&ndash;0 on Dec. 21. It bundles several chip bills, tightens limits on exports of advanced AI chips and chipmaking equipment, and, according to reports, narrows the president&rsquo;s ability to loosen those restrictions in trade talks with Beijing. On Tuesday the president had said only &ldquo;we&rsquo;ll see,&rdquo; and he told The Wall Street Journal the bill could drive chip stocks down &ldquo;very substantially.&rdquo; Bloomberg read those remarks as leaning toward a veto. He has ten days, Sundays excepted, from presentment; reports put the deadline at about Jan. 1&ndash;2.</p>
+            <p>China has said it will &ldquo;resolutely take countermeasures&rdquo; against the bill, and its commerce ministry tied that warning to the legislation rather than to the trade truce it confirmed on Thursday, which runs to July 10. No countermeasure has been named.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Chip stocks rallied midweek partly on hopes of a veto, then slipped on Thursday; the broad market finished the week above its moving averages while semiconductors stayed 6% below theirs. A signing settles the legal question but moves the risk to two places: how the administration writes the rules, and what Beijing does in response (analysis).
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              A signing date; any Chinese commerce ministry statement naming countermeasures; and Monday&rsquo;s reopening, the first full session in which U.S. chip stocks can trade the news.
+            </div>
+          </div>
+          <p class="story-sourceline">ABC News, UPI, The Hill, Yahoo Finance, The Washington Sun (NBC interview, as reported; we read search summaries, not the articles) &middot; ABC/AP, Politico, Bloomberg, Tech Times (earlier remarks and deadline, as reported) &middot; AP (China&rsquo;s market reaction).</p>
+        </article>
+
+        <article class="story">
+          <h3>Tokyo and Shanghai fall in thin Christmas trade</h3>
+          <p class="story-deck">The only large markets open today both slipped after Wall Street&rsquo;s second weekly gain.</p>
+          <div class="story-body">
+            <p>The Nikkei 225 closed at 60,245.04, down 370.35 points or 0.61%, and the Shanghai Composite at 3,557.74, down 0.72% (Yahoo Finance; a Chinese closing review gives the same figure). One report put the Shenzhen index down about 1.5%. Hong Kong, South Korea, Australia, India and Europe were closed. AP said the chip curbs weighed on Chinese shares despite the truce extension, and Reuters reported earlier this week that Chinese stocks were near an 18-month low, with AI supply-chain names having erased the market&rsquo;s gains for the year. One trade outlet reported that Tokyo chip names fell; we have not confirmed which.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              It is the first market verdict on the signing pledge, though a thin one: with most of the world shut, the volume to read it properly arrives Monday (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">Yahoo Finance (index closes, <em>EOD official</em> Dec 25) &middot; AP via U.S. News and local stations &middot; Longbridge (Shanghai closing review) &middot; MLQ.ai (Shenzhen, single source) &middot; Reuters via The Star (Dec 24).</p>
+        </article>
+
+        <article class="story">
+          <h3>Tokyo&rsquo;s core inflation tops 3% for the first time in 18 months</h3>
+          <p class="story-deck">The December figure, 3.1%, came in a little below forecasts; the measure that strips out energy rose to 2.6%.</p>
+          <div class="story-body">
+            <p>Consumer prices in Tokyo excluding fresh food rose 3.1% from a year earlier in December, up from 2.9% in November but below the 3.2% economists expected, according to Jiji Press, Trading Economics and other outlets citing the Statistics Bureau; some outlets give November as 2.8%. Electricity rose 11.6% and city gas 18.5% on the year, and a low base helped: the same measure was 2.3% a year ago. Excluding both fresh food and energy, prices rose 2.6%, from 2.5%. Headline Tokyo inflation was also 3.1%.</p>
+            <p>The Bank of Japan raised its policy rate to 1.50% on Dec. 18, its third increase of 2026, and meets next on Jan. 21&ndash;22. The yen was 161.80 per dollar this morning, little changed and near its weakest of the year.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Tokyo&rsquo;s figure leads Japan&rsquo;s national data by about three weeks. A rate path that keeps rising in Japan is one of the forces that has pulled global long-term yields higher this year, including the U.S. 10-year above 5% (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">Jiji Press, Trading Economics, BusinessToday (Malaysia), FX Broker Trust (figures, as reported from the Statistics Bureau of Japan) &middot; Yahoo Finance (yen, <em>Delayed</em>).</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin climbs above $50,000</h3>
+          <p class="story-deck">The rebound that began Monday added another 4% overnight, the only market trading at full tilt today.</p>
+          <div class="story-body">
+            <p>Bitcoin was $50,209 on CoinGecko at about 6:30 AM, up 4.1% in 24 hours; ether was $1,605 (+2.7%), solana $62.28 (+3.1%). Crypto&rsquo;s total market value was $1.85 trillion, with bitcoin 54.6% of it. On Yahoo&rsquo;s daily series, bitcoin has risen about 11.6% from $44,984 on Sunday evening, and it is still down by nearly half for 2026, as reported. We found no single news event behind the move (<em>market narrative</em>: reports have pointed to the better mood since the U.S.&ndash;China truce extension).</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Bitcoin-linked stocks, Strategy and Coinbase among them, rose sharply on Thursday; they trade again Monday. A holiday rally on thin volume has reversed quickly before this autumn (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">CoinGecko (<em>Live (CoinGecko aggregate)</em>) &middot; Yahoo Finance (daily series) &middot; this paper&rsquo;s Thursday reporting.</p>
+        </article>
+
+        <article class="story">
+          <h3>Trump says a decision on military action against Cuba will come within weeks</h3>
+          <p class="story-deck">In the same NBC call, he said Secretary of State Marco Rubio &ldquo;has been speaking to Cuba a lot.&rdquo;</p>
+          <div class="story-body">
+            <p>The president said he would decide &ldquo;over the next couple of weeks&rdquo; whether U.S. military action against Cuba is necessary, according to NBC as relayed by Reuters, Newsmax and others, and called the island &ldquo;very weakened.&rdquo; &ldquo;We don&rsquo;t want them to have military, where there&rsquo;s any threat, even a small threat to the United States,&rdquo; he said, adding that Cuba was &ldquo;a little bit early on the schedule&rdquo; given the conflict with Iran. Rubio has declined to say whether the administration is negotiating or preparing for military action; The Wall Street Journal reported that he has warned privately that an intervention without a clear objective could leave U.S. forces there for years. Cuban President Miguel D&iacute;az-Canel has warned of &ldquo;hell on Earth&rdquo; if the island is attacked. No decision authorizing military action has been announced.</p>
+          </div>
+          <p class="story-sourceline">NBC via Reuters (Bangkok Post, Korea Times), Newsmax, Tempo (remarks, as reported) &middot; The Wall Street Journal via Euronews (Rubio, as reported).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-overnight">
+      <h2 id="s-overnight">Overnight &amp; Since the Close</h2>
+      <div class="story-body">
+        <p><b>Since Thursday&rsquo;s close.</b> U.S. stocks ended the 1 PM half day higher: S&amp;P 500 7,430.93 (+0.71%), Dow 50,539.15 (+0.86%), Nasdaq Composite 25,187.15 (+0.63%). The signing pledge came afterward, so U.S. markets have not traded it. CME futures closed early Thursday and stay shut until Sunday evening; their last prices, S&amp;P futures 7,494.25 and Nasdaq-100 futures 28,272.50, are Thursday&rsquo;s, not overnight moves.</p>
+        <p><b>Asia.</b> Japan and mainland China traded and fell (Top Stories). Taiwan&rsquo;s market showed no session today on our feed.</p>
+        <p><b>Currencies.</b> The euro was $1.0716, up from about $1.068 on Wednesday, and the dollar bought 161.80 yen (Yahoo Finance, <em>Delayed</em>, about 3 AM). The ECB published no reference rates today; Thursday&rsquo;s stand.</p>
+        <p><b>Crypto.</b> Bitcoin above $50,000 (Top Stories).</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-closed">
+      <h2 id="s-closed">Markets Closed &mdash; Christmas Day</h2>
+      <div class="story-body">
+        <p>The New York Stock Exchange, Nasdaq and the U.S. bond market are closed today, and CME Globex futures do not trade; none of the U.S. figures in this edition are new. Stock-index futures reopen at 6 PM Eastern on Sunday, and regular trading resumes Monday, Dec. 28. Sunday night&rsquo;s futures are not a guaranteed guide to Monday&rsquo;s open.</p>
+        <p><b>What the tape was pricing at Thursday&rsquo;s close.</b> A calm holiday: the VIX at 14.82 with its term structure in steep contango (9-day 11.71, 3-month 18.71), so little protection was being bought for the long weekend; the high-yield spread at 3.55 percentage points on Wednesday, the month&rsquo;s tightest; the 10-year Treasury at 5.04%, with the real yield at 2.87%; the dollar index at 106.06, near its 52-week high; WTI near $81 after Wednesday&rsquo;s 3.6% fall; gold futures at $3,646.70, still far below this year&rsquo;s record. Positioning data were not published for the holiday.</p>
+        <p><b>The most fragile assumption.</b> That the chip bill is a known quantity. Thursday&rsquo;s session priced a veto as possible; the pledge to sign arrived after the close, and China has promised countermeasures it has not named. What would invalidate the calm: a Chinese announcement targeting rare earths or U.S. chip firms, rules from the administration broader than expected, or semiconductors failing to hold Thursday&rsquo;s levels on Monday while the rest of the market rises.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><b>No U.S. data today.</b> The week&rsquo;s numbers stand: November core PCE prices up 0.25% on the month and 3.41% on the year, the 12-month rate still rising; jobless claims at 181,000, with the four-week average the lowest since 1969, as reported. Inflation is high in level and edging higher in direction, while the labor market shows no slack opening up.</p>
+        <p><b>The Fed.</b> The target range is 4.00&ndash;4.25%; the next decision is Jan. 27. As of Dec. 20, markets priced about an 83% chance of a quarter-point increase, as reported; we found no newer reading. The Fed&rsquo;s press feed has nothing since Monday&rsquo;s announcement holding the largest banks&rsquo; capital surcharge at 2026 levels through 2027.</p>
+        <p><b>Treasury.</b> Monday brings $69 billion of 2-year and $70 billion of 5-year notes alongside $95 billion of 13-week and $82 billion of 26-week bills; Tuesday $44 billion of 7-year notes. All settle Dec. 31, along with $90 billion of 6-week bills. SOFR was 4.19% on Wednesday.</p>
+        <p><b>Global central banks.</b> Japan&rsquo;s inflation is above 3% and its central bank at 1.50% (Top Stories). The ECB&rsquo;s reference rate for the euro was $1.0695 on Thursday.</p>
+      </div>
+      <p class="story-sourceline">FRED (SOFR, BAMLH0A0HYM2; <em>EOD official</em>) &middot; BEA and Labor Department figures as reported in this week&rsquo;s editions &middot; TreasuryDirect &middot; Federal Reserve press feed &middot; ECB via Frankfurter.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><b>Read-through from the chip bill.</b> The companies most exposed to tighter export rules on advanced AI chips and chipmaking tools include Nvidia, AMD, Micron, Broadcom and the equipment makers; exposure is not direction, and the rules&rsquo; final shape is still to be written. Nvidia closed Thursday at $141.83, 28% below its 200-day average, and the semiconductor fund SMH 15% below its 200-day. Rare-earth producers MP Materials and USA Rare Earth are the names most tied to a possible Chinese response.</p>
+        <p><b>No earnings.</b> No large company reports before the new year. We could not check new SEC filings; this paper&rsquo;s access to SEC systems is paused.</p>
+        <p><b>Anthropic and SpaceX.</b> No company news. Anthropic (ANT) closed Thursday at a record $157.05; a lock-up release is reported for Jan. 5. SpaceX (SPCX) closed at $155.15.</p>
+      </div>
+      <p class="story-sourceline">Yahoo Finance (<em>Previous close</em>, Dec 24) &middot; Finnhub (calendar) &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-cal">
+      <h2 id="s-cal">Today&rsquo;s Calendar</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Christmas Day through Monday. All times ET. Auctions from TreasuryDirect; launches from Launch Library 2.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>All day</td><td class="txt">U.S. stocks, bonds and CME futures closed for Christmas</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>~16:00</td><td class="txt">Russia&ndash;Ukraine Christmas truce ends (both sides&rsquo; stated terms)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Fri&ndash;Jan 2</td><td class="txt">President&rsquo;s window to sign S. 6088, the chip-export bill</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sat 6:40</td><td class="txt">Long March 4B launch, Jiuquan</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sat 14:18</td><td class="txt">Falcon 9, Starlink 15-21, Vandenberg</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 7:15</td><td class="txt">Electron, BlackSky Gen-3 7, New Zealand</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 18:00</td><td class="txt">CME stock-index futures reopen</td><td>&mdash;</td><td>ES 7,494.25</td></tr>
+            <tr><td>Mon 11:30&ndash;13:00</td><td class="txt"><strong>2-year ($69B) and 5-year ($70B) note auctions; 13- and 26-week bills</strong></td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the most consequential event. Auction times are Treasury&rsquo;s usual schedule; the 2-year has usually priced at 11:30 and the 5-year at 13:00.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>The chip bill becomes law.</strong> We now put the chance that S. 6088 is signed into law by Jan. 2 at 80&ndash;92%, up from 30&ndash;45%. Basis: the president&rsquo;s on-the-record pledge, reported by several outlets, and a veto-proof unanimous Congress; against, he has changed position on this bill twice in a week, and a pocket veto has been floated as a possibility if he does not act.</p>
+        <p><strong>Chips lag on Monday.</strong> We put the chance that Nvidia closes Monday below Thursday&rsquo;s $141.83 at 50&ndash;62%. Basis: the pledge came after the close and Asian markets fell on the curbs; against, the bill was widely expected to become law eventually, and the stock is already 28% below its 200-day average.</p>
+        <p><strong>Bitcoin holds the move.</strong> We put the chance that bitcoin is above $48,000 on CoinGecko at 4 PM Monday at 60&ndash;72%. Basis: $50,209 now, up about 12% this week; against, weekend trade is thin and crypto has moved several percent a day this month.</p>
+        <p><strong>Calls still open.</strong> S&amp;P 500 above 7,430.93 on Monday, 48&ndash;58%; the 10-year at or above 5.00% on Monday, 72&ndash;85%; Anthropic above $155.07 on Monday, 55&ndash;68%; bitcoin above $45,000 at 4 PM Monday, 70&ndash;82%.</p>
+        <p><strong>The bigger risks.</strong> A named Chinese countermeasure on chips or rare earths; a U.S. move on Cuba; a confirmed attack on a laden tanker in the Gulf; the Ukraine truce ending in a large strike.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><b>The president&rsquo;s holiday.</b> Mr. Trump is at Mar-a-Lago, where reports say he plans to stay into January; his public schedule for today lists no events. On Christmas Eve he and the first lady took NORAD Santa-tracker calls from children and spoke with service members, and he gave the NBC interview covering the chip bill and Cuba (Top Stories).</p>
+        <p><b>Congress.</b> Out until the new Congress convenes on Jan. 3. The farm bill and the order on food-stamp error repayment, signed this week, move to the Agriculture Department to carry out.</p>
+      </div>
+      <p class="story-sourceline">Yahoo News, News USA Today (holiday, as reported) &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><b>Ukraine.</b> The first of three U.S.-brokered 48-hour truces has largely held against long-range strikes, but each side accuses the other of breaking it. Ukraine&rsquo;s military logged more than 100 Russian violations, mostly artillery fire; Russia&rsquo;s defense ministry alleged 346 by Ukraine, including drone strikes. Kremlin spokesman Dmitry Peskov said on Friday the truce was &ldquo;still working,&rdquo; and President Putin called the violations minor. President Zelenskyy said Russia had held off long-range strikes. AP could not verify either side&rsquo;s claims. Both sides&rsquo; terms put the end at about 4 PM Eastern today; the next pause runs over the New Year.</p>
+        <p><b>The Gulf.</b> We found no new confirmed attack on shipping since Wednesday. Iran&rsquo;s claim of four tankers hitting mines near Hormuz, reported Thursday, remains unconfirmed; the U.S. blockade of Iranian ports stands.</p>
+        <p><b>China.</b> Beijing&rsquo;s warning of countermeasures over the chip bill stands, with no specific step announced (Top Stories).</p>
+      </div>
+      <p class="story-sourceline">AP via NPR, CBS News and Yahoo; Al Jazeera; Reuters via Euronews (truce) &middot; this paper&rsquo;s earlier reporting (Gulf, China).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><b>Export controls.</b> A signed S. 6088 would put chip-export limits that have mostly lived in Commerce Department rules into statute, and, as reported, constrain a president&rsquo;s ability to trade them away. For AI developers, the near-term effect is on where advanced chips can be sold and rented, not on U.S. supply; the bill grew out of a chip-smuggling scandal involving Nvidia hardware and the firm Megaspeed, as reported. The market read-through is in Business &amp; Earnings.</p>
+      </div>
+      <p class="story-sourceline">The Hill, ABC News (bill background, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><b>This weekend.</b> China&rsquo;s Long March 4B launches an undisclosed payload from Jiuquan early Saturday, and SpaceX&rsquo;s Falcon 9 carries Starlink 15-21 from Vandenberg Saturday afternoon. A Smart Dragon 3 launch from China&rsquo;s Haiyang sea spaceport, reportedly with Geely constellation satellites, is listed for Saturday evening. Rocket Lab&rsquo;s Electron launches BlackSky&rsquo;s seventh Gen-3 imaging satellite from New Zealand on Sunday at 7:15 AM. Europe&rsquo;s Vega-C carries Italy&rsquo;s IRIDE 1 early Monday, and the Space Force&rsquo;s USSF-494 flies on Falcon 9 Tuesday evening.</p>
+      </div>
+      <p class="story-sourceline">Launch Library 2 (fetched this morning).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <div class="weather">
+        <div class="weather-now">
+          <p class="weather-place">Bridgeville &middot; South Hills</p>
+          <p class="weather-temp">32&deg;<small>today&rsquo;s high</small></p>
+          <p class="weather-desc">Chance of snow showers before 1 PM, mostly cloudy; southwest wind 16&ndash;24 mph, gusts to 36</p>
+        </div>
+        <div class="weather-days">
+          <div class="weather-day">
+            <b>Christmas Day</b>
+            <span class="hi">32&deg;</span>
+            <span class="sky">Snow showers, little accumulation</span>
+          </div>
+          <div class="weather-day">
+            <b>Tonight</b>
+            <span class="hi">&mdash;</span> <span class="lo">29&deg;</span>
+            <span class="sky">Mostly clear</span>
+          </div>
+          <div class="weather-day">
+            <b>Saturday</b>
+            <span class="hi">45&deg;</span>
+            <span class="sky">Partly sunny</span>
+          </div>
+        </div>
+        <p class="weather-alert"><b>Special Weather Statement</b> &middot; until 1 PM: scattered snow showers with quick drops in visibility, up to an inch in spots and gusts to 30&ndash;40 mph; slick spots likely on roads below freezing. Allow extra time if driving to family.</p>
+      </div>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Holiday, markets closed</span> <b>For risk (as of Thursday&rsquo;s close):</b> S&amp;P 500 above its 50- and 200-day averages; two winning weeks; VIX 14.82 in steep contango; high-yield spread 3.55, the month&rsquo;s tightest; bitcoin above $50,000 this morning. <b>Against:</b> a chip-export bill the president now says he will sign, with Chinese countermeasures promised; Nikkei and Shanghai lower today; semiconductors 6% below their 50-day; core PCE 3.4% and rising; 10-year 5.04%, real 2.87%; a January Fed increase about 83% priced as of Dec. 20. Confidence: low. Change since Thursday evening: slightly worse for chips, unchanged overall.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S.: Yahoo Finance, <em>Previous close</em> (Dec 24, 1 PM early close). Asia: Yahoo Finance, <em>EOD official</em> Dec 25. Futures: Yahoo Finance, last trade Dec 24 (<em>Previous close</em>; CME closed Dec 25).</caption>
+<thead><tr><th class="txt">Index / contract</th><th>Level</th><th>Change %</th><th>As of</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,430.93</td><td class="up">+0.71</td><td>Dec 24</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>25,187.15</td><td class="up">+0.63</td><td>Dec 24</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>50,539.15</td><td class="up">+0.86</td><td>Dec 24</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,701.40</td><td class="up">+0.47</td><td>Dec 24</td></tr>
+<tr><td class="txt">S&amp;P 500 futures (Mar)</td><td>7,494.25</td><td class="up">+0.71</td><td>Dec 24, 13:14</td></tr>
+<tr><td class="txt">Nasdaq-100 futures (Mar)</td><td>28,272.50</td><td class="up">+0.46</td><td>Dec 24, 13:14</td></tr>
+<tr><td class="txt">Nikkei 225</td><td>60,245.04</td><td class="down">&minus;0.61</td><td>Dec 25</td></tr>
+<tr><td class="txt">Shanghai Composite</td><td>3,557.74</td><td class="down">&minus;0.72</td><td>Dec 25</td></tr>
+<tr><td class="txt">Taiex</td><td>38,040.02</td><td class="flat">&mdash;</td><td>Dec 24 (no Dec 25 session on our feed)</td></tr>
+</tbody></table></div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>No new session. Wednesday (Massive, <em>EOD official</em> Dec 23): 3,530 advancers, 1,777 decliners; 32.5% of stocks above their 50-session trend; the 200-session share is <em>Estimated &mdash; EMA proxy, accumulating history (106/200 sessions)</em>. Thursday&rsquo;s whole-market file is not yet in; it will be folded in on Monday. Thursday&rsquo;s proxy: all eleven sector funds rose; RSP +0.83% against SPY +0.79%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+          <p>U.S. Treasury par curve (<em>Previous close</em>, Dec 24): 3-month 4.46%, 2-year 4.85%, 5-year 4.86%, 10-year 5.04%, 20-year 5.46%, 30-year 5.43%; 2s10s +19bp, 3m10y +58bp, 5s30s +57bp. Real 10-year 2.87%; breakeven about 2.17%. SOFR 4.19% (FRED, <em>EOD official</em> Dec 23). The cash market is closed today.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 23): 3.55 percentage points, from 3.58 (Dec 22) and 3.91 (Dec 15). The Dec 24 reading has not yet posted.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance (<em>Previous close</em>, Dec 24): VIX 14.82, VIX9D 11.71, VIX3M 18.71; contango (VIX9D/VIX 0.79, VIX/VIX3M 0.79). The MOVE index has no allowlisted free source and is not available. Put/call ratios and dealer gamma are not tracked. FINRA short-sale volume: no session today; Thursday&rsquo;s file will be read Monday.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Yahoo Finance (<em>Delayed</em>, about 3 AM ET Dec 25): EUR/USD 1.0716, USD/JPY 161.80. ECB reference rates via Frankfurter (<em>EOD official</em>, ECB reference Dec 24; no fix Dec 25; per U.S. dollar): EUR 0.93502, GBP 0.78278, JPY 161.95, CNY 6.6791, CHF 0.8648, CAD 1.4364, AUD 1.5345, MXN 19.936, BRL 5.6492, INR 92.89. Dollar index 106.06 at Thursday&rsquo;s close (Yahoo, <em>Previous close</em>).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Futures, last trade Thursday (Yahoo Finance, <em>Previous close</em>, about 1:44 PM ET Dec 24; CME closed Dec 25): WTI $80.93, gold $3,646.70, silver $42.75, copper $5.51. No official Dec 24 WTI settlement found.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 6:30 AM ET Dec 25; 24-hour change): bitcoin $50,209 (+4.08%), ether $1,604.84 (+2.74%), solana $62.28 (+3.13%), cardano $0.1324 (+1.36%). Total market value $1.848 trillion (+0.18%); bitcoin dominance 54.6%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect, announced, all issuing Dec 31: 2-year $69B and 5-year $70B (Mon), 7-year $44B (Tue); 13-week $95B, 26-week $82B and 6-week $90B bills. Next: 4-, 8- and 17-week bills issuing Jan 5, sizes to come.</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> The U.S. Treasury par and real yield curves; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve press feed; Yahoo Finance (index closes, futures, currencies, commodities, VIX); CoinGecko; ECB reference rates via Frankfurter; the National Weather Service; Launch Library 2; reporting from AP, Reuters, ABC News, UPI, The Hill, NBC News as relayed, Jiji Press and others named in the source lines. News research relied on search-result summaries rather than full articles.</p>
+      <p><strong>Corrections.</strong> Thursday&rsquo;s Closing Brief said the president had said only &ldquo;we&rsquo;ll see&rdquo; about the chip-export bill. On Thursday he told NBC News he would sign it; our search before publication did not find that report.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-24-pm.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
