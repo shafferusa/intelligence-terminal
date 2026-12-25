@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Closing Brief — Fri, Dec 25, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-25",
+    "slot": "pm",
+    "title": "Closing Brief — Fri, Dec 25, 2026",
+    "path": "reports/2026/12/2026-12-25-pm.html",
+    "summary": "With U.S. markets closed for Christmas, China's commerce ministry said it will 'assuredly' retaliate if the chip-export bill the president has promised to sign becomes law; the first Ukraine truce ended with no extension agreed, bitcoin slipped back under $50,000, and Monday's reopening must absorb it all.",
+    "headlines": [
+      "China vows countermeasures if the chip-export bill becomes law; still unsigned",
+      "Ukraine's Christmas truce ends with no extension agreed",
+      "U.S. markets closed; bitcoin about $49,600, up 10% on the week"
+    ],
+    "reading_minutes": 20,
+    "generated_at": "2026-12-25T16:37:19-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="pm">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Closing Edition</p>
+      <h1>China vows &ldquo;resolute countermeasures&rdquo; if the chip-export bill becomes law</h1>
+      <p class="paper-dateline">
+        Friday, December 25, 2026 <span class="sep">&middot;</span> 20 min read
+      </p>
+      <p class="paper-standfirst">
+        On a Christmas Day with U.S. markets shut, Beijing hardened its warning over the chip-export bill the president has promised to sign, the first Ukraine truce ran out with no extension agreed, bitcoin gave back part of its overnight jump, and Monday&rsquo;s reopening now carries the whole week&rsquo;s news at once.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Closed all day.</b> No U.S. stock, bond or CME futures trading today; the Board below shows Thursday&rsquo;s 1 PM early-close levels (S&amp;P 500 7,430.93, 10-year Treasury 5.04%). Futures reopen Sunday at 6 PM; stocks Monday.</li>
+          <li><b>China&rsquo;s warning.</b> China&rsquo;s commerce ministry said on Friday it will &ldquo;assuredly take resolute countermeasures&rdquo; if S. 6088 is enacted, and warned of shocks to global supply chains, as reported. No specific step has been named; Reuters has reported Beijing is weighing new rare-earth export limits.</li>
+          <li><b>The bill.</b> Still unsigned as of this evening, as far as we could find. The president told NBC on Thursday he will sign it; the deadline is about Jan. 1&ndash;2.</li>
+          <li><b>Crypto.</b> Bitcoin was about $49,640 at 4:30 PM, below this morning&rsquo;s $50,200 but up 2.4% on the day and about 10% since Sunday.</li>
+          <li><b>Ukraine.</b> The first of three U.S.-brokered 48-hour truces reached its scheduled end this afternoon. The Kremlin said no extension had been discussed; President Zelenskyy and European leaders had asked for one.</li>
+          <li><b>Monday.</b> The first full session since the signing pledge and Beijing&rsquo;s warning, plus $139 billion of 2- and 5-year note auctions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-board">
+      <h2 id="s-board">The Board</h2>
+      <div class="board">
+        <div class="board-head">
+          <h3>Watchlist &mdash; last official closes</h3>
+          <span class="board-asof">1:00 PM ET early close &middot; Thu, Dec 24, 2026 &middot; markets closed Fri</span>
+        </div>
+        <div class="board-scroll">
+          <table class="board-table">
+            <caption class="visually-hidden">Watchlist last official closing levels, changes and 52-week position, Thursday Dec 24, 2026. U.S. markets were closed for Christmas on Dec 25.</caption>
+            <thead>
+              <tr><th class="sym">Symbol</th><th>Price</th><th>Chg</th><th>%Chg</th><th>52-week range</th><th>Volume</th><th>Avg vol</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th colspan="7">Indexes</th></tr>
+              <tr><td class="sym">SPX<small>S&amp;P 500</small></td><td>7,430.93</td><td class="up">+52.49</td><td class="up">+0.71%</td><td class="range-cell"><span class="range-nums">6,316.91 &ndash; 7,844.52</span><span class="range-bar" style="--pos:73"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">COMP<small>Nasdaq Composite</small></td><td>25,187.15</td><td class="up">+158.19</td><td class="up">+0.63%</td><td class="range-cell"><span class="range-nums">20,690.25 &ndash; 27,722.75</span><span class="range-bar" style="--pos:64"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">DJIA<small>Dow Jones Industrial Average</small></td><td>50,539.15</td><td class="up">+432.69</td><td class="up">+0.86%</td><td class="range-cell"><span class="range-nums">45,057.28 &ndash; 54,744.33</span><span class="range-bar" style="--pos:57"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="group"><th colspan="7">Sectors</th></tr>
+              <tr><td class="sym">XLK<small>Technology Select Sector SPDR</small></td><td>167.56</td><td class="up">+0.75</td><td class="up">+0.45%</td><td class="range-cell"><span class="range-nums">126.68 &ndash; 203.25</span><span class="range-bar" style="--pos:53"><i></i></span></td><td>3.6M</td><td>12M</td></tr>
+              <tr><td class="sym">XLC<small>Communication Services Select Sector SPDR</small></td><td>118.03</td><td class="up">+1.41</td><td class="up">+1.21%</td><td class="range-cell"><span class="range-nums">99.33 &ndash; 120.41</span><span class="range-bar" style="--pos:89"><i></i></span></td><td>3.1M</td><td>7.1M</td></tr>
+              <tr><td class="sym">XLY<small>Consumer Discretionary Select Sector SPDR</small></td><td>119.01</td><td class="up">+0.62</td><td class="up">+0.52%</td><td class="range-cell"><span class="range-nums">105.19 &ndash; 125.01</span><span class="range-bar" style="--pos:70"><i></i></span></td><td>2.8M</td><td>8.1M</td></tr>
+              <tr><td class="sym">XLP<small>Consumer Staples Select Sector SPDR</small></td><td>89.01</td><td class="up">+0.64</td><td class="up">+0.72%</td><td class="range-cell"><span class="range-nums">76.51 &ndash; 93.75</span><span class="range-bar" style="--pos:73"><i></i></span></td><td>4.3M</td><td>17M</td></tr>
+              <tr><td class="sym">XLF<small>Financial Select Sector SPDR</small></td><td>56.10</td><td class="up">+0.58</td><td class="up">+1.04%</td><td class="range-cell"><span class="range-nums">47.67 &ndash; 60.04</span><span class="range-bar" style="--pos:68"><i></i></span></td><td>12M</td><td>39M</td></tr>
+              <tr><td class="sym">XLV<small>Health Care Select Sector SPDR</small></td><td>181.48</td><td class="up">+1.72</td><td class="up">+0.96%</td><td class="range-cell"><span class="range-nums">141.97 &ndash; 192.32</span><span class="range-bar" style="--pos:78"><i></i></span></td><td>3.4M</td><td>11M</td></tr>
+              <tr><td class="sym">XLI<small>Industrial Select Sector SPDR</small></td><td>169.66</td><td class="up">+1.09</td><td class="up">+0.65%</td><td class="range-cell"><span class="range-nums">154.98 &ndash; 188.19</span><span class="range-bar" style="--pos:44"><i></i></span></td><td>2.7M</td><td>8.5M</td></tr>
+              <tr><td class="sym">XLE<small>Energy Select Sector SPDR</small></td><td>62.08</td><td class="up">+0.54</td><td class="up">+0.88%</td><td class="range-cell"><span class="range-nums">43.99 &ndash; 70.15</span><span class="range-bar" style="--pos:69"><i></i></span></td><td>10M</td><td>33M</td></tr>
+              <tr><td class="sym">XLB<small>Materials Select Sector SPDR</small></td><td>49.73</td><td class="up">+0.42</td><td class="up">+0.85%</td><td class="range-cell"><span class="range-nums">45.27 &ndash; 54.63</span><span class="range-bar" style="--pos:48"><i></i></span></td><td>4M</td><td>12M</td></tr>
+              <tr><td class="sym">XLU<small>Utilities Select Sector SPDR</small></td><td>43.69</td><td class="up">+0.34</td><td class="up">+0.78%</td><td class="range-cell"><span class="range-nums">39.03 &ndash; 47.80</span><span class="range-bar" style="--pos:53"><i></i></span></td><td>6.4M</td><td>27M</td></tr>
+              <tr><td class="sym">XLRE<small>Real Estate Select Sector SPDR</small></td><td>45.17</td><td class="up">+0.53</td><td class="up">+1.19%</td><td class="range-cell"><span class="range-nums">39.90 &ndash; 46.45</span><span class="range-bar" style="--pos:80"><i></i></span></td><td>3M</td><td>7.7M</td></tr>
+              <tr class="group"><th colspan="7">Treasury yields</th></tr>
+              <tr><td class="sym">US2Y<small>U.S. 2-year Treasury note</small></td><td>4.85%</td><td class="down">&minus;1bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">US10Y<small>U.S. 10-year Treasury note</small></td><td>5.04%</td><td class="up">+1bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="group"><th colspan="7">Gold, oil, dollar, VIX &amp; bitcoin</th></tr>
+              <tr><td class="sym">GLD<small>SPDR Gold Shares</small></td><td>332.44</td><td class="up">+1.13</td><td class="up">+0.34%</td><td class="range-cell"><span class="range-nums">313.96 &ndash; 509.70</span><span class="range-bar" style="--pos:9"><i></i></span></td><td>2.9M</td><td>9.3M</td></tr>
+              <tr><td class="sym">USO<small>United States Oil Fund</small></td><td>136.02</td><td class="down">&minus;1.45</td><td class="down">&minus;1.05%</td><td class="range-cell"><span class="range-nums">67.35 &ndash; 171.82</span><span class="range-bar" style="--pos:66"><i></i></span></td><td>1.4M</td><td>4.1M</td></tr>
+              <tr><td class="sym">DXY<small>U.S. Dollar Index</small></td><td>106.06</td><td class="down">&minus;0.31</td><td class="down">&minus;0.29%</td><td class="range-cell"><span class="range-nums">95.55 &ndash; 106.65</span><span class="range-bar" style="--pos:95"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">VIX<small>Cboe Volatility Index</small></td><td>14.82</td><td class="down">&minus;0.86</td><td class="down">&minus;5.48%</td><td class="range-cell"><span class="range-nums">13.52 &ndash; 40.03</span><span class="range-bar" style="--pos:5"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">BTC<small>Grayscale Bitcoin Mini Trust ETF</small></td><td>21.92</td><td class="up">+1.08</td><td class="up">+5.18%</td><td class="range-cell"><span class="range-nums">18.77 &ndash; 43.36</span><span class="range-bar" style="--pos:13"><i></i></span></td><td>2.8M</td><td>2.5M</td></tr>
+              <tr class="group"><th colspan="7">Biggest gainers</th></tr>
+              <tr><td class="sym" colspan="7">No session today &mdash; markets closed for Christmas</td></tr>
+              <tr class="group"><th colspan="7">Biggest losers</th></tr>
+              <tr><td class="sym" colspan="7">No session today &mdash; markets closed for Christmas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="small muted">U.S. markets were closed for Christmas, so these are Thursday&rsquo;s official closes from the 1 PM early session, not new prices (Yahoo Finance; changes against Wednesday). The 2- and 10-year yields are Treasury&rsquo;s par curve for Dec 24. There were no market-wide movers today; Thursday&rsquo;s are in that evening&rsquo;s edition. The board updates after Monday&rsquo;s close.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>China says it will &ldquo;assuredly&rdquo; retaliate if the chip-export bill becomes law</h3>
+          <p class="story-deck">Friday&rsquo;s statement came a day after the president promised to sign; it still names no specific measure, and the bill was unsigned as of this evening.</p>
+          <div class="story-body">
+            <p>China&rsquo;s commerce ministry said on Friday that it will &ldquo;assuredly take resolute countermeasures&rdquo; if the U.S. Export Controls Modernization Act of 2026 is enacted, and that the bill would seriously jeopardize the international economic and trade order, according to UPI, Al Jazeera and Business Standard, which carried a Reuters report quoting a warning of &ldquo;enormous shocks and chaos&rdquo; in global supply chains. Beijing&rsquo;s foreign ministry accused Washington of &ldquo;weaponising&rdquo; trade. One report says Friday&rsquo;s wording dropped the conditional framing of earlier statements, which had asked Washington to halt the bill before any response; we could not compare the original Chinese texts.</p>
+            <p>No countermeasure has been named. Reuters reported earlier this week that Beijing was weighing sweeping new rare-earth export restrictions, up to an outright ban, if the bill became law, and China&rsquo;s semiconductor industry association has urged targeted sanctions on foreign firms that back the curbs. Those are options under discussion, as reported, not decisions.</p>
+            <p>S. 6088 passed the Senate by unanimous consent on Dec. 20 and the House 331&ndash;0 on Dec. 21. It keeps Nvidia&rsquo;s Blackwell-class chips out of China for at least 18 months, requires 15 days&rsquo; notice to Congress before certain advanced-chip export licenses, requires location-tracking mechanisms on exported data-center chips within a year, and presses U.S. allies to match limits on chipmaking-equipment sales to China, as reported. The president told NBC on Thursday, &ldquo;I&rsquo;m going to sign it. I&rsquo;m not going to do a veto.&rdquo; Fox Business and UPI describe the signing as promised, not done, and we found no report of a signature. The Dutch government, whose ASML is the company most exposed to the equipment provisions, has called the bill &ldquo;unnecessary and unwise.&rdquo;</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              U.S. markets have now been handed two pieces of chip news, the signing pledge and Beijing&rsquo;s sharper reply, without trading either. Semiconductors closed Thursday 6% below their 50-day average while the broad market sat above its own; rare-earth producers and chipmakers with China revenue are the names most exposed to a Chinese response (analysis; exposure is not direction). The U.S.&ndash;China truce Beijing confirmed on Thursday runs to July 10, and a countermeasure aimed at the bill would test it.
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              The signing, due by about Jan. 1&ndash;2; any commerce ministry announcement naming a measure; and Monday&rsquo;s session.
+            </div>
+          </div>
+          <p class="story-sourceline">UPI, Al Jazeera, Business Standard (Reuters), Fox Business, Moneywise (Dec 25 statement and signing status, as reported; we read search summaries, not the articles) &middot; Reuters via The Star and Japan Today (rare-earth options) &middot; DutchNews, Business Today (Dutch government) &middot; ABC News, The Hill (NBC interview, as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>The first Ukraine truce runs out, with no extension agreed</h3>
+          <p class="story-deck">Kyiv and European capitals asked to stretch it into January; the Kremlin said it had received no concrete proposal.</p>
+          <div class="story-body">
+            <p>The 48-hour Christmas ceasefire, the first of three short truces brokered by Washington, reached its scheduled end on Friday afternoon. Kremlin spokesman Dmitry Peskov said no extension had been discussed and that Moscow had received no &ldquo;concrete proposals,&rdquo; while pointing to the two further pauses already agreed, over the New Year and around Orthodox Christmas on Jan. 6&ndash;8. President Zelenskyy said Ukraine was willing to extend the ceasefire, and European leaders urged one, as reported by AP, The Korea Times and others.</p>
+            <p>Both sides say the truce largely held against long-range strikes while accusing each other of front-line violations. The numbers they give are far apart and keep growing: AP reported Russia&rsquo;s defense ministry alleging 3,210 Ukrainian violations in 24 hours, up from 346 claimed on Thursday; Ukraine&rsquo;s military has logged more than 100 by Russia. Neither side&rsquo;s count can be verified. The truce began a day after Russian missile and drone barrages that AP said killed 17 people across Ukraine. By our deadline we had found no confirmed report of a large strike since the pause ended.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Whether the pauses grow into a longer ceasefire is the main question in the U.S.-led talks, and a resumption of large strikes on Ukraine&rsquo;s power grid would be the clearest sign they are not.
+            </div>
+          </div>
+          <p class="story-sourceline">AP via Yahoo News; NBC News; The Korea Times; Yeni &#350;afak (Peskov, as reported) &middot; Meduza, ADN/AP (pre-truce strikes).</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin gives back part of its Christmas jump</h3>
+          <p class="story-deck">It slipped below $50,000 during the day but still finished up on the session and the week.</p>
+          <div class="story-body">
+            <p>Bitcoin was $49,644 on CoinGecko at about 4:30 PM, up 2.4% over 24 hours but down from $50,209 at 6:30 AM. Ether was $1,581.92 (+2.3%) and solana $61.09 (+1.4%). On Yahoo&rsquo;s daily series bitcoin has risen about 10% since Sunday evening&rsquo;s $44,984. Bitcoin&rsquo;s share of crypto&rsquo;s $1.84 trillion total value was 54.5%. We found no news event behind either the overnight rise or the afternoon dip (<em>unexplained</em>).</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (<em>Live (CoinGecko aggregate)</em>) &middot; Yahoo Finance (daily series).</p>
+        </article>
+
+        <article class="story">
+          <h3>Holiday spending ran at its fastest since 2022, Mastercard says</h3>
+          <p class="story-deck">Online sales carried the season; in-store growth was under 3%, and the figures are not adjusted for inflation.</p>
+          <div class="story-body">
+            <p>U.S. retail sales excluding autos and gasoline rose 5.7% from a year earlier between Nov. 1 and Dec. 20, Mastercard SpendingPulse said in its Dec. 22 release, the strongest holiday growth since 2022 and above its 5.5% forecast. Online sales rose 13.7% and in-store 2.9%; electronics led at 18.4%, while apparel rose 3%, jewelry 1% and restaurants 6%. November alone was up 6.6%, helped by Cyber Monday falling in that month, and Mastercard described December as quieter.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              With core PCE inflation at 3.4%, a 5.7% nominal gain implies real spending growth of roughly 2% (analysis), solid but not booming, and concentrated online. The Commerce Department&rsquo;s December retail sales report, the official measure, comes in mid-January.
+            </div>
+          </div>
+          <p class="story-sourceline">Mastercard (press release, Dec 22, <em>Preliminary</em>) &middot; Retail Insight Network, Investing.com.</p>
+        </article>
+
+        <article class="story">
+          <h3>No decision on Cuba, and none expected for weeks</h3>
+          <p class="story-deck">The president&rsquo;s Thursday remarks stand; Democratic senators have filed a war-powers resolution.</p>
+          <div class="story-body">
+            <p>Nothing new came from the White House on Cuba today. The president said on Thursday he would decide over &ldquo;the next couple of weeks&rdquo; whether military action is needed and that Secretary of State Marco Rubio has been in contact with Havana. U.S. forces have run maritime and amphibious exercises in the Caribbean, including near Guantanamo Bay, and Cuba says it has updated its defense plans, as reported. Democratic senators have filed a war-powers resolution that would bar strikes without congressional approval; Congress returns Jan. 3. Reports of possible strike plans rest on anonymous sources, and the White House has confirmed none.</p>
+          </div>
+          <p class="story-sourceline">NBC News, The Japan Times, Business Standard (remarks, as reported) &middot; TRT World (exercises) &middot; Al Jazeera &middot; PBS NewsHour (war-powers resolution).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-closed">
+      <h2 id="s-closed">Markets Closed &mdash; Christmas Day</h2>
+      <div class="story-body">
+        <p><b>United States.</b> No stocks, Treasuries or CME futures traded today. Thursday&rsquo;s last prices stand: S&amp;P 500 futures 7,494.25, WTI crude $80.93, gold futures $3,646.70, the VIX 14.82. None of those has had a chance to react to the signing pledge or to Beijing&rsquo;s statement. Futures reopen at 6 PM Sunday, and Sunday night&rsquo;s prices are not a guaranteed guide to Monday&rsquo;s open.</p>
+        <p><b>Abroad.</b> Tokyo and Shanghai were the only big markets open, and both fell (Nikkei &minus;0.61%, Shanghai Composite &minus;0.72%; this morning&rsquo;s edition). Europe, Hong Kong, Australia, India and South Korea were shut. Fox Business reported that the yuan weakened on Friday as the prospect of tighter U.S. curbs weighed on sentiment; our currency feed did not give a clean holiday reading, so we cannot size the move. The dollar bought 161.80 yen and the euro $1.0716 early in the day (Yahoo Finance, <em>Delayed</em>).</p>
+        <p><b>Crypto</b> was the one market trading in full (Top Stories).</p>
+        <p><b>What Monday has to absorb.</b> A chip bill now expected to become law, a sharper Chinese warning, a Ukraine truce that ended without an extension, and $139 billion of 2- and 5-year notes. The calm priced at Thursday&rsquo;s close, a VIX under 15 in steep contango and a high-yield spread at the month&rsquo;s tightest, assumes none of that changes much. A named Chinese countermeasure before Monday would be the clearest test.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-changed">
+      <h2 id="s-changed">What Changed Today</h2>
+      <div class="story-body">
+        <p><b>China&rsquo;s response.</b> This morning: Beijing&rsquo;s threat of countermeasures stood, with no new statement. Now: a Friday commerce ministry statement tying retaliation explicitly to the bill becoming law, which reads firmer, though no measure is named. Confidence that some response follows a signing: moderate; on its form and timing: low.</p>
+        <p><b>Ukraine.</b> This morning: a fraying truce due to end around 4 PM. Now: it has ended, the Kremlin says no extension was discussed, and Russia&rsquo;s count of alleged violations has risen nearly tenfold. Confidence that the New Year pause goes ahead as agreed: moderate.</p>
+        <p><b>Bitcoin.</b> This morning: above $50,000. Now: just under it, still up on the week.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><b>No U.S. data today, and no Fed news.</b> The week&rsquo;s readings stand: core PCE prices up 3.41% on the year in November and still rising; jobless claims at 181,000, with the four-week average the lowest since 1969, as reported. The Fed&rsquo;s range is 4.00&ndash;4.25%; as of Dec. 20 markets priced about an 83% chance of a quarter-point increase at the Jan. 27 meeting, as reported, and we found no newer reading. The Fed&rsquo;s press feed could not be read this afternoon.</p>
+        <p><b>Treasury.</b> The coming week&rsquo;s supply is unchanged: $69 billion of 2-year and $70 billion of 5-year notes Monday, $44 billion of 7-year notes Tuesday, and $95 billion of 13-week and $82 billion of 26-week bills Monday, all settling Dec. 31 with $90 billion of 6-week bills. SOFR was 4.19% on Wednesday, the latest posted. The 10-year closed Thursday at 5.04% on Treasury&rsquo;s curve, with the real yield at 2.87%.</p>
+        <p><b>Credit.</b> The high-yield spread was 3.55 percentage points on Wednesday (FRED); Thursday&rsquo;s reading has not posted.</p>
+      </div>
+      <p class="story-sourceline">FRED (SOFR, BAMLH0A0HYM2, DGS10; <em>EOD official</em>) &middot; U.S. Treasury par and real yield curves &middot; TreasuryDirect &middot; BEA and Labor Department figures as reported in this week&rsquo;s editions.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><b>Chips.</b> The read-through from China&rsquo;s statement falls on the companies with the most China revenue in advanced chips and chipmaking tools, Nvidia, AMD, Micron, Applied Materials, Lam Research and KLA among them, and on ASML, which trades in Amsterdam and New York. Rare-earth producers MP Materials and USA Rare Earth are the names most tied to the rare-earth option Beijing is reported to be weighing. Exposure is not direction: a Chinese rare-earth curb has in the past lifted U.S. producers while weighing on manufacturers that use the materials.</p>
+        <p><b>Retail.</b> Mastercard&rsquo;s holiday figures favour online sellers over stores (Top Stories); retailers&rsquo; own holiday updates usually arrive in early January.</p>
+        <p><b>No earnings, no filings.</b> No large company reports before the new year, and we could not check new SEC filings; this paper&rsquo;s access to SEC systems is paused. Anthropic (ANT) and SpaceX (SPCX) had no company news; ANT closed Thursday at a record $157.05.</p>
+      </div>
+      <p class="story-sourceline">Yahoo Finance (<em>Previous close</em>, Dec 24) &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-tomorrow">
+      <h2 id="s-tomorrow">Tomorrow</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Saturday through Monday, Dec 28. All times ET. Auctions from TreasuryDirect; launches from Launch Library 2.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sat 6:40</td><td class="txt">Long March 4B launch, Jiuquan</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sat 15:00</td><td class="txt">Falcon 9, Starlink 15-21, Vandenberg</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sat 19:50</td><td class="txt">Smart Dragon 3, Geely constellation satellites, Haiyang</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 7:15</td><td class="txt">Electron, BlackSky Gen-3 7, New Zealand</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 18:00</td><td class="txt">CME stock-index futures reopen</td><td>&mdash;</td><td>ES 7,494.25</td></tr>
+            <tr><td>Mon 4:44</td><td class="txt">Vega-C, Italy&rsquo;s IRIDE 1, French Guiana</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Mon 9:30</td><td class="txt">U.S. stocks reopen; first full session since the signing pledge</td><td>&mdash;</td><td>S&amp;P 7,430.93</td></tr>
+            <tr><td>Mon 11:30&ndash;13:00</td><td class="txt"><strong>2-year ($69B) and 5-year ($70B) note auctions; 13- and 26-week bills</strong></td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>By ~Jan 2</td><td class="txt">Deadline to sign S. 6088, the chip-export bill</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the most consequential event. Launch times are the providers&rsquo; current targets and often slip. Saturday&rsquo;s Weekly Review covers the week of Dec 21&ndash;24.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>China names a countermeasure.</strong> We put the chance that China formally announces a specific countermeasure aimed at the United States and tied to S. 6088 (for example, a rare-earth export restriction or a sanction on named U.S. companies) by Jan. 8 at 35&ndash;50%. Basis: Friday&rsquo;s firmer wording and reported preparation of rare-earth options; against, analysts quoted this week expect Beijing may wait for the implementing rules, and it has a trade truce to July it would rather keep.</p>
+        <p><strong>Calls still open.</strong> S. 6088 signed into law by Jan. 2, 80&ndash;92%; Nvidia below $141.83 on Monday, 50&ndash;62%; S&amp;P 500 above 7,430.93 on Monday, 48&ndash;58%; the 10-year at or above 5.00% on Monday, 72&ndash;85%; bitcoin above $48,000 at 4 PM Monday, 60&ndash;72%.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><b>A quiet federal holiday.</b> The president is at Mar-a-Lago with no public events, and Congress is out until the new Congress convenes on Jan. 3. The chip bill and the Cuba question (Top Stories) are the two decisions on his desk.</p>
+        <p><b>Weather.</b> Below-average temperatures covered much of the East for more than 170 million people after a pre-Christmas storm that cancelled thousands of flights, Fox Weather reported.</p>
+      </div>
+      <p class="story-sourceline">Fox Weather &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><b>The Gulf.</b> The Strait of Hormuz remains effectively closed: a Dec. 25 shipping briefing put the seven-day average at 4% of pre-war transits and tankers at 1%. Iran&rsquo;s Revolutionary Guard claimed on Thursday that three tankers struck mines and caught fire; it gave no vessel names or evidence, and an AFP review of about 200 earlier attacks found no support for Tehran&rsquo;s mine claims. The U.S. blockade of Iranian ports stands, and Pakistan and Oman are reported to be working on talks over reopening. One undated tracker headline claiming the blockade has been lifted contradicts every dated report, and we do not rely on it.</p>
+        <p><b>Ukraine</b> (Top Stories).</p>
+      </div>
+      <p class="story-sourceline">Iran International, Al Jazeera, Particle (AFP review, as reported) &middot; Hormuz shipping briefing (Dec 25) &middot; CNBC, ABC News (blockade).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><b>The weekend&rsquo;s launches.</b> China&rsquo;s Long March 2C put three Yaogan 51 satellites into orbit from Xichang on Thursday morning. Next: a Long March 4B from Jiuquan early Saturday, SpaceX&rsquo;s Starlink 15-21 from Vandenberg Saturday afternoon, a Smart Dragon 3 sea launch reportedly carrying Geely constellation satellites Saturday evening, Rocket Lab&rsquo;s Electron with BlackSky&rsquo;s seventh Gen-3 satellite Sunday morning, and Europe&rsquo;s Vega-C with Italy&rsquo;s IRIDE 1 early Monday. The Space Force&rsquo;s USSF-494 flies on Falcon 9 Tuesday evening.</p>
+      </div>
+      <p class="story-sourceline">Launch Library 2 (fetched this afternoon).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+      <div class="story-body">
+        <p><span class="local-place">Pittsburgh &middot; Allegheny County</span> <strong>Holiday schedule.</strong> City of Pittsburgh offices are closed today and again on Jan. 1; Friday&rsquo;s trash and recycling collection moves to Saturday, and parking meters are free today, the city says.</p>
+      </div>
+      <p class="story-sourceline">City of Pittsburgh.</p>
+      <p class="small muted">We found nothing material today on the Bridgeville, South Fayette and South Hills beat or in Pennsylvania state government.</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Holiday, markets closed</span> <b>For risk (as of Thursday&rsquo;s close):</b> S&amp;P 500 above its 50- and 200-day averages; two winning weeks; VIX 14.82 in steep contango; high-yield spread 3.55, the month&rsquo;s tightest; bitcoin up about 10% on the week. <b>Against:</b> a chip-export bill the president says he will sign; a firmer Chinese warning of countermeasures on Friday; Nikkei and Shanghai lower today; semiconductors 6% below their 50-day; core PCE 3.4% and rising; 10-year 5.04%, real 2.87%; a January Fed increase about 83% priced as of Dec. 20. Confidence: low. Change since this morning: slightly worse for chips.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S.: Yahoo Finance, <em>Previous close</em> (Dec 24, 1 PM early close). Asia: Yahoo Finance, <em>EOD official</em> Dec 25. Futures: Yahoo Finance, last trade Dec 24 (<em>Previous close</em>; CME closed Dec 25).</caption>
+<thead><tr><th class="txt">Index / contract</th><th>Level</th><th>Change %</th><th>As of</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,430.93</td><td class="up">+0.71</td><td>Dec 24</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>25,187.15</td><td class="up">+0.63</td><td>Dec 24</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>50,539.15</td><td class="up">+0.86</td><td>Dec 24</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,701.40</td><td class="up">+0.47</td><td>Dec 24</td></tr>
+<tr><td class="txt">S&amp;P 500 futures (Mar)</td><td>7,494.25</td><td class="up">+0.71</td><td>Dec 24, 13:14</td></tr>
+<tr><td class="txt">Nikkei 225</td><td>60,245.04</td><td class="down">&minus;0.61</td><td>Dec 25</td></tr>
+<tr><td class="txt">Shanghai Composite</td><td>3,557.74</td><td class="down">&minus;0.72</td><td>Dec 25</td></tr>
+</tbody></table></div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>No new session. Latest whole-market file (Massive, <em>EOD official</em> Dec 23): 3,530 advancers, 1,777 decliners; 32.5% of stocks above their 50-session trend; the 200-session share is <em>Estimated &mdash; EMA proxy, accumulating history (106/200 sessions)</em>. Thursday&rsquo;s file will be folded in Monday.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+          <p>U.S. Treasury par curve (<em>Previous close</em>, Dec 24): 3-month 4.46%, 2-year 4.85%, 5-year 4.86%, 10-year 5.04%, 20-year 5.46%, 30-year 5.43%; 2s10s +19bp, 3m10y +58bp, 5s30s +57bp. Real 10-year 2.87%. FRED DGS10 latest posted 5.02% (Dec 22). SOFR 4.19% (FRED, <em>EOD official</em> Dec 23). Cash market closed Dec 25.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 23): 3.55 percentage points, from 3.58 (Dec 22) and 3.65 (Dec 18). The Dec 24 reading had not posted at 4:30 PM Dec 25.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance (<em>Previous close</em>, Dec 24): VIX 14.82, VIX9D 11.71, VIX3M 18.71; contango. The MOVE index has no allowlisted free source and is not available. Put/call ratios and dealer gamma are not tracked. FINRA short-sale volume: no session today.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Yahoo Finance (<em>Delayed</em>, last ticks about 2:50&ndash;3:20 AM ET Dec 25): EUR/USD 1.0716, USD/JPY 161.80. USD/CNY: Yahoo&rsquo;s holiday series was stale (unchanged 6.7052 for four sessions, then 6.6713), so it is not used; <em>Source unavailable</em>. ECB reference rates (<em>EOD official</em>, Dec 24; no fix Dec 25): EUR 0.93502, JPY 161.95, CNY 6.6791 per dollar. Dollar index 106.06 at Thursday&rsquo;s close.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Futures, last trade Thursday (Yahoo Finance, <em>Previous close</em>, about 1:44 PM ET Dec 24; CME closed Dec 25): WTI $80.93, gold $3,646.70.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 4:30 PM ET Dec 25; 24-hour change): bitcoin $49,644 (+2.42%), ether $1,581.92 (+2.31%), solana $61.09 (+1.42%), cardano $0.1294 (+0.38%). Total market value $1.837 trillion; bitcoin dominance 54.5%. Yahoo daily series: bitcoin $44,984 (Dec 21) to $49,682 (Dec 25).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect, announced, all issuing Dec 31: 2-year $69B and 5-year $70B (Mon), 7-year $44B (Tue); 13-week $95B, 26-week $82B and 6-week $90B bills.</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> The U.S. Treasury par and real yield curves; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); Yahoo Finance; CoinGecko; ECB reference rates via Frankfurter; Launch Library 2; Mastercard; the City of Pittsburgh; reporting from AP, Reuters as relayed, UPI, Al Jazeera, NBC News, Fox Business and others named in the source lines. News research relied on search-result summaries rather than full articles.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-25-am.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
