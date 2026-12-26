@@ -8524,7 +8524,7 @@
    "probability": "50-65%",
    "basis": "The 5-year tailed 0.3 bp with the lowest indirect share since 2020; recent coupon sales have mostly tailed.",
    "status": "open",
-   "note": "Not graded 2026-11-28: the 7-year when-issued yield was not found in any source we could read; stays open until verified. Not graded 2026-12-12: when-issued yield still not found."
+   "note": "Not graded 2026-11-28: the 7-year when-issued yield was not found in any source we could read; stays open until verified. Not graded 2026-12-12: when-issued yield still not found. Not graded 2026-12-26: when-issued yield still not found."
   },
   {
    "id": "2026-11-24-pm-4",
@@ -10754,7 +10754,10 @@
    "horizon": "2026-12-21",
    "probability": "48-58%",
    "basis": "For: three straight gains (+5.9%), all sectors up two days, VIX 17.39 in contango, HY OAS 3.71, Christmas-week seasonality. Against: 3-day run to digest, 10Y 4.98% near 5%, expiry/rebalance flows removed.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Mon Dec 21 at 7,349.16, above 7,301.33.",
+   "graded": "2026-12-26",
+   "lesson": "Happened; 48-58% straddles 50%, partial."
   },
   {
    "id": "2026-12-18-pm-2",
@@ -10764,7 +10767,10 @@
    "horizon": "2026-12-21",
    "probability": "50-62%",
    "basis": "+12.8% on 430M shares (~2x avg) into Nasdaq-100 effective date; passive buying complete after Friday close; index adds often fade. Against: momentum, active-fund underweights.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "ANT closed Mon Dec 21 at $148.50 (-4.2%), below $155.07.",
+   "graded": "2026-12-26",
+   "lesson": "Held: the index-buyer fade showed up on day one."
   },
   {
    "id": "2026-12-18-pm-3",
@@ -10774,7 +10780,10 @@
    "horizon": "2026-12-22",
    "probability": "50-65%",
    "basis": "Equities +1.5%, VIX -15%; against: HYG -0.29%, LQD -0.24% and Dec 17's 18bp narrowing unusually large, may partly reverse.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "HY OAS printed 3.65 for Dec 18 (FRED).",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-19-sat-1",
@@ -10784,7 +10793,10 @@
    "horizon": "2026-12-24",
    "probability": "52-62%",
    "basis": "Three-day 5.9% rally, VIX 17.4, steep contango and holiday seasonality favour drift higher; against: a 3.3% week, PCE Wednesday and an Iran escalation risk.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Thu Dec 24 at 7,430.93.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-19-sat-2",
@@ -10794,7 +10806,10 @@
    "horizon": "2026-12-24",
    "probability": "10-20%",
    "basis": "Fell 20bp to 3.71 by Dec 17 with equities up 5.9% in three days; widening needs a new financing or Gulf shock.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "HY OAS 3.57 (Dec 21), 3.58 (Dec 22), 3.55 (Dec 23); never near 3.90. Dec 24 not yet published at grading.",
+   "graded": "2026-12-26",
+   "lesson": "Low-probability event did not occur."
   },
   {
    "id": "2026-12-19-sat-3",
@@ -10804,7 +10819,10 @@
    "horizon": "2026-12-24",
    "probability": "65-78%",
    "basis": "4.98% now; weekly moves of 10-15bp recently; holiday week with only a 20-year reopening and 2/5/7-year notes.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.04% on Dec 24.",
+   "graded": "2026-12-26",
+   "lesson": "Held, near the top of the band."
   },
   {
    "id": "2026-12-19-sat-4",
@@ -10814,7 +10832,10 @@
    "horizon": "2026-12-23",
    "probability": "30-45%",
    "basis": "Core CPI +0.245% unrounded and core PPI +0.4%; PCE weights typically produce a core near CPI; 0.3% needs portfolio-management and health components to run hot.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "November core PCE +0.2% m/m (0.25% unrounded, as reported), not 0.3%.",
+   "graded": "2026-12-26",
+   "lesson": "Held, narrowly: 0.25% unrounded sat on the rounding line."
   },
   {
    "id": "2026-12-19-sat-5",
@@ -10824,7 +10845,10 @@
    "horizon": "2026-12-22",
    "probability": "50-65%",
    "basis": "Listed Go for Dec 20 with an updated FAA licence and windows through Dec 22; Starship launch dates often slip a day or more.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Starship Flight 16 lifted off Mon Dec 21, 4:13 PM ET (Launch Library 2).",
+   "graded": "2026-12-26",
+   "lesson": "Held after one scrub."
   },
   {
    "id": "2026-12-19-sat-6",
@@ -10834,7 +10858,10 @@
    "horizon": "2026-12-24",
    "probability": "55-70%",
    "basis": "About $47,250 Saturday after a short squeeze; the 4 PM reading was below $45,000 only on Dec 16 this week; against: extreme-fear sentiment and fading rallies this month.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Bitcoin about $48,554 at 4 PM ET Dec 24 (CoinGecko hourly).",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-1",
@@ -10844,7 +10871,10 @@
    "horizon": "2026-12-24",
    "probability": "66-76%",
    "basis": "Four-session holiday week, VIX 17.39 with steep curve; Saturday's lesson to widen the base band and equalize tails.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Thu Dec 24 at 7,430.93, +1.78%, inside the base band.",
+   "graded": "2026-12-26",
+   "lesson": "Held; the widened band worked."
   },
   {
    "id": "2026-12-20-sun-2",
@@ -10854,7 +10884,10 @@
    "horizon": "2026-12-24",
    "probability": "10-16%",
    "basis": "Needs a soft PCE and a broadening rally; symmetric with bear tail.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P +1.78%, below the 7,520 bull threshold.",
+   "graded": "2026-12-26",
+   "lesson": "Low-probability tail did not occur."
   },
   {
    "id": "2026-12-20-sun-3",
@@ -10864,7 +10897,10 @@
    "horizon": "2026-12-24",
    "probability": "10-16%",
    "basis": "Hot PCE plus weak 20-year auction pushing 10Y above 5.05%, or post-index AI selling; symmetric with bull tail.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P lowest close of the week 7,318.07; never near 7,082.",
+   "graded": "2026-12-26",
+   "lesson": "Low-probability tail did not occur."
   },
   {
    "id": "2026-12-20-sun-4",
@@ -10874,7 +10910,10 @@
    "horizon": "2026-12-24",
    "probability": "2-4%",
    "basis": "Would need a Gulf military shock, failed AI financing or disorderly yen in a holiday week.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "No shock; VIX ended at 14.82.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-5",
@@ -10884,7 +10923,10 @@
    "horizon": "2026-12-24",
    "probability": "55-70%",
    "basis": "Reuters poll 3.3%; October 3.3%; November core PPI +0.4% vs soft core CPI.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "November core PCE 3.4% y/y (BEA, as reported).",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-6",
@@ -10894,7 +10936,10 @@
    "horizon": "2026-12-24",
    "probability": "75-88%",
    "basis": "Second estimate 4.3%; Trading Economics expects confirmation; final revisions usually small.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Q3 GDP third estimate held at 4.3% annualized (as reported).",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-7",
@@ -10904,7 +10949,10 @@
    "horizon": "2026-12-24",
    "probability": "55-68%",
    "basis": "Index buying executed into Dec 18 close; SpaceX fell ~7% after its Nasdaq-100 inclusion; against: record momentum through every supply event.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "ANT closed Thu Dec 24 at a record $157.05, above $155.07, after falling to $137.85 on Dec 22.",
+   "graded": "2026-12-26",
+   "lesson": "The post-inclusion fade happened but reversed within two sessions on analyst upgrades. Third supply-event call on ANT to miss in a month; a fade horizon longer than a day or two is not supported."
   },
   {
    "id": "2026-12-20-sun-8",
@@ -10914,7 +10962,10 @@
    "horizon": "2026-12-24",
    "probability": "65-78%",
    "basis": "17.39 on Dec 18 with VIX9D 14.29; holiday-week low realized volatility; PCE is the main risk.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "VIX closed 14.82 on Dec 24.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-9",
@@ -10924,7 +10975,10 @@
    "horizon": "2026-12-24",
    "probability": "60-75%",
    "basis": "$81.25 Dec 18 after four days of gains on confirmed Gulf tanker attacks; Iran's Jan 1 ban pending.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI front month about $80.93 on Dec 24 (Yahoo).",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-20-sun-10",
@@ -10934,7 +10988,10 @@
    "horizon": "2026-12-24",
    "probability": "6-15%",
    "basis": "Three failed floor votes this month; no vote scheduled; Senate leader not optimistic (Roll Call).",
-   "status": "open"
+   "status": "correct",
+   "outcome": "House did not pass the NDAA; it lapsed to the new Congress.",
+   "graded": "2026-12-26",
+   "lesson": "Low-probability event did not occur."
   },
   {
    "id": "2026-12-21-am-1",
@@ -10944,7 +11001,10 @@
    "horizon": "2026-12-21",
    "probability": "60-72%",
    "basis": "Futures +0.43% at 6:23 AM; two days of positive breadth; steep VIX curve. Against: House chip-curb vote intraday; ANT lower premarket.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Mon Dec 21 at 7,349.16.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-21-am-2",
@@ -10954,7 +11014,10 @@
    "horizon": "2026-12-21",
    "probability": "60-75%",
    "basis": "No recorded Senate opposition; AP expects broad approval. Against: two-thirds suspension bar; text uncertainty; House floor failures this month.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "House passed the Export Controls Modernization Act 331-0 on Mon Dec 21.",
+   "graded": "2026-12-26",
+   "lesson": "Held; the two-thirds bar was not a constraint."
   },
   {
    "id": "2026-12-21-am-3",
@@ -10964,7 +11027,10 @@
    "horizon": "2026-12-21",
    "probability": "58-70%",
    "basis": "About +2.5% premarket; Asian chips +2.7-2.8%. Against: House vote targets China sales.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "NVDA closed Mon Dec 21 at $141.44, above $141.22, after giving back most of a 2.5% premarket gain.",
+   "graded": "2026-12-26",
+   "lesson": "Held by 22 cents."
   },
   {
    "id": "2026-12-21-am-4",
@@ -10974,7 +11040,10 @@
    "horizon": "2026-12-21",
    "probability": "40-55%",
    "basis": "LL2 lists Go for 4 PM ET; Sunday scrub on ground fuel leak; Starship launches often slip again.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "Starship lifted off Mon Dec 21 at 4:13 PM ET.",
+   "graded": "2026-12-26",
+   "lesson": "Happened; 40-55% straddles 50%, partial."
   },
   {
    "id": "2026-12-21-pm-1",
@@ -10984,7 +11053,10 @@
    "horizon": "2026-12-22",
    "probability": "48-58%",
    "basis": "Four straight gains, falling VIX, Christmas-week seasonality; against: weak breadth Dec 21 (RSP -0.12% vs SPY +0.56%), 10-year above 5%, 20-year auction in session.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Tue Dec 22 at 7,318.07, below 7,349.16.",
+   "graded": "2026-12-26",
+   "lesson": "Did not happen; 48-58% straddles 50%, partial."
   },
   {
    "id": "2026-12-21-pm-2",
@@ -10994,7 +11066,10 @@
    "horizon": "2026-12-22",
    "probability": "55-68%",
    "basis": "Closed 5.02% Dec 21 with momentum and ~83% January hike pricing; against: auction buyers at round-number yields, holiday safety demand.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.02% on Dec 22.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-21-pm-3",
@@ -11004,7 +11079,10 @@
    "horizon": "2026-12-23",
    "probability": "55-70%",
    "basis": "HYG +0.16% and VIX lower on Dec 21 from a 3.65 Dec 18 print; against: higher Treasury yields and the size of the recent narrowing.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "HY OAS printed 3.57 for Dec 21.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-22-am-1",
@@ -11014,7 +11092,10 @@
    "horizon": "2026-12-22",
    "probability": "35-47%",
    "basis": "ES futures -0.35% at 6:22 AM, chips -4-6% premarket on House passage of export curbs; against: YM +0.1%, breadth improving 3 days, seasonal strength.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Tue Dec 22 at 7,318.07, below 7,349.16.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-22-am-2",
@@ -11024,7 +11105,10 @@
    "horizon": "2026-12-22",
    "probability": "75-87%",
    "basis": "Premarket $133.94 (-5.3%) on confirmed catalyst (House 331-0 export package); against: Dec 21 premarket move reversed intraday.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "NVDA closed Tue Dec 22 at $134.93.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-22-am-3",
@@ -11034,7 +11118,10 @@
    "horizon": "2026-12-22",
    "probability": "45-60%",
    "basis": "Holiday-week sale of least-favoured tenor before PCE; against: 5.44% is the curve's highest yield.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "20-year reopening sold at 5.440% vs 5.439% when-issued, as reported: a 0.1 bp tail.",
+   "graded": "2026-12-26",
+   "lesson": "Happened by a tenth of a basis point; 45-60% straddles 50%, partial."
   },
   {
    "id": "2026-12-22-am-4",
@@ -11044,7 +11131,10 @@
    "horizon": "2026-12-22",
    "probability": "35-50%",
    "basis": "Booster catch and orbit/deploy nominal; no ship has ever been caught; water-landing fallback possible.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "Ship 43 was caught by the Starbase tower on Dec 22.",
+   "graded": "2026-12-26",
+   "lesson": "Event happened against a 35-50% call; SpaceX's first-attempt success rate on catch milestones has been underweighted twice now (booster 2024, ship 2026)."
   },
   {
    "id": "2026-12-22-pm-1",
@@ -11054,7 +11144,10 @@
    "horizon": "2026-12-23",
    "probability": "47-58%",
    "basis": "Dec 22 loss confined to tech (9 of 11 sectors up, RSP -0.13%); Christmas-week seasonality; against: 8:30 AM PCE, WTI $84, chip selling not yet exhausted.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Wed Dec 23 at 7,378.44, above 7,318.07.",
+   "graded": "2026-12-26",
+   "lesson": "Happened; 47-58% straddles 50%, partial."
   },
   {
    "id": "2026-12-22-pm-2",
@@ -11064,7 +11157,10 @@
    "horizon": "2026-12-23",
    "probability": "45-57%",
    "basis": "Two days of heavy selling on a known catalyst; held above $133.89 low late; against: China countermeasure threat new.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "NVDA closed Wed Dec 23 at $140.81, above $134.93.",
+   "graded": "2026-12-26",
+   "lesson": "Happened; 45-57% straddles 50%, partial."
   },
   {
    "id": "2026-12-22-pm-3",
@@ -11074,7 +11170,10 @@
    "horizon": "2026-12-23",
    "probability": "55-70%",
    "basis": "Held 5.02% through a well-covered 20Y auction; oil adds inflation risk; against: soft PCE would pull it lower.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.03% on Dec 23.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-22-pm-4",
@@ -11084,7 +11183,10 @@
    "horizon": "2026-12-23",
    "probability": "58-72%",
    "basis": "+3% Dec 22 on repeated tanker-attack reports, no de-escalation; against: claims are Iran's own; high Saudi exports.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "WTI settled about $81.29 on Dec 23, below $83, after the president said there was no immediate plan to strike Iran.",
+   "graded": "2026-12-26",
+   "lesson": "Extrapolated a one-day Gulf spike; Iranian claims without UKMTO confirmation have not sustained oil gains this month."
   },
   {
    "id": "2026-12-22-pm-5",
@@ -11104,7 +11206,10 @@
    "horizon": "2026-12-23",
    "probability": "55-68%",
    "basis": "Most previews expect 0.2%; Nov core CPI +0.24%; against: Oct core PCE +0.29% and some previews' 3.4% y/y implies 0.3%.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "November core PCE +0.2% m/m as rounded.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-23-am-2",
@@ -11114,7 +11219,10 @@
    "horizon": "2026-12-23",
    "probability": "68-80%",
    "basis": "Trading $81.53 at 6:22 AM after Trump said no immediate plan to attack Iran; against: renewed Hormuz incidents reversed oil within hours on Dec 22.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI settled about $81.29 on Dec 23.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-23-am-3",
@@ -11124,7 +11232,10 @@
    "horizon": "2026-12-23",
    "probability": "65-78%",
    "basis": "+6.5% premarket on Reuters report China weighs rare-earth ban; against: +14% Dec 22 already, ban is an option not a decision.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "MP closed Wed Dec 23 at $40.08, below $40.83, after the truce extension reversed the rare-earth surge intraday.",
+   "graded": "2026-12-26",
+   "lesson": "A premarket gain on a reported option (not a decision) did not survive news the same day."
   },
   {
    "id": "2026-12-23-am-4",
@@ -11144,7 +11255,10 @@
    "horizon": "2026-12-24",
    "probability": "50-60%",
    "basis": "Holiday half days usually quiet; closed at the high of the day; against: a straight-line rebound from 7,302 and a pending chip-bill decision.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Thu Dec 24 at 7,430.93.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-23-pm-2",
@@ -11154,7 +11268,10 @@
    "horizon": "2026-12-24",
    "probability": "72-85%",
    "basis": "5.03% on Dec 23 and little scheduled news; against: holiday bond buying.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.04% on Dec 24.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-23-pm-3",
@@ -11164,7 +11281,10 @@
    "horizon": "2026-12-24",
    "probability": "70-82%",
    "basis": "VIX 15.68 and VIX9D 12.75 on Dec 23; against: chip-bill or Gulf surprise.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "VIX closed 14.82 on Dec 24.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-23-pm-4",
@@ -11174,7 +11294,10 @@
    "horizon": "2026-12-24",
    "probability": "55-68%",
    "basis": "Truce extension to July 10 removes near-term catalyst; reversed from 45.39 to 40.08 on Dec 23; against: veto or Chinese statement.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "MP closed Thu Dec 24 at $41.56, above $40.83, on three times average volume with no news found.",
+   "graded": "2026-12-26",
+   "lesson": "Treated the truce extension as removing the catalyst; the market kept pricing the chip-bill retaliation risk, which Beijing ties to the bill, not the truce."
   },
   {
    "id": "2026-12-23-pm-5",
@@ -11194,7 +11317,10 @@
    "horizon": "2026-12-24",
    "probability": "70-82%",
    "basis": "WTI 81.26 at 6:22 AM after 81.29 settle; overnight Iranian mine claim unverified and ignored by market; against: a confirmed tanker attack moved WTI ~3% on Dec 22.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI about $80.93 on Dec 24.",
+   "graded": "2026-12-26",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-24-am-2",
@@ -11204,7 +11330,10 @@
    "horizon": "2026-12-24",
    "probability": "60-72%",
    "basis": "38.40 after hours (-4.2%) after China confirmed truce extension; against: 10%+ intraday swings twice this week.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "MP closed Thu Dec 24 at $41.56, above $40.08 (traded $36.80-$41.90).",
+   "graded": "2026-12-26",
+   "lesson": "After-hours moves in a thin, news-driven stock are not a guide to the next close; three MP calls in two days all missed. Stop making one-day calls on MP."
   },
   {
    "id": "2026-12-24-am-3",
@@ -11294,6 +11423,56 @@
    "horizon": "2027-01-08",
    "probability": "35-50%",
    "basis": "Dec 25 MOFCOM statement firmer ('assuredly'); Reuters-reported rare-earth options; against: Beijing may wait for implementing rules and protect truce to Jul 10.",
+   "status": "open"
+  },
+  {
+   "id": "2026-12-26-sat-1",
+   "date": "2026-12-26",
+   "slot": "sat",
+   "forecast": "S&P 500 closes Thu Dec 31, 2026 above 7,430.93 (Dec 24 close).",
+   "horizon": "2026-12-31",
+   "probability": "52-62%",
+   "basis": "Two winning weeks, VIX 14.82 in steep contango, HY OAS at the month's tightest, year-end seasonality; against: chip bill signing and a possible named Chinese countermeasure, $183B of coupon supply, 10Y above 5%.",
+   "status": "open"
+  },
+  {
+   "id": "2026-12-26-sat-2",
+   "date": "2026-12-26",
+   "slot": "sat",
+   "forecast": "Treasury par 10-year yield on Thu Dec 31, 2026 is between 4.90% and 5.15%.",
+   "horizon": "2026-12-31",
+   "probability": "68-80%",
+   "basis": "5.04% Dec 24; weekly moves of 6-20bp this month; holiday week with 2/5/7-year sales and claims as the only data.",
+   "status": "open"
+  },
+  {
+   "id": "2026-12-26-sat-3",
+   "date": "2026-12-26",
+   "slot": "sat",
+   "forecast": "ICE BofA US HY OAS (FRED BAMLH0A0HYM2) exceeds 3.80 on any observation dated Dec 24-31, 2026.",
+   "horizon": "2026-12-31",
+   "probability": "8-18%",
+   "basis": "3.55 on Dec 23, down 36bp from the Dec 15 peak; widening would need a chip-war or Gulf shock in a thin week.",
+   "status": "open"
+  },
+  {
+   "id": "2026-12-26-sat-4",
+   "date": "2026-12-26",
+   "slot": "sat",
+   "forecast": "Bitcoin is above $45,000 on CoinGecko at 4 PM ET Thu Dec 31, 2026.",
+   "horizon": "2026-12-31",
+   "probability": "68-80%",
+   "basis": "About $49,400 Saturday morning, +8% on the week; the 4 PM reading was below $45,000 once in the past week (Dec 21, $44,671); against: thin holiday liquidity and extreme-fear sentiment earlier this month.",
+   "status": "open"
+  },
+  {
+   "id": "2026-12-26-sat-5",
+   "date": "2026-12-26",
+   "slot": "sat",
+   "forecast": "Cboe VIX closes Thu Dec 31, 2026 below 18.",
+   "horizon": "2026-12-31",
+   "probability": "65-78%",
+   "basis": "14.82 on Dec 24 with VIX9D 11.71 and VIX3M 18.71; a named Chinese countermeasure or Gulf escalation is the main risk.",
    "status": "open"
   }
  ]
