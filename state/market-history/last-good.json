@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T14:20:38Z",
+ "fetched_at": "2026-12-27T14:17:32Z",
  "treasury_par_curve": {
   "date": "2026-12-24",
   "1M": 4.35,
@@ -95,13 +95,13 @@
   }
  },
  "crypto": {
-  "fetched": "2026-12-24T21:40:31Z",
+  "fetched": "2026-12-27T14:17:32Z",
   "source": "CoinGecko (public endpoint)",
   "values": {
-   "BTC-USD": 48461,
-   "ETH-USD": 1546.01,
+   "BTC-USD": 49697,
+   "ETH-USD": 1588.12,
    "SOL-USD": 60.24,
-   "ADA-USD": 0.129006
+   "ADA-USD": 0.125868
   }
  },
  "indices": {
@@ -1197,7 +1197,7 @@
   "price": 922.77,
   "pct": 2.93
  },
- "_notes_this_run": "am 2026-12-22: Yahoo v8 query2 + browser UA OK (77 calls); Treasury par+real (Dec 21), FRED, Frankfurter, CoinGecko keyless, Massive Dec 21, FINRA Dec 21, NWS, TD, Fed RSS, LL2, Finnhub OK; SEC paused.",
+ "_notes_this_run": "sun 2026-12-27: Treasury par+real (Dec 24), FRED, Frankfurter (Dec 24), CoinGecko keyless (price on 2nd try), TreasuryDirect, Fed RSS, LL2, Finnhub, NWS OK; Yahoo v8 429 on query1 and query2 (Dec 24 closes from Sat gather); BLS ICS 403; SEC paused.",
  "yahoo_am_2026_09_28": {
   "fetched_at": "2026-09-28T10:54:34Z",
   "label": "Delayed (+10 min) futures/overnight; Previous close for cash",
@@ -2743,10 +2743,11 @@
   }
  },
  "coingecko_global": {
-  "fetched": "2026-12-19T14:20:54Z",
-  "total_cap_usd": 1774850525184.1436,
-  "btc_dominance": 53.52826225915397,
-  "chg24": 2.6935381090082946
+  "fetched": "2026-12-27T14:17:32Z",
+  "total_cap_usd": 1804190728147.36,
+  "btc_dominance": 55.462,
+  "chg24": null,
+  "note": "chg24 -4.07% reported by /global looked inconsistent with coin prices; not used"
  },
  "fred_csv_2026_09_29": {
   "fetched_at": "2026-09-29T15:13:07Z",

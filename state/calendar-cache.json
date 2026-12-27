@@ -1,55 +1,15 @@
 {
- "fetched": "2026-12-24T06:40:00-05:00",
+ "fetched": "2026-12-27T09:17:32-05:00",
  "earnings_fetched": "2026-11-29",
- "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-15 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 15-18), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-16 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-18), NWS refreshed; AV, BLS ICS, BEA not fetched; Nike date corrected to Dec 17 per company. 2026-12-17 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-21), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-20 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (past releases only), LL2, Finnhub (Dec 21-25), NWS ok; BLS ICS 403; AV not fetched. 2026-12-21 am: TreasuryDirect, Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 21-24), NWS refreshed; AV, BLS ICS, BEA not fetched; Starship moved to Dec 21 4 PM, Electron to Dec 22 8:45 PM. 2026-12-22 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 22-24), NWS refreshed; AV, BLS ICS, BEA not fetched; consumer confidence date conflicting (Dec 22 vs Dec 29). 2026-12-23 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 23-31), NWS refreshed; AV, BLS ICS, BEA not fetched; LOXSAT launched; consumer confidence presumed Dec 29. 2026-12-24 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 24-31), NWS refreshed; AV, BLS ICS, BEA not fetched; claims were released Wed Dec 23; Starlink 15-21 slipped to Dec 26; Vega-C to Dec 28.",
+ "earnings_fetched_note": "2026-11-29 sun: Finnhub Nov 30-Dec 4 and Alpha Vantage 3-month CSV fetched; BLS ICS 403; BEA RSS, TreasuryDirect, Fed RSS, LL2 ok. 2026-11-30 am: TreasuryDirect, Fed RSS, LL2, Finnhub (today) refreshed; AV not refetched. 2026-12-01 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 1-4), BEA RSS refreshed; AV not refetched; BLS ICS not fetched. 2026-12-02 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 2-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-03 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 3-4) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-06 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-11) ok; BLS ICS 403; Alpha Vantage returned an information notice (no CSV). 2026-12-07 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 7-8) refreshed; AV, BLS ICS not fetched. 2026-12-08 am: TreasuryDirect, Fed RSS, BEA RSS, LL2, Finnhub (Dec 8-11) refreshed; AV, BLS ICS not fetched. 2026-12-09 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 9-11) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-11 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 11-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-13 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 14-18) ok; BLS ICS 403; AV not fetched. 2026-12-14 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 14-18) refreshed; AV, BLS ICS, BEA not fetched. 2026-12-15 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 15-18), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-16 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-18), NWS refreshed; AV, BLS ICS, BEA not fetched; Nike date corrected to Dec 17 per company. 2026-12-17 am: TreasuryDirect, Fed RSS, LL2, Finnhub (Dec 16-21), NWS refreshed; AV, BLS ICS, BEA not fetched. 2026-12-20 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (past releases only), LL2, Finnhub (Dec 21-25), NWS ok; BLS ICS 403; AV not fetched. 2026-12-21 am: TreasuryDirect, Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 21-24), NWS refreshed; AV, BLS ICS, BEA not fetched; Starship moved to Dec 21 4 PM, Electron to Dec 22 8:45 PM. 2026-12-22 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 22-24), NWS refreshed; AV, BLS ICS, BEA not fetched; consumer confidence date conflicting (Dec 22 vs Dec 29). 2026-12-23 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 23-31), NWS refreshed; AV, BLS ICS, BEA not fetched; LOXSAT launched; consumer confidence presumed Dec 29. 2026-12-24 am: TreasuryDirect (upcoming+auctioned), Fed RSS, LL2 (upcoming+previous), Finnhub (Dec 24-31), NWS refreshed; AV, BLS ICS, BEA not fetched; claims were released Wed Dec 23; Starlink 15-21 slipped to Dec 26; Vega-C to Dec 28. 2026-12-27 sun: forced refresh; TreasuryDirect, Fed RSS, BEA RSS (no items parsed), LL2, Finnhub (Dec 28-Jan 8), NWS ok; BLS ICS 403; AV not fetched; S.6088 deadline per CNBC ~Jan 1.",
  "events": [
   {
-   "ts_et": "2026-12-24T09:25",
-   "type": "launch",
-   "name": "Long March 2C (Xichang)",
-   "importance": "Low",
-   "reason": "China launch cadence",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-24T13:00",
+   "ts_et": "2026-12-27T18:00",
    "type": "market",
-   "name": "NYSE early close 1 PM",
+   "name": "US futures reopen",
    "importance": "Medium",
-   "reason": "Holiday",
-   "source": "data/nyse-holidays.json"
-  },
-  {
-   "ts_et": "2026-12-25T00:00",
-   "type": "market",
-   "name": "Christmas Day - US markets closed",
-   "importance": "Medium",
-   "reason": "Holiday",
-   "source": "data/nyse-holidays.json"
-  },
-  {
-   "ts_et": "2026-12-26T07:45",
-   "type": "launch",
-   "name": "Electron BlackSky Gen-3 7 (Mahia)",
-   "importance": "Low",
-   "reason": "Rocket Lab/BlackSky",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-26T14:18",
-   "type": "launch",
-   "name": "Falcon 9 Starlink 15-21 (Vandenberg)",
-   "importance": "Low",
-   "reason": "Starlink",
-   "source": "Launch Library 2"
-  },
-  {
-   "ts_et": "2026-12-27T20:48",
-   "type": "launch",
-   "name": "Falcon 9 USSF-494 (Vandenberg)",
-   "importance": "Low",
-   "reason": "Space Force",
-   "source": "Launch Library 2"
+   "reason": "First trade after Hezbollah/Jubail news",
+   "source": "CME hours"
   },
   {
    "ts_et": "2026-12-28T04:44",
@@ -62,29 +22,125 @@
   {
    "ts_et": "2026-12-28T11:30",
    "type": "auction",
-   "name": "2-year $69B and 5-year $70B notes; 13/26-week bills $95B/$82B",
-   "importance": "Medium",
-   "reason": "Coupon supply",
+   "name": "2-year $69B (usual 11:30) and 5-year $70B (usual 1 PM) notes; 13/26-week bills $95B/$82B",
+   "importance": "High",
+   "reason": "Coupon supply with 10Y above 5%",
    "source": "TreasuryDirect"
+  },
+  {
+   "ts_et": "2026-12-28T08:30",
+   "type": "data",
+   "name": "Advance goods trade balance; wholesale/retail inventories (Nov)",
+   "importance": "Low",
+   "reason": "Q4 GDP inputs",
+   "source": "Previews (as reported)"
+  },
+  {
+   "ts_et": "2026-12-29T09:00",
+   "type": "data",
+   "name": "S&P Case-Shiller home prices (Oct)",
+   "importance": "Low",
+   "reason": "Housing",
+   "source": "Previews (as reported)"
   },
   {
    "ts_et": "2026-12-29T13:00",
    "type": "auction",
-   "name": "7-year note $44B",
+   "name": "7-year note $44B; 6-week bill $90B",
    "importance": "Medium",
    "reason": "Coupon supply",
    "source": "TreasuryDirect"
   },
   {
-   "ts_et": "2027-01-02T23:59",
+   "ts_et": "2026-12-29T20:20",
+   "type": "launch",
+   "name": "Falcon 9 USSF-494 (Vandenberg)",
+   "importance": "Low",
+   "reason": "Space Force",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2026-12-30T14:00",
+   "type": "fed",
+   "name": "FOMC minutes (Dec 8-9 meeting)",
+   "importance": "High",
+   "reason": "January hike odds ~85% (as reported)",
+   "source": "Reuters preview"
+  },
+  {
+   "ts_et": "2026-12-31T08:30",
+   "type": "data",
+   "name": "Initial jobless claims (wk to Dec 26), moved for holiday",
+   "importance": "Medium",
+   "reason": "Labor; forecast 2026-12-24-am-3",
+   "source": "Reuters preview"
+  },
+  {
+   "ts_et": "2026-12-31T20:00",
+   "type": "data",
+   "name": "China official PMIs (Dec), usual timing",
+   "importance": "Medium",
+   "reason": "China growth; Nov mfg 49.4",
+   "source": "NBS pattern"
+  },
+  {
+   "ts_et": "2027-01-01T00:00",
+   "type": "market",
+   "name": "New Year's Day - US markets closed",
+   "importance": "Medium",
+   "reason": "Holiday",
+   "source": "data/nyse-holidays.json"
+  },
+  {
+   "ts_et": "2027-01-01T23:59",
    "type": "policy",
-   "name": "Approx. deadline for president to act on S.6088 chip-export bill",
+   "name": "Approx. deadline for president to act on S.6088 (CNBC count)",
    "importance": "High",
    "reason": "Chips; China countermeasures",
+   "source": "CNBC (as reported)"
+  },
+  {
+   "ts_et": "2027-01-01T00:00",
+   "type": "geopolitics",
+   "name": "Iran ban on ships calling at Israeli ports takes effect",
+   "importance": "High",
+   "reason": "Oil/shipping",
    "source": "As reported"
+  },
+  {
+   "ts_et": "2027-01-02T12:38",
+   "type": "launch",
+   "name": "Falcon 9 Starlink 15-19 (Vandenberg)",
+   "importance": "Low",
+   "reason": "Starlink",
+   "source": "Launch Library 2"
+  },
+  {
+   "ts_et": "2027-01-03T12:00",
+   "type": "policy",
+   "name": "120th Congress convenes (Democratic majorities)",
+   "importance": "Medium",
+   "reason": "NDAA, war powers, oversight",
+   "source": "As reported"
+  },
+  {
+   "ts_et": "2027-01-05T07:00",
+   "type": "earnings",
+   "name": "Constellation Brands (bmo); Jefferies (amc)",
+   "importance": "Low",
+   "reason": "First notable reports of 2027",
+   "source": "Finnhub"
+  },
+  {
+   "ts_et": "2027-01-08T08:30",
+   "type": "data",
+   "name": "December employment report",
+   "importance": "Critical",
+   "reason": "Fed Jan 27",
+   "source": "Reuters preview"
   }
  ],
  "weather_grid": "https://api.weather.gov/gridpoints/PBZ/74,62/forecast",
  "fomc_next": "2027-01-26",
- "holiday_note": "Week of 2026-12-21: NYSE early close Thu Dec 24 at 1 PM; closed Fri Dec 25. Next: closed Fri Jan 1, 2027."
+ "holiday_note": "Week of 2026-12-28: full sessions Mon-Thu; closed Fri Jan 1, 2027 (New Year's Day)."
 }
