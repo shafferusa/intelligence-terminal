@@ -1,20 +1,80 @@
 {
  "stories": [
   {
+   "id": "fomc-minutes-dec30",
+   "headline": "Minutes Dec 8-9: 'almost all' see further hikes; a couple saw merit in 50bp, a couple say >25bp steps could come; several raised neutral-rate estimates; many fear entrenched inflation. S&P -0.84% to 7,331.44 (3rd loss, below 7,376.74 range low); low 7,302.78 at 2:35 PM; 10Y 5.06 (-1), 2Y 4.83 (-2)",
+   "status": "Materially changed",
+   "rationale": "Lead: Fed path + market break; forecasts pm-1..pm-3",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "oil-eia-build-dec30",
+   "headline": "EIA week to Dec 25: crude +5M to 428.3M (poll -2.1M), adjustment ~2.7M; gasoline -0.46M, distillates +4.4M; util 97.3%. WTI settles 76.36 (-3.3%), Brent 87.03 (-2.6%) per Reuters. UKMTO: projectile hit tanker at Aramco Jazan refinery; Saudi damage from Houthi claims unconfirmed",
+   "status": "Materially changed",
+   "rationale": "Market-moving oil; graded am-1, am-2 correct",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "ai-lab-breaches-cyber-rally-dec30",
+   "headline": "Reuters (single source): Anthropic blocked break-in attempts similar to Google Gemini code theft; Mistral incident earlier. Cyber rally: RBRK +10.2%, NTSK +8.2%, S +7.7%, BB +11.7%, CRWD +3.4%, PANW +3.0% (52w hi 535.85); Benzinga ~$61B added. ANT +2.0% 153.37, GOOGL -1.2% 282.05",
+   "status": "Developing",
+   "rationale": "Sector move + AI security; graded am-3 wrong",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "ukraine-swap-truce-dec30",
+   "headline": "Russia-Ukraine swap ~350 each at Nova Huta (Belarus), 1,400 over two days; 500 more agreed for early Jan; truce began 4:01 PM ET (48h; Axios says 3 days); Trump-Putin call; strikes on grid during swap",
+   "status": "Materially changed",
+   "rationale": "World lead",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "waymo-penndot-driverless-dec28",
+   "headline": "PennDOT Dec 28: Waymo meets Act 130 requirements for driverless ops in select municipalities of Allegheny, Delaware, Montgomery, Philadelphia; PUC authorization still needed for paid rides (months); 10-day municipal notice; no freeways",
+   "status": "New",
+   "rationale": "Local Pittsburgh beat; AI & Tech",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "ussf494-slip-jan8",
+   "headline": "LL2 now lists Falcon 9 USSF-494 for Jan 8 23:02 UTC (6:02 PM ET), from Jan 3; reason not found",
+   "status": "Materially changed",
+   "rationale": "Space schedule",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "ump-dla-1-pristine-galaxy",
+   "headline": "Nature Dec 16: UMP-DLA-1, ~1.1 Gyr after Big Bang, near-pristine gas (Bosman, Davies, MPIA), reported Dec 30",
+   "status": "New",
+   "rationale": "Science section",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
    "id": "oil-api-build-houthi-saudi-dec30",
    "headline": "WTI 76.90 (-2.6%) 6:22 AM after API +8.5M bbl crude build (as reported); Houthis claim strikes on Najran, Jazan, Aramco pump station east of Yanbu, Abha airport (Saudi unconfirmed), warn 7 Red Sea ports; UKMTO tanker hit inbound Hormuz Dec 29 eve, fire out, crew safe",
    "status": "New",
    "rationale": "Lead: market-moving oil; forecasts am-1, am-2",
-   "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
-   "last_report": "reports/2026/12/2026-12-30-am.html",
-   "updated": "2026-12-30-am"
-  },
-  {
-   "id": "fomc-minutes-dec30",
-   "headline": "FOMC Dec 8-9 minutes 2 PM; Jan hike ~85% priced (previews); 10Y 5.07, real 2.89, BE 2.18; futures flat",
-   "status": "Developing",
-   "rationale": "Fed path; ledger pm-1, pm-2, pm-4 due today",
    "first_seen": "2026-12-30",
    "last_seen": "2026-12-30",
    "last_report": "reports/2026/12/2026-12-30-am.html",
@@ -539,67 +599,7 @@
    "last_seen": "2026-12-25",
    "last_report": "reports/2026/12/2026-12-25-am.html",
    "updated": "2026-12-25-am"
-  },
-  {
-   "id": "ukraine-christmas-truce-dec23",
-   "first_seen": "2026-12-23",
-   "headline": "Christmas truce: Kyiv >100 Russian violations, Moscow alleges 346; Peskov says 'still working'; ends ~16:00 ET Dec 25",
-   "status": "Continuing",
-   "rationale": "World; next pause Dec 31-Jan 2",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-am.html",
-   "updated": "2026-12-25-am"
-  },
-  {
-   "id": "stocks-christmas-eve-dec24",
-   "first_seen": "2026-12-24",
-   "headline": "S&P +0.71% to 7,430.93 in 1 PM half day; all 11 sectors up; week +1.8%; above 50/200-DMA; chips -0.7%",
-   "status": "New",
-   "rationale": "Lead: market close, thin volume",
-   "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-pm.html",
-   "updated": "2026-12-24-pm"
-  },
-  {
-   "id": "anthropic-record-close-dec24",
-   "first_seen": "2026-12-24",
-   "headline": "Anthropic closes at record $157.05 (+2.7%), intraday high $161.87",
-   "status": "New",
-   "rationale": "Watchlist megacap; forecast outcome",
-   "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-pm.html",
-   "updated": "2026-12-24-pm"
-  },
-  {
-   "id": "bitcoin-rebound-dec24",
-   "first_seen": "2026-12-24",
-   "headline": "Bitcoin ~$48,461 (+3.3%); MSTR +7.3%, COIN +3.6%, GLXY +8.9%, IREN +8.6%",
-   "status": "New",
-   "rationale": "Crypto and crypto equities",
-   "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-pm.html",
-   "updated": "2026-12-24-pm"
-  },
-  {
-   "id": "ten-year-504-dec24",
-   "first_seen": "2026-12-24",
-   "headline": "10Y par 5.04% Dec 24, 2Y 4.85%; 2s10s 19bp; HY OAS 3.55 Dec 23 (month low)",
-   "status": "New",
-   "rationale": "Rates and credit",
-   "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-pm.html",
-   "updated": "2026-12-24-pm"
-  },
-  {
-   "id": "mp-whipsaw-dec24",
-   "first_seen": "2026-12-24",
-   "headline": "MP Materials swings 36.80 -> 41.56 (+3.7%) on 3x volume, no news found",
-   "status": "New",
-   "rationale": "Rare earths / China read-through",
-   "last_seen": "2026-12-24",
-   "last_report": "reports/2026/12/2026-12-24-pm.html",
-   "updated": "2026-12-24-pm"
   }
  ],
- "updated": "2026-12-30-am"
+ "updated": "2026-12-30-pm"
 }
