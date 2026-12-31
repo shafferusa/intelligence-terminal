@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Morning Brief — Thu, Dec 31, 2026 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2026-12-31",
+    "slot": "am",
+    "title": "Morning Brief — Thu, Dec 31, 2026",
+    "path": "reports/2026/12/2026-12-31-am.html",
+    "summary": "Oil jumped about 6% after a report that the president is weighing new strikes on Iran, copper soared on a 15% tariff on refined imports from Jan. 1, and stock futures pointed to a fourth straight loss on the last trading day of 2026.",
+    "headlines": [
+      "WTI +6% to $81 on NYT report Trump is weighing new Iran strikes; no decision yet",
+      "Copper +10% after 15% tariff on refined imports from Jan 1; Freeport up 10% premarket",
+      "S&P futures -0.4% on last day of 2026; China factory index 49.5, a third month of contraction"
+    ],
+    "reading_minutes": 30,
+    "generated_at": "2026-12-31T06:40:21-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="am">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Morning Edition</p>
+      <h1>Oil jumps 6% on a report Trump is weighing new Iran strikes; copper soars on a new tariff</h1>
+      <p class="paper-dateline">
+        Thursday, December 31, 2026 <span class="sep">&middot;</span> 30 min read
+      </p>
+      <p class="paper-standfirst">
+        WTI is back above $81 after the New York Times reported the president is weighing a new round of major strikes on Iran, copper had its biggest jump in years after a proclamation put a 15% tariff on refined imports from tomorrow, and stock futures point lower for a fourth day on the last session of a year in which the S&amp;P 500 is still up about 7%.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>The tape.</b> At 6:04 AM S&amp;P 500 futures were 0.37% below Wednesday&rsquo;s settlement, Nasdaq-100 futures 0.39% and Dow futures 0.45% lower, pointing to an S&amp;P open near 7,304, right on Wednesday&rsquo;s low of 7,302.78. The VIX is 17.63, up from 16.82. The index closed Wednesday at 7,331.44, up 7.1% for the year.</li>
+          <li><b>Oil.</b> WTI is $81.06, up 6.2% from Wednesday&rsquo;s $76.36 settlement, and Brent near $89, after the Times reported the president is &ldquo;seriously weighing&rdquo; new strikes on Iran. No decision has been made, the paper and Axios said.</li>
+          <li><b>Copper.</b> A proclamation signed Wednesday puts a 15% tariff on refined copper imports from Jan. 1, rising to 30% in 2028. Comex copper is $6.00 a pound, up 10.5%, after touching far higher; Freeport-McMoRan is up about 10% before the bell.</li>
+          <li><b>Rates.</b> Treasury&rsquo;s 10-year par yield closed Wednesday at 5.06%, and Bloomberg reported it near 5.13% this morning as oil rose, set to end the year above 5% for the first time since 2001. Bond markets close at 2 PM today.</li>
+          <li><b>China.</b> The official December manufacturing survey rose to 49.5 from 49.4, a third month below the 50 line, with export orders falling at their fastest pace since February, as reported.</li>
+          <li><b>Ukraine.</b> The New Year truce holds in name: Russia says Kyiv broke it hundreds of times, and the last 350-for-350 leg of this week&rsquo;s prisoner swap is due today, as reported.</li>
+          <li><b>Watch today.</b> Jobless claims at 8:30 AM, the 2 PM bond close, whether the S&amp;P holds Wednesday&rsquo;s low, and any White House word on Iran before markets shut for New Year&rsquo;s Day.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Oil jumps 6% as the White House weighs a new round of strikes on Iran</h3>
+          <p class="story-deck">The Times says the president, frustrated by attacks in the Strait of Hormuz and Tehran&rsquo;s silence on talks, is pushing for strikes over some advisers&rsquo; worries about energy prices; no decision has been made.</p>
+          <div class="story-body">
+            <p>WTI crude was $81.06 a barrel at 6:04 AM, up $4.70 or 6.2% from Wednesday&rsquo;s settlement and back above $80 for the first time since Christmas Eve (Yahoo Finance, delayed). Brent&rsquo;s March contract was up about 5% near $88.80&ndash;89.40, according to Reuters as carried by MarketSpeaker and Invezz. The move followed a New York Times report late Wednesday that President Trump is &ldquo;seriously weighing&rdquo; a new round of major military strikes on Iran (<em>likely contributor</em>). Bloomberg, The Hill, the Seattle Times and L&rsquo;Orient Today carried the report, and Axios reported a national-security meeting at Mar-a-Lago; Reuters said it could not independently verify it.</p>
+            <p>According to the coverage, the Times said a final decision had not been made and the timing and scale of any action were unclear. The paper described weeks of frustration in the White House over Iranian attacks on shipping in the Strait of Hormuz, where the UK Maritime Trade Operations centre has logged 11 tanker incidents this month, and over the lack of any reply from Tehran on negotiations. It said advisers are divided, with some asking whether new attacks would bring retaliation and push up energy prices and inflation. A U.S. official told Axios the aim would be &ldquo;to try and get the Iranians back to the negotiating table.&rdquo; Vice President Vance met an Israeli delegation in Ohio this week, as reported. Iran said Tuesday it would not negotiate while U.S. sanctions and the naval blockade remain, and its ban on ships that call at Israeli ports takes effect tomorrow.</p>
+            <p>The reversal is sharp. On Wednesday crude fell 3.3% after the government reported a surprise 5-million-barrel rise in U.S. stocks, and the market had looked past three days of Houthi claims of strikes on Saudi energy sites. Saudi Arabia has still not confirmed damage from those claims, and no confirmed loss of supply has followed the Jazan tanker strike. Even after this morning, WTI is about a third below its highs of the year, and Brent is up more than 40% on the year, according to Yahoo Finance.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Wednesday&rsquo;s Fed minutes spent pages on inflation that &ldquo;may be becoming entrenched,&rdquo; and several officials blamed energy. A strike on Iran would land on a 10-year yield already above 5%, a market on its third straight loss and a holiday-thin session; oil at $81 lifts the inflation expectations that fell on Wednesday (analysis). The report is also a test of the market&rsquo;s habit this year of fading Gulf headlines that do not cost barrels.
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              Any White House or Pentagon statement; Iran&rsquo;s response; the Israel-port shipping ban from Jan. 1; and whether oil holds its gain into a three-day weekend, when futures stay shut until Sunday evening.
+            </div>
+          </div>
+          <p class="story-sourceline">New York Times via Bloomberg, The Hill, Seattle Times, L&rsquo;Orient Today, Yahoo News (report, as reported; Reuters could not verify) &middot; Axios (Mar-a-Lago meeting, as reported) &middot; Reuters via MarketSpeaker, Invezz, Arab News (Brent) &middot; The National, UKMTO via Particle (Hormuz and Jazan incidents) &middot; Yahoo Finance (WTI, <em>delayed</em>).</p>
+        </article>
+
+        <article class="story">
+          <h3>Copper soars after a 15% tariff on refined imports is set to start tomorrow</h3>
+          <p class="story-deck">The Section 232 proclamation doubles the rate to 30% in 2028 and spares ore, concentrate and scrap; New York copper jumped as much as 18% before giving back part of it.</p>
+          <div class="story-body">
+            <p>President Trump signed a proclamation on Wednesday imposing a 15% tariff on imports of refined copper and copper alloys from Jan. 1, 2027, rising to 30% on Jan. 1, 2028, according to Reuters, BusinessToday and a White House fact sheet as quoted. The action follows a national-security investigation under Section 232 of the Trade Expansion Act that began in February 2025. Copper cathodes, wire bars, billets and unwrought alloys are covered; ores, concentrates and scrap are excluded. The Commerce Department may add products made from copper, and trading partners can seek to have the duty suspended or changed through agreements reached before 2028, as reported. One report said no country is exempted outright. We could not open the proclamation&rsquo;s text, which is the place to check the annex.</p>
+            <p>The most active Comex contract rose as much as 18.6% to $6.4965 a pound, Mining.com reported; at 6:04 AM Yahoo&rsquo;s front-month quote was $6.00, up 10.5% from Wednesday&rsquo;s $5.43. London copper rose as much as 8.5% to about $13,030 a ton before falling back to roughly 2.6% higher later in the morning, and Shanghai&rsquo;s most-traded contract rose nearly 9%, according to reports. A gap between New York and London prices is what a U.S.-only tariff produces: metal already inside the country becomes worth more than metal outside it (analysis). Freeport-McMoRan, the largest U.S. copper producer, was $55.30 before the bell, up 10.5% from $50.03, and Southern Copper $149.77, up 7.3% (Yahoo, premarket, thin trade).</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Copper goes into wiring, power grids and the data centers the AI buildout depends on, so a tariff raises costs for U.S. buyers even as it lifts domestic miners and refiners. It also adds to goods inflation the Fed is already watching (analysis). Analysts quoted in the coverage note that weak Chinese demand could cap prices outside the U.S.
+            </div>
+          </div>
+          <p class="story-sourceline">Reuters via Investing.com and Yahoo Finance; BusinessToday; Particle (proclamation terms, as reported) &middot; White House fact sheet (as quoted; we could not reach it directly) &middot; Mining.com, Trading Economics (Comex and LME moves, as reported) &middot; Yahoo Finance (copper futures, <em>delayed</em>; FCX and SCCO premarket).</p>
+        </article>
+
+        <article class="story">
+          <h3>Stocks head for a fourth straight loss on the last day of 2026</h3>
+          <p class="story-deck">Futures put the S&amp;P 500 near Wednesday&rsquo;s low; the year&rsquo;s gain of about 7% has shrunk this week as AI-linked shares and rate-sensitive stocks fell.</p>
+          <div class="story-body">
+            <p>S&amp;P 500 futures were 7,364.25 at 6:04 AM, down 0.37%, with Nasdaq-100 futures down 0.39%, Dow futures 0.45% and Russell 2000 futures 0.38% (Yahoo Finance, delayed). Applied to Wednesday&rsquo;s close, that points to an open near 7,304, against Wednesday&rsquo;s intraday low of 7,302.78. Futures are not a guaranteed open. The index closed Wednesday at 7,331.44, 7.1% above its 2025 close of 6,845.50 on Yahoo&rsquo;s figures, but 1.3% lower this week and 6.5% below its 52-week high of 7,844.52. Outlets including CNBC and TipRanks described the session as traders &ldquo;limping&rdquo; into the year-end after the Fed minutes, with oil and Iran adding to the pressure (<em>market narrative</em>).</p>
+            <p>The selling this week has been wider than the index shows. On Wednesday 1,226 U.S. stocks rose and 4,215 fell in Massive&rsquo;s whole-market file, with 76% of volume in falling shares, and the share of stocks above their 50-session trend fell to 27.0% from 33.5%. Taiwan&rsquo;s market, the region&rsquo;s best performer this year with a gain of more than 33%, fell 0.6% today, and Sydney lost 0.9%; Tokyo and Seoul were closed. The stock market keeps normal hours today; the bond market closes at 2 PM on the recommendation of the industry group SIFMA, and both are shut Friday.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Wednesday&rsquo;s low is the line: an open there, with crude up 6% and the VIX above 17.50, would put the traditional year-end rally firmly in the red (analysis). Index funds buy at today&rsquo;s close for the changes effective Monday, including IonQ&rsquo;s move into the S&amp;P MidCap 400.
+            </div>
+          </div>
+          <p class="story-sourceline">Yahoo Finance (futures <em>delayed</em>; index closes <em>EOD official</em> Dec 30 and Dec 31, 2025) &middot; Massive (breadth) &middot; CNBC, TipRanks (session previews, as reported) &middot; Bloomberg via swissinfo (Asia, as reported) &middot; SIFMA (bond-market hours).</p>
+        </article>
+
+        <article class="story">
+          <h3>China&rsquo;s factories shrink for a third month as export orders fall fastest since February</h3>
+          <p class="story-deck">The official manufacturing index rose to 49.5 from 49.4, matching forecasts; the services and building gauge reached 50.0.</p>
+          <div class="story-body">
+            <p>China&rsquo;s National Bureau of Statistics said its official manufacturing purchasing managers&rsquo; index was 49.5 in December, up from 49.4 in November and in line with forecasts, according to People&rsquo;s Daily, FXStreet and Business Standard. A reading below 50 means activity shrank. New orders slipped to 49.3, and new export orders fell at the steepest pace since February, as reported; output rose. The non-manufacturing index, which covers services and construction, rose to 50.0 from 49.7, according to FXStreet. Our call that the index would be at or above 49.4 (45&ndash;58%) came true. Shanghai stocks rose 0.8% and Hong Kong 0.2% in shortened sessions, and the yuan stayed near its strongest in four years at about 6.65 per dollar.</p>
+          </div>
+          <p class="story-sourceline">National Bureau of Statistics via People&rsquo;s Daily, FXStreet, Business Standard, ActionForex (as reported) &middot; Yahoo Finance (Shanghai, Hang Seng, yuan).</p>
+        </article>
+
+        <article class="story">
+          <h3>Ukraine&rsquo;s New Year truce begins with accusations, and the last prisoners are due home today</h3>
+          <p class="story-deck">Russia says Kyiv broke the ceasefire 420 times; Ukraine had not responded. A Kremlin aide says U.S.-brokered talks could resume next month.</p>
+          <div class="story-body">
+            <p>The 48-hour New Year ceasefire that began at 4:01 PM Eastern on Wednesday runs to Jan. 2, Reuters reported, and a second is planned for Orthodox Christmas, Jan. 6&ndash;8. Russia&rsquo;s Defense Ministry said it was observing the truce and accused Ukraine of 420 violations; Ukraine had not commented, according to Reuters via U.S. News. The final 350-for-350 leg of this week&rsquo;s prisoner exchange was set for today in Belarus, the Associated Press reported, part of a series that began this month to bring home more than 3,400 prisoners in all. Kremlin aide Yuri Ushakov said a new round of U.S.-coordinated peace talks could take place in January. Russia struck Ukraine&rsquo;s power system again on Wednesday while prisoners waited to cross, as reported; the violation and damage claims have not been independently verified.</p>
+          </div>
+          <p class="story-sourceline">Reuters via U.S. News &middot; AP via ABC News, KSAT, WKMG &middot; Euronews, Rappler (as reported; figures <em>unverified</em>).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-overnight">
+      <h2 id="s-overnight">Overnight &amp; Since the Close</h2>
+      <div class="story-body">
+        <p><strong>Wednesday&rsquo;s close.</strong> The S&amp;P 500 ended at 7,331.44 (&minus;0.84%), the Nasdaq Composite 24,729.82 (&minus;0.83%), the Dow 49,962.51 (&minus;0.98%) and the Russell 2000 2,645.18 (&minus;1.53%). All eleven sector funds fell. Since then: the Iran report, the copper proclamation and China&rsquo;s factory survey.</p>
+        <p><strong>Asia.</strong> Thin, on the last day of the year; Tokyo and Seoul were closed. Shanghai rose 0.76% to 3,610.97 and the Hang Seng 0.22% in a half-day session; Taipei fell 0.62% and Sydney 0.90%. Bloomberg reported that Fed minutes weighed on the region.</p>
+        <p><strong>Europe.</strong> Frankfurt is closed for New Year&rsquo;s Eve. At 6:17 AM the CAC 40 was 0.58% lower and the FTSE 100 flat, both in shortened sessions.</p>
+        <p><strong>Dollar.</strong> The dollar index is 107.04 after a new 52-week high of 107.32 overnight; reports describe its best year since 2024. The euro is $1.0595, near its low for the year; the pound $1.2717; the yen 162.50 per dollar, about 4% weaker on the year despite two rounds of intervention, as reported.</p>
+        <p><strong>Commodities and crypto.</strong> WTI $81.06 (+6.2%); copper $6.00 a pound (+10.5%); silver $42.22 (+4.8%); gold $3,563.60 (+0.8%); natural gas $2.72 (&minus;0.9%). Bitcoin is $51,021 on CoinGecko, up 4.4% in 24 hours and back above $50,000; ether $1,638 (+3.5%).</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-open">
+      <h2 id="s-open">Before the Open</h2>
+      <div class="story-body">
+        <p><strong>What futures are pricing.</strong> A fourth down day of modest size. S&amp;P 500 futures 7,364.25 (&minus;0.37%), Nasdaq-100 27,711 (&minus;0.39%), Dow 50,087 (&minus;0.45%), Russell 2000 2,653.50 (&minus;0.38%) at 6:04 AM against Wednesday&rsquo;s settlement; that points to an S&amp;P open near 7,304. Futures are not a guaranteed open, and in thin year-end trade a headline on Iran could move them a long way either way.</p>
+        <p><strong>Where the index stands.</strong> The S&amp;P 500 is 0.75% below its 50-day average and 0.95% below its 200-day on Yahoo&rsquo;s closes, and Wednesday&rsquo;s 7,302.78 low is the nearest marker. SPY is 1.0% below its 50-day and 1.2% below its 200-day; QQQ is on its 50-day and 2.9% below its 200-day; IWM 3.5% and 6.5% below. The equal-weight RSP slipped below its 50-day (&minus;0.6%) for the first time this week but stays 2.0% above its 200-day. SMH is 7.1% below its 50-day.</p>
+        <p><strong>The Treasury curve.</strong> Wednesday&rsquo;s official closes: 3-month 4.46%, 2-year 4.83%, 5-year 4.87%, 7-year 4.95%, 10-year 5.06%, 20-year 5.50%, 30-year 5.47%. 2s10s 23 basis points, 3m10y 60, 5s30s 60. Real 10-year 2.90%, breakeven 2.16%. This morning Bloomberg put the 10-year near 5.13%, and Yahoo&rsquo;s 10-year note futures were down about 0.6%, consistent with a rise of roughly 7&ndash;9 basis points; the official curve for today is published this afternoon. A move that size, on oil, would come mostly from inflation expectations rather than real yields (analysis).</p>
+        <p><strong>Volatility.</strong> VIX 17.63 at 6:17 AM, from Wednesday&rsquo;s 16.82 close. Wednesday&rsquo;s curve was 9-day 14.80, 30-day 16.82, 3-month 19.12 (VIX9D/VIX 0.88, VIX/VIX3M 0.88), still in contango; this morning&rsquo;s VIX against Wednesday&rsquo;s 3-month is 0.92, closer to flat. Short-dated protection is being bid up most.</p>
+        <p><strong>Credit.</strong> FRED&rsquo;s high-yield spread was 3.51 points on Dec. 29, the tightest this month; HYG fell 0.3% and LQD 0.1% Wednesday. Credit is still calmer than stocks.</p>
+        <p><strong>Oil, gold, dollar, bitcoin.</strong> WTI $81.06 (+6.2%) on the Iran report; gold $3,564, up 0.8% after Wednesday&rsquo;s 0.9% drop; the dollar index 107.04, at its high; bitcoin $51,021, up 4.4%.</p>
+        <p><strong>Positioning and flows.</strong> FINRA&rsquo;s file shows short-sale volume at 48.3% of reported volume Wednesday, unchanged from Tuesday; Nvidia 27.0%, Alphabet 26.6%, Micron 38.5%, Rubrik 58.3%, SpaceX 67.6%, Anthropic 68.1%. Daily short volume is not short interest, which is reported by settlement date and is two to three weeks stale. Index funds rebalance at today&rsquo;s close for Monday&rsquo;s S&amp;P index changes, and year-end window dressing can distort the last hour.</p>
+        <p><strong>The fragile assumption.</strong> That the Iran report stays a report. The market has spent the year fading Gulf headlines that did not cost barrels, and this morning&rsquo;s futures, only 0.4% lower with oil up 6%, are still doing that. A White House confirmation of strikes, or an Iranian move against Gulf shipping in reply, would test it during a session that ends early for bonds and is followed by a three-day close; a 10-year par yield printing above 5.15% this afternoon would show the bond market had stopped waiting.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><strong>Today.</strong> Initial jobless claims for the week to Dec. 26 at 8:30 AM, a day early for the holiday; the prior two weeks were 181,000 each. We found no published consensus, and holiday weeks are hard to seasonally adjust. China&rsquo;s official PMIs came out overnight (Top Stories). No other major U.S. release; the bond market closes at 2 PM.</p>
+        <p><strong>The Fed.</strong> Target range 4.00&ndash;4.25%. Wednesday&rsquo;s minutes said &ldquo;almost all participants&rdquo; expect further increases, a couple saw merit in a half-point move in December, and several raised their estimates of the neutral rate. The press feed carries nothing new since. Next decision Jan. 27.</p>
+        <p><strong>Treasury.</strong> No auction today. Wednesday&rsquo;s $75 billion 17-week bill sale drew bids of 3.15 times the amount offered. Announced for Jan. 5 issue: $90 billion of 4-week and $95 billion of 8-week bills; the 6-, 13- and 26-week bills for Jan. 7 are still unsized on TreasuryDirect. SOFR fixed at 4.21% on Dec. 29; year-end funding, usually the tightest day for overnight money, is the thing to watch in tomorrow&rsquo;s fix.</p>
+        <p><strong>Inflation, level and direction.</strong> November core CPI rose 0.24% on the month on FRED&rsquo;s seasonally adjusted index, while headline fell 0.08%; core PCE was 3.4% on the year and rising, as reported. Today&rsquo;s oil jump and the copper tariff both push on goods prices; neither touches the services inflation the minutes focused on.</p>
+        <p><strong>Labour.</strong> Payrolls were 159.21 million in November, 6,000 below October and roughly flat since September; unemployment 4.0%, from 4.1%. The minutes said officials took little signal from the November drop. The December jobs report is Jan. 8.</p>
+        <p><strong>Rates and credit.</strong> Nominal 10-year 5.06% at Wednesday&rsquo;s close, real 2.90%, breakeven 2.16%: Wednesday&rsquo;s small fall in nominal yields was all inflation expectations, as oil fell. Bloomberg said the 10-year is set to end the year above 5% for the first time since 2001. High-yield spread 3.51.</p>
+        <p><strong>Abroad.</strong> The ECB&rsquo;s Dec. 30 reference rates put the euro at $1.0597 and the yen at 162.53 per dollar; the yuan&rsquo;s fix was 6.6621. China&rsquo;s factory survey showed weaker demand despite the stronger yuan and reported car subsidies.</p>
+      </div>
+      <p class="story-sourceline">FRED (CPIAUCSL, CPILFESL, PAYEMS, UNRATE, ICSA, T10YIE, DFII10, SOFR, BAMLH0A0HYM2; <em>EOD official</em>) &middot; U.S. Treasury par and real yield curves (Dec 30) &middot; TreasuryDirect &middot; Federal Reserve (minutes; press feed) &middot; ECB via Frankfurter &middot; Bloomberg (10-year, as reported) &middot; SIFMA.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><strong>Copper and miners.</strong> Freeport-McMoRan $55.30 (+10.5%) and Southern Copper $149.77 (+7.3%) before the bell on the tariff, Reuters and Yahoo premarket quotes show. Freeport was 36% below its record close before Christmas, one outlet noted. Buyers of refined copper, from wire and cable makers to electrical-equipment and data-center builders, face higher U.S. prices from tomorrow (analysis).</p>
+        <p><strong>Energy.</strong> Exxon $164.72 before the bell, up 1.8% from $161.81, on the oil move. Energy shares fell 0.7% Wednesday as crude dropped. Airlines, which rose 1.6&ndash;1.9% Wednesday on cheaper fuel, are exposed to the reversal.</p>
+        <p><strong>Chips and AI.</strong> Nvidia $135.75 before the bell (&minus;0.7%), after a 2.5% fall to $136.67 Wednesday, 16% below its 50-day average; Micron fell for a fifth day to $698.22. The export law, S.&nbsp;6088, becomes law tomorrow without the president&rsquo;s signature; China&rsquo;s Commerce Ministry has promised countermeasures but named none in the reports we found. Security-software shares had two days of gains on the AI-lab breaches: Rubrik $164.62, SentinelOne $39.41, Palo Alto $522.92, CrowdStrike $272.10.</p>
+        <p><strong>Index changes and listings.</strong> IonQ joins the S&amp;P MidCap 400 on Monday, replacing Equitable Holdings, with index funds buying at today&rsquo;s close; IonQ has risen 14.7% in two days. Anthropic $153.37 (+2.0% Wednesday) ahead of its Jan. 5 lock-up expiry; SpaceX $151.00 (&minus;2.3%).</p>
+        <p><strong>Earnings and filings.</strong> No large company reports this week. Finnhub&rsquo;s first sizeable ones are Constellation Brands (before the open) and Jefferies (after the close) on Jan. 5, then TD Synnex, Worthington Steel, Commercial Metals and RPM on Jan. 6 and Lamb Weston on Jan. 7. We could not check new 8-K filings; this paper&rsquo;s access to SEC systems is paused.</p>
+      </div>
+      <p class="story-sourceline">Yahoo Finance (<em>EOD official</em> Dec 30; premarket quotes, thin) &middot; Reuters via Investing.com (miners) &middot; S&amp;P Dow Jones Indices (index changes) &middot; Washington Times, Asia News Network (Commerce Ministry, as reported) &middot; Finnhub (calendar).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-cal">
+      <h2 id="s-cal">Today&rsquo;s Calendar</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Thursday, Dec 31, and the days ahead. All times ET. Bond hours from SIFMA; launches from Launch Library 2; other dates as reported.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>8:30 AM</td><td class="txt"><strong>Initial jobless claims (week to Dec 26)</strong></td><td>&mdash;</td><td>181K</td></tr>
+            <tr><td>2:00 PM</td><td class="txt">Bond market early close (SIFMA)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>4:00 PM</td><td class="txt">Last stock session of 2026; index rebalancing at the close</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Fri</td><td class="txt">U.S. markets closed, New Year&rsquo;s Day; copper tariff (15%) and S.&nbsp;6088 take effect; Iran&rsquo;s ban on Israel-calling ships begins; Ukraine truce ends Jan 2</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun Jan 3</td><td class="txt">120th Congress convenes</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Mon Jan 4</td><td class="txt">S&amp;P index changes effective (IonQ to MidCap 400)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Thu Jan 7</td><td class="txt">Falcon 9, Amazon Leo LF-05 (6:49 PM, to be confirmed)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Fri Jan 8</td><td class="txt">December jobs report (8:30 AM); Falcon 9 USSF-494 (6:02 PM)</td><td>&mdash;</td><td>Payrolls &minus;6K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the day&rsquo;s most consequential scheduled event. The next Fed decision is Jan. 27.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>Oil.</strong> We put the chance that WTI&rsquo;s front month settles today above $78.00 at 62&ndash;75%. Basis: $81.06 this morning on the Iran report; against, a White House signal that no strike is imminent, which this market has faded into before.</p>
+        <p><strong>Copper miners.</strong> We put the chance that Freeport-McMoRan closes today above $53.00 at 62&ndash;75%. Basis: $55.30 before the bell, against Wednesday&rsquo;s $50.03; against, London copper already giving back much of its jump.</p>
+        <p><strong>Claims.</strong> We put the chance that initial jobless claims for the week to Dec. 26 are 200,000 or fewer at 60&ndash;72%. Basis: 181,000 in each of the past two weeks and 199,000 in the same holiday week last year; against, the holiday week&rsquo;s noisy seasonal adjustment.</p>
+        <p><strong>Calls already on the ledger.</strong> For today: the S&amp;P 500 closes above 7,331.44 (45&ndash;57%), with futures now 0.4% lower; the 10-year par yield is 5.05% or higher (52&ndash;65%), with reports putting it near 5.13%; the VIX closes below 17.50 (55&ndash;68%), with this morning&rsquo;s 17.63 above the line. China&rsquo;s factory index came in at 49.5, so the call that it would be at or above 49.4 came true. China naming a specific measure against the chip law by Jan. 5 (30&ndash;45%) and another U.S. strike on Cuba by Jan. 3 (15&ndash;30%) stand.</p>
+        <p><strong>The bigger risks.</strong> U.S. strikes on Iran and Iranian retaliation against Gulf shipping or Saudi facilities; a 10-year yield moving toward its 52-week high with oil; a further slide in AI-linked shares; a named Chinese measure when the chip law starts; a second U.S. strike on Cuba; a breakdown of the Ukraine truce.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><strong>Iran.</strong> The White House debate over new strikes (Top Stories) follows Monday&rsquo;s strikes on Cuba, and comes days before a Congress with Democratic majorities in both chambers convenes on Jan. 3. War-powers votes on Cuba are expected early in the session; any action on Iran would feed the same fight.</p>
+        <p><strong>Cuba.</strong> The president sent Congress a formal war-powers notification on the Cuba strikes, saying no U.S. ground forces took part, NBC News reported. He says the U.S. is having &ldquo;extremely good talks&rdquo; with Cuba; Cuba&rsquo;s deputy foreign minister said there are no negotiations, according to CBS News and CNN. Thousands of Americans are thought to be stranded after flights were cancelled, and Havana has set no departure date for U.S. diplomats in the reports we found. Pope Leo called for urgent dialogue and Switzerland offered to mediate.</p>
+        <p><strong>Trade and tech law.</strong> Two measures take effect tomorrow: the copper tariff (Top Stories) and S.&nbsp;6088, the Export Controls Modernization Act, which bundles chip-tracking, AI-oversight and AI model-theft provisions and becomes law without the president&rsquo;s signature.</p>
+      </div>
+      <p class="story-sourceline">NBC News (war-powers letter) &middot; CBS News, CNN (Cuba talks, as reported) &middot; Reuters (S.&nbsp;6088 timing, as reported earlier).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><strong>Iran and the Gulf.</strong> Iran has not responded publicly to the Times report in the coverage we found. UKMTO&rsquo;s tally of tanker incidents in the Strait of Hormuz this month stands at 11. The Houthi order for ships to leave seven Saudi Red Sea ports, including both Yanbu terminals and Jazan, stands, and Aramco has reported nothing on the Jazan tanker strike or the claimed hit east of Yanbu, the western end of the pipeline Saudi Arabia uses to bypass Hormuz.</p>
+        <p><strong>Ukraine.</strong> Truce, accusations and the last day of the swap (Top Stories); Kremlin aide Ushakov points to new talks in January.</p>
+        <p><strong>China.</strong> No named countermeasure to the U.S. chip law ahead of its start; the Commerce Ministry&rsquo;s Dec. 22 and Dec. 25 statements warned of supply-chain disruption without specifics.</p>
+      </div>
+      <p class="story-sourceline">The National, Particle (UKMTO and Houthi notices, as reported) &middot; Reuters via U.S. News (Ukraine) &middot; Washington Times, Business Today Malaysia (MOFCOM, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><strong>The AI-lab breaches.</strong> The source Reuters cited on Anthropic said the blocked attempts had no impact on its source code, customer or employee data, models or model weights, according to coverage on Wednesday; Anthropic has published no statement we found, and Reuters could not say whether the same actor targeted both companies. Google has still not said whether the code stolen for Gemini 4 Hydrogen and Gemini 4 Carbon included model weights, the question that decides how serious the theft is.</p>
+        <p><strong>New rules tomorrow.</strong> The federal export law adds an AI model-theft offence and chip location-tracking, and a batch of state AI laws takes effect on Jan. 1, as reported. The copper tariff raises a cost for the power and cooling build-out behind data centers (Business &amp; Earnings).</p>
+      </div>
+      <p class="story-sourceline">Reuters via TipRanks, MLQ, Seoul Economic Daily (Anthropic, <em>single source</em>) &middot; Claims Journal, BleepingComputer (Google breach) &middot; MLex (state AI laws, as reported earlier).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><strong>USSF-494 slips again.</strong> The Falcon 9 Space Force launch from Vandenberg, once set for Dec. 29 and then Jan. 3, is now listed for Friday, Jan. 8, at 6:02 PM Eastern on Launch Library 2; we found no stated reason. Before it, a Falcon 9 with Amazon&rsquo;s fifth batch of Leo broadband satellites is penciled in for Jan. 7.</p>
+        <p><strong>Ahead.</strong> Japan&rsquo;s H3 with an intelligence-gathering satellite on Jan. 10; NROL-159 on a Falcon 9 on Jan. 12; Boeing&rsquo;s Starliner-1 on an Atlas V on Jan. 19; Europe&rsquo;s Ariane 6 with the Metop-SG B1 weather satellite at the end of January.</p>
+        <p><strong>The stocks.</strong> SpaceX $151.00 (&minus;2.3% Wednesday); Rocket Lab $53.46 (&minus;0.4%); AST SpaceMobile $25.19 (&minus;4.8%), 60% below its 200-day average.</p>
+      </div>
+      <p class="story-sourceline">Launch Library 2 (fetched this morning) &middot; Yahoo Finance (<em>EOD official</em> Dec 30).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <div class="weather">
+        <div class="weather-now">
+          <p class="weather-place">Bridgeville &middot; South Hills</p>
+          <p class="weather-temp">43&deg;<small>high</small></p>
+          <p class="weather-desc">Sunny; southwest wind 1&ndash;5 mph</p>
+        </div>
+        <div class="weather-days">
+          <div class="weather-day">
+            <b>Today</b>
+            <span class="hi">43&deg;</span> <span class="lo">&mdash;</span>
+            <span class="sky">Sunny</span>
+          </div>
+          <div class="weather-day">
+            <b>Tonight</b>
+            <span class="hi">&mdash;</span> <span class="lo">26&deg;</span>
+            <span class="sky">Mostly cloudy</span>
+          </div>
+          <div class="weather-day">
+            <b>New Year&rsquo;s Day</b>
+            <span class="hi">45&deg;</span> <span class="lo">&mdash;</span>
+            <span class="sky">Partly sunny</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p><span class="local-place">Pittsburgh &middot; Allegheny County</span> <strong>The county enters 2027 with a budget but no deal with the sheriff.</strong> County Council approved a budget of nearly $3 billion for 2027 without raising property taxes for a second year, TribLive reported in a year-end review, but it adds nothing toward the county&rsquo;s pension shortfall of more than $1.4 billion, and talks between the county administration and the sheriff&rsquo;s office have stalled, leaving the dispute unresolved going into the new year. Separately, a woman was killed Wednesday after falling from the curb into the path of a Pittsburgh Regional Transit bus on Fifth Avenue downtown, the Post-Gazette reported.</p>
+        <p><span class="local-place">Pennsylvania</span> <strong>The corporate income tax falls to 6.99% tomorrow.</strong> Pennsylvania&rsquo;s corporate net income tax rate drops to 6.99% on Jan. 1 under the step-down schedule set in the 2022 budget, which has cut the rate half a point a year from 9.99%, according to a Northeast Times roundup of new laws. The same roundup says the state&rsquo;s annual road-user charge on electric and plug-in hybrid vehicles begins adjusting for inflation on Jan. 1.</p>
+      </div>
+      <p class="small muted">We found nothing material from Bridgeville or South Fayette this morning. Sources: TribLive, Pittsburgh Post-Gazette, Northeast Times (as reported).</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Risk-off into the year-end, with an oil shock</span> <b>For risk:</b> high-yield spread 3.51, the month&rsquo;s tightest; the VIX curve still in contango; RSP 2.0% above its 200-day; claims 181,000; the S&amp;P still up 7.1% for the year; China&rsquo;s factory index edging up. <b>Against:</b> a third straight loss and a close below the week&rsquo;s range; only 27.0% of stocks above their 50-session trend and 76% of Wednesday&rsquo;s volume in falling stocks; minutes pointing to more and possibly larger increases; WTI up 6% on Iran; the 10-year reported near 5.13%; the dollar at a 52-week high; copper tariffs adding to goods costs. Confidence: low (thin holiday trade, headline risk). Change since last night: weaker.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance, <em>Previous close</em> Dec 30; change vs Dec 29 close; moving averages from Yahoo daily closes.</caption>
+<thead><tr><th class="txt">Index / fund</th><th>Close</th><th>Change %</th><th>vs 50-day</th><th>vs 200-day</th><th>52-week low</th><th>52-week high</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,331.44</td><td class="down">&minus;0.84</td><td class="down">&minus;0.75</td><td class="down">&minus;0.95</td><td>6,316.91</td><td>7,844.52</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>24,729.82</td><td class="down">&minus;0.83</td><td class="down">&minus;0.15</td><td class="down">&minus;2.48</td><td>20,690.25</td><td>27,722.75</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>49,962.51</td><td class="down">&minus;0.98</td><td class="down">&minus;1.75</td><td class="down">&minus;1.90</td><td>45,057.28</td><td>54,744.33</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,645.18</td><td class="down">&minus;1.53</td><td class="down">&minus;3.29</td><td class="down">&minus;6.33</td><td>2,404.99</td><td>3,069.71</td></tr>
+<tr><td class="txt">SPY</td><td>729.61</td><td class="down">&minus;0.90</td><td class="down">&minus;0.96</td><td class="down">&minus;1.15</td><td>629.28</td><td>781.62</td></tr>
+<tr><td class="txt">QQQ</td><td>669.63</td><td class="down">&minus;0.75</td><td class="down">&minus;0.08</td><td class="down">&minus;2.91</td><td>555.60</td><td>762.86</td></tr>
+<tr><td class="txt">IWM</td><td>262.45</td><td class="down">&minus;1.55</td><td class="down">&minus;3.49</td><td class="down">&minus;6.48</td><td>238.69</td><td>305.18</td></tr>
+<tr><td class="txt">DIA</td><td>498.80</td><td class="down">&minus;0.99</td><td class="down">&minus;1.84</td><td class="down">&minus;2.03</td><td>450.44</td><td>546.75</td></tr>
+<tr><td class="txt">RSP (equal weight)</td><td>215.38</td><td class="down">&minus;0.92</td><td class="down">&minus;0.58</td><td class="up">+2.03</td><td>187.36</td><td>224.20</td></tr>
+<tr><td class="txt">SMH (semiconductors)</td><td>437.14</td><td class="down">&minus;1.55</td><td class="down">&minus;7.13</td><td class="down">&minus;17.54</td><td>359.86</td><td>671.83</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="data-table">
+<caption>Index futures, Yahoo Finance, <em>Delayed (+10 min)</em>, 6:04 AM ET Dec 31; change vs Dec 30 settlement.</caption>
+<thead><tr><th class="txt">Contract</th><th>Last</th><th>Change %</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500 (ES)</td><td>7,364.25</td><td class="down">&minus;0.37</td></tr>
+<tr><td class="txt">Nasdaq-100 (NQ)</td><td>27,711.00</td><td class="down">&minus;0.39</td></tr>
+<tr><td class="txt">Dow (YM)</td><td>50,087.00</td><td class="down">&minus;0.45</td></tr>
+<tr><td class="txt">Russell 2000 (RTY)</td><td>2,653.50</td><td class="down">&minus;0.38</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="data-table">
+<caption>Global indexes, Yahoo Finance: Asia <em>EOD official</em> Dec 31 local close unless marked; Europe <em>Delayed</em>, 6:17 AM ET Dec 31; change vs prior close.</caption>
+<thead><tr><th class="txt">Index</th><th>Level</th><th>Change %</th></tr></thead><tbody>
+<tr><td class="txt">Shanghai Composite</td><td>3,610.97</td><td class="up">+0.76</td></tr>
+<tr><td class="txt">Hang Seng (half day)</td><td>22,773.48</td><td class="up">+0.22</td></tr>
+<tr><td class="txt">Taiex</td><td>38,835.27</td><td class="down">&minus;0.62</td></tr>
+<tr><td class="txt">S&amp;P/ASX 200</td><td>8,994.50</td><td class="down">&minus;0.90</td></tr>
+<tr><td class="txt">Nikkei 225 (closed; Dec 30)</td><td>61,060.46</td><td class="up">+0.50</td></tr>
+<tr><td class="txt">Kospi (closed; Dec 30)</td><td>5,177.80</td><td class="down">&minus;1.16</td></tr>
+<tr><td class="txt">DAX (closed; Dec 30)</td><td>26,585.06</td><td class="up">+0.35</td></tr>
+<tr><td class="txt">CAC 40</td><td>8,356.16</td><td class="down">&minus;0.58</td></tr>
+<tr><td class="txt">FTSE 100</td><td>10,951.15</td><td class="up">+0.02</td></tr>
+</tbody></table></div>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>Massive grouped daily, <em>EOD official</em> Dec 30 (universe 5,596 U.S. stocks with price at least $1 and volume at least 100,000): 1,226 advancers, 4,215 decliners, 155 unchanged; up volume 2.94 billion shares, down volume 9.30 billion (24% up). Share above the 50-session exponential trend: 27.0%, from 33.5% on Dec 29 and 36.4% on Dec 28. The 200-session share is <em>Estimated &mdash; EMA proxy, accumulating history (110/200 sessions)</em> and not yet reported. The cumulative advance-decline line since July fell to &minus;24,246. Fund proxies Wednesday: RSP &minus;0.92% against SPY &minus;0.90%, IWM &minus;1.55%. Unlike Tuesday, the average stock did as badly as the index, and small caps worse.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Sectors</summary>
+          <p>Select Sector SPDR funds (Yahoo Finance, <em>Previous close</em> Dec 30, change vs Dec 29): health care &minus;0.56%, consumer discretionary &minus;0.62%, technology &minus;0.63%, energy &minus;0.70%, industrials &minus;0.73%, financials &minus;0.96%, staples &minus;1.28%, real estate &minus;1.29%, communication services &minus;1.31%, utilities &minus;1.35%, materials &minus;1.70%. Against 50-day averages, communication services (+5.9%), real estate (+1.2%) and industrials (+0.9%) lead; materials (&minus;3.7%), staples (&minus;2.1%) and technology (&minus;1.6%) lag. This morning&rsquo;s oil and copper moves favour energy and materials at the open.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Watchlists</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>Yahoo Finance &middot; <em>Previous close</em> Dec 30; change vs Dec 29 close.</caption>
+<thead><tr><th class="txt">Ticker</th><th>Close</th><th>Day %</th><th>vs 50-day</th><th>vs 200-day</th></tr></thead><tbody>
+<tr><td class="txt">NVDA</td><td>136.67</td><td class="down">&minus;2.46</td><td class="down">&minus;15.95</td><td class="down">&minus;30.77</td></tr>
+<tr><td class="txt">AMD</td><td>473.05</td><td class="down">&minus;0.82</td><td class="down">&minus;1.76</td><td class="up">+2.32</td></tr>
+<tr><td class="txt">AVGO</td><td>393.69</td><td class="down">&minus;1.08</td><td class="up">+15.16</td><td class="up">+6.28</td></tr>
+<tr><td class="txt">MU</td><td>698.22</td><td class="down">&minus;1.98</td><td class="down">&minus;8.74</td><td class="down">&minus;14.27</td></tr>
+<tr><td class="txt">TSM</td><td>341.38</td><td class="down">&minus;0.35</td><td class="down">&minus;8.12</td><td class="down">&minus;15.08</td></tr>
+<tr><td class="txt">ASML</td><td>1,367.67</td><td class="down">&minus;0.55</td><td class="down">&minus;3.86</td><td class="down">&minus;14.08</td></tr>
+<tr><td class="txt">AMAT</td><td>291.13</td><td class="down">&minus;2.32</td><td class="down">&minus;15.05</td><td class="down">&minus;34.16</td></tr>
+<tr><td class="txt">LRCX</td><td>175.84</td><td class="down">&minus;2.97</td><td class="down">&minus;15.16</td><td class="down">&minus;36.83</td></tr>
+<tr><td class="txt">KLAC</td><td>137.29</td><td class="down">&minus;1.53</td><td class="down">&minus;6.07</td><td class="down">&minus;24.29</td></tr>
+<tr><td class="txt">INTC</td><td>56.57</td><td class="down">&minus;1.62</td><td class="down">&minus;9.91</td><td class="down">&minus;36.43</td></tr>
+<tr><td class="txt">CDNS</td><td>272.15</td><td class="down">&minus;2.46</td><td class="down">&minus;12.25</td><td class="down">&minus;17.33</td></tr>
+<tr><td class="txt">SNPS</td><td>411.41</td><td class="down">&minus;1.97</td><td class="down">&minus;6.89</td><td class="down">&minus;6.72</td></tr>
+<tr><td class="txt">ANT</td><td>153.37</td><td class="up">+2.02</td><td class="flat">&mdash;</td><td class="flat">&mdash;</td></tr>
+<tr><td class="txt">AAPL</td><td>339.98</td><td class="down">&minus;1.00</td><td class="down">&minus;1.64</td><td class="up">+8.39</td></tr>
+<tr><td class="txt">MSFT</td><td>462.17</td><td class="up">+0.07</td><td class="down">&minus;5.94</td><td class="up">+2.38</td></tr>
+<tr><td class="txt">AMZN</td><td>271.84</td><td class="down">&minus;0.78</td><td class="up">+5.06</td><td class="up">+7.94</td></tr>
+<tr><td class="txt">GOOGL</td><td>282.05</td><td class="down">&minus;1.23</td><td class="down">&minus;2.44</td><td class="down">&minus;15.46</td></tr>
+<tr><td class="txt">META</td><td>705.19</td><td class="down">&minus;2.34</td><td class="up">+8.66</td><td class="up">+11.75</td></tr>
+<tr><td class="txt">TSLA</td><td>387.54</td><td class="up">+0.86</td><td class="up">+0.81</td><td class="up">+2.31</td></tr>
+<tr><td class="txt">SPCX</td><td>151.00</td><td class="down">&minus;2.27</td><td class="up">+6.39</td><td class="flat">&mdash;</td></tr>
+<tr><td class="txt">ORCL</td><td>113.42</td><td class="down">&minus;1.60</td><td class="down">&minus;2.17</td><td class="down">&minus;23.06</td></tr>
+<tr><td class="txt">PANW</td><td>522.92</td><td class="up">+3.00</td><td class="up">+31.00</td><td class="up">+63.99</td></tr>
+<tr><td class="txt">CRWD</td><td>272.10</td><td class="up">+3.41</td><td class="up">+12.97</td><td class="up">+39.86</td></tr>
+<tr><td class="txt">RBRK</td><td>164.62</td><td class="up">+10.17</td><td class="up">+38.46</td><td class="up">+84.80</td></tr>
+<tr><td class="txt">S</td><td>39.41</td><td class="up">+7.74</td><td class="up">+44.56</td><td class="up">+91.93</td></tr>
+<tr><td class="txt">IONQ</td><td>33.92</td><td class="up">+5.83</td><td class="up">+13.53</td><td class="down">&minus;15.86</td></tr>
+<tr><td class="txt">MP</td><td>42.05</td><td class="down">&minus;1.68</td><td class="up">+11.81</td><td class="down">&minus;16.35</td></tr>
+<tr><td class="txt">USAR</td><td>6.63</td><td class="down">&minus;8.43</td><td class="down">&minus;10.65</td><td class="down">&minus;58.73</td></tr>
+<tr><td class="txt">LMT</td><td>634.31</td><td class="up">+1.11</td><td class="up">+4.99</td><td class="up">+12.80</td></tr>
+<tr><td class="txt">XOM</td><td>161.81</td><td class="down">&minus;0.63</td><td class="down">&minus;2.01</td><td class="up">+2.55</td></tr>
+<tr><td class="txt">JPM</td><td>308.22</td><td class="down">&minus;0.95</td><td class="down">&minus;4.55</td><td class="down">&minus;5.59</td></tr>
+<tr><td class="txt">COIN</td><td>93.30</td><td class="down">&minus;3.22</td><td class="down">&minus;21.84</td><td class="down">&minus;42.43</td></tr>
+<tr><td class="txt">MSTR</td><td>62.42</td><td class="down">&minus;0.30</td><td class="down">&minus;34.39</td><td class="down">&minus;49.30</td></tr>
+<tr><td class="txt">RKLB</td><td>53.46</td><td class="down">&minus;0.39</td><td class="down">&minus;3.36</td><td class="down">&minus;29.39</td></tr>
+<tr><td class="txt">ASTS</td><td>25.19</td><td class="down">&minus;4.84</td><td class="down">&minus;18.44</td><td class="down">&minus;60.38</td></tr>
+</tbody></table></div>
+          <p class="small muted">SPCX trading history begins 2026-06-12, so it has no 200-day average; ANT history begins at its November IPO, so it has neither.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S. Treasury daily par and real yield curves &middot; <em>EOD official</em> Dec 30 &middot; change in basis points vs Dec 29.</caption>
+<thead><tr><th class="txt">Tenor</th><th>Par yield</th><th>1D</th><th>Real yield</th><th>1D</th></tr></thead><tbody>
+<tr><td class="txt">1-month</td><td>4.33%</td><td class="down">&minus;1</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">3-month</td><td>4.46%</td><td class="down">&minus;1</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">6-month</td><td>4.62%</td><td class="down">&minus;1</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">1-year</td><td>4.74%</td><td class="down">&minus;1</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">2-year</td><td>4.83%</td><td class="down">&minus;2</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="txt">5-year</td><td>4.87%</td><td class="down">&minus;2</td><td>2.72%</td><td class="down">&minus;1</td></tr>
+<tr><td class="txt">7-year</td><td>4.95%</td><td class="down">&minus;2</td><td>2.80%</td><td class="flat">0</td></tr>
+<tr><td class="txt">10-year</td><td>5.06%</td><td class="down">&minus;1</td><td>2.90%</td><td class="up">+1</td></tr>
+<tr><td class="txt">20-year</td><td>5.50%</td><td class="up">+1</td><td>3.16%</td><td class="up">+2</td></tr>
+<tr><td class="txt">30-year</td><td>5.47%</td><td class="up">+1</td><td>3.31%</td><td class="up">+2</td></tr>
+</tbody></table></div>
+          <p>Spreads (Treasury, Dec 30): 2s10s +23bp, 3m10y +60bp, 5s30s +60bp. FRED T10YIE 2.16% and T10Y2Y 0.23 (Dec 30); DFII10 2.89% and DGS10 5.07% (Dec 29); SOFR 4.21% (Dec 29). Cboe 10-year yield index 5.056 at its Dec 30 close (Yahoo Finance, <em>Previous close</em>). 10-year note futures 105-07+ at 6:04 AM Dec 31, down about 0.6% (Yahoo Finance, <em>Delayed (+10 min)</em>); Bloomberg reported the cash 10-year near 5.13% (as reported). TLT $79.17 (&minus;0.35%), IEF $90.54 (+0.03%) (<em>Previous close</em> Dec 30). The MOVE index has no allowlisted free source and is not available.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 29): 3.51 percentage points, from 3.52 (Dec 28), 3.53 (Dec 24), 3.55 (Dec 23), 3.58 (Dec 22). HYG $76.08 (&minus;0.26%), LQD $102.67 (&minus;0.11%) (Yahoo Finance, <em>Previous close</em> Dec 30). Regional banks: KRE $60.10, 11.7% below its 50-day and just above its 52-week low of $59.88. Spreads have not followed stocks lower; regional banks have.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance: VIX 17.63 at 6:17 AM ET Dec 31 (<em>Delayed</em>), from 16.82 (<em>Previous close</em> Dec 30). Dec 30 closes: VIX9D 14.80, VIX3M 19.12. Term structure in contango: VIX9D/VIX 0.88, VIX/VIX3M 0.88 at the close; 0.92 using this morning&rsquo;s VIX. Put/call ratios and dealer gamma are not tracked. FINRA daily short-sale volume (<em>EOD official</em> Dec 30, consolidated NMS file): 48.3% of reported volume, unchanged from Dec 29. Watchlist: GOOGL 26.6%, NVDA 27.0%, LRCX 28.9%, MSTR 33.8%, AAPL 38.2%, MU 38.5%, TSLA 39.2%, COIN 39.8%, AMD 53.1%, S 54.3%, USAR 56.6%, RBRK 58.3%, SPCX 67.6%, ANT 68.1%. Daily short volume is not short interest; short interest is settlement-dated and two to three weeks stale.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Yahoo Finance (<em>Delayed</em>, about 6:22&ndash;6:32 AM ET Dec 31): ICE dollar index 107.04 (+0.04% vs Dec 30; 52-week high 107.32); EUR/USD 1.0595 (52-week low 1.0562); GBP/USD 1.2717; USD/JPY 162.50 (52-week high 163.98); USD/CNY 6.6527 (52-week low 6.648, a strong yuan). ECB reference rates via Frankfurter (<em>EOD official</em>, ECB reference Dec 30; per U.S. dollar): EUR 0.94366 (euro $1.0597), GBP 0.78747 (pound $1.2699), JPY 162.53, CNY 6.6621, CHF 0.86911, CAD 1.4441, AUD 1.5448, MXN 19.928, BRL 5.6718, INR 93.68.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Futures (Yahoo Finance, <em>Delayed (+10 min)</em>, 6:04 AM ET Dec 31, change vs Dec 30 settlement): WTI $81.06 (+6.16%), gold $3,563.60 (+0.85%), silver $42.22 (+4.82%), copper $6.0045 (+10.53%), natural gas $2.72 (&minus;0.91%). WTI settled $76.36 on Dec 30. Yahoo&rsquo;s continuous Brent series shows $89.42 against $87.03, but it appears to have rolled from the expiring February contract to March, so we use reported March Brent (about $88.80&ndash;89.40, up about 5%). Comex copper touched $6.4965 intraday, as reported. Funds (<em>Previous close</em> Dec 30): USO $130.31 (&minus;2.12%), GLD $322.23 (&minus;0.62%), XLE $62.67 (&minus;0.70%).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 6:35 AM ET Dec 31; 24-hour change): bitcoin $51,021 (+4.43%), ether $1,638.34 (+3.47%), solana $61.01 (+0.78%), cardano $0.1284 (+2.33%). Total market value $1.864 trillion; bitcoin dominance 54.9%. Grayscale Bitcoin Mini Trust $21.30 (+0.66%), GBTC $37.12 (+0.65%) (<em>Previous close</em> Dec 30).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Factors &amp; cross-asset</summary>
+          <p>Equal weight matched cap weight Wednesday (RSP &minus;0.92%, SPY &minus;0.90%), ending its run of outperformance; small caps lagged (IWM &minus;1.55%). This morning&rsquo;s mix &mdash; oil, copper and silver sharply higher, stocks and bonds lower, the dollar at a high &mdash; is a supply-and-policy shock to costs rather than a growth signal (analysis).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Earnings</summary>
+          <p>No large-company reports this week. Finnhub&rsquo;s calendar by expected revenue: TD Synnex (Jan 6, before the open), Worthington Steel (Jan 6, after the close), Commercial Metals and RPM (Jan 6), Constellation Brands (Jan 5, before the open), Jefferies (Jan 5, after the close), Lamb Weston (Jan 7), PriceSmart and Acuity (Jan 6), MSC Industrial (Jan 5), Carter&rsquo;s (Jan 7).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect results, week of Dec 28: 2-year $69B at 4.864% (bid-to-cover 2.47), 5-year $70B at 4.888% (2.26), 7-year $44B at 4.985% (2.30); bills: 17-week $75B (3.15), 13-week $95B (2.92), 26-week $82B (3.02), 6-week $90B (2.84). Announced: 4-week $90B and 8-week $95B (issue Jan 5); 6-, 13- and 26-week bills (issue Jan 7), sizes to come. No auction Dec 31; the bond market closes at 2 PM (SIFMA). SOFR 4.21% (Dec 29).</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> The U.S. Treasury par and real yield curves; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve press feed; Yahoo Finance (index levels, closes, futures, premarket quotes, VIX, dollar, global indexes); CoinGecko; ECB reference rates via Frankfurter; Massive (whole-market breadth); FINRA (short-sale volume); Finnhub; Launch Library 2; the National Weather Service; SIFMA; China&rsquo;s National Bureau of Statistics as reported; reporting from the New York Times, Reuters, Bloomberg, Axios, the Associated Press, NBC News, CBS News, CNN, Mining.com, TribLive, the Post-Gazette and others named in the source lines. News research relied on search-result summaries rather than full articles, and we could not open the White House proclamation itself.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2026-12-30-pm.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
