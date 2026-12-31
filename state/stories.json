@@ -1,14 +1,64 @@
 {
  "stories": [
   {
-   "id": "iran-strikes-weighed-dec31",
-   "headline": "NYT (via Bloomberg, Hill, Seattle Times; Reuters could not verify): Trump 'seriously weighing' new round of major Iran strikes, no decision; advisers split on retaliation/energy; Axios: Mar-a-Lago NSC meeting, aim to force talks. WTI 81.06 (+6.2%) 6:04 AM, Brent Mar ~88.8-89.4 (+5%)",
+   "id": "pps-2027-budget",
+   "headline": "Pittsburgh Public Schools 2027 budget ~$738.6M (PG; WPXI $736.1M), 7-2, no tax increase, ~$10M from fund balance; Walters 4-yr contract 5-4.",
    "status": "New",
-   "rationale": "Lead: oil + rates; forecast am-1",
+   "rationale": "Local Pittsburgh beat",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "last_report": "reports/2026/12/2026-12-31-am.html",
-   "updated": "2026-12-31-am"
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
+  },
+  {
+   "id": "ukraine-swap-truce-dec31",
+   "headline": "Final 350-for-350 leg done Dec 31 (US/UAE brokered), week total 1,400; ~500 each planned ~Jan 7; Russia alleges 420 violations but \"reduced intensity of fire\"; truce to Jan 2; next Jan 6-8.",
+   "status": "Materially changed",
+   "rationale": "World",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
+  },
+  {
+   "id": "copper-tariff-232",
+   "headline": "Copper 15% tariff on refined imports from Jan 1 (30% 2028). Comex front ~$6.02 (+10.8%) Dec 31; FCX +12.5% to 56.30 (3.2x vol), HBM +13.1%, SCCO +4.5%. am-2 correct.",
+   "status": "Developing",
+   "rationale": "Commodities/miners",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
+  },
+  {
+   "id": "anthropic-grok-distillation",
+   "headline": "NYT (Dec 30): SpaceX engineers used Claude to train Grok; Musk: \"microscopic\"; Anthropic declined comment. ANT -5.65% to 144.70 Dec 31; 303M-share lockup Jan 5. SpaceX Grok 5 beta (Ultra, $2/$6 per M tokens).",
+   "status": "New",
+   "rationale": "AI + listed-stock impact",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
+  },
+  {
+   "id": "sp500-yearend-2026",
+   "headline": "S&P 500 -0.90% to 7,265.61 Dec 31, 4th straight loss, low 7,217.92 at 12:50; 2026 +6.14% (smallest since 2022 per AP/Local10), Nasdaq +5.38%, Dow +3.03%, R2K +5.62%; week -2.2%. Energy XLE +40.3% year.",
+   "status": "Developing",
+   "rationale": "Year-end tape; forecast pm-1",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
+  },
+  {
+   "id": "iran-strikes-weighed-dec31",
+   "headline": "Trump to Axios: \"We haven't made a decision\" on new Iran strikes; no WH/Pentagon statement; Iran threatens broader retaliation. WTI settled 80.87 (+5.9%), Brent 90.33 (+7%) per CNBC; 2026 Brent ~+47%, WTI ~+41% (Reuters tally). 10Y par 5.21 (+15bp), 2Y 4.98 (+15), real 10Y 3.01 (+11).",
+   "status": "Materially changed",
+   "rationale": "Lead pm: oil + rates; forecasts pm-2, pm-3, pm-4",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "last_report": "reports/2026/12/2026-12-31-pm.html",
+   "updated": "2026-12-31-pm"
   },
   {
    "id": "copper-tariff-dec31",
@@ -41,32 +91,12 @@
    "updated": "2026-12-31-am"
   },
   {
-   "id": "fomc-minutes-dec30",
-   "headline": "Minutes Dec 8-9: 'almost all' see further hikes; a couple saw merit in 50bp, a couple say >25bp steps could come; several raised neutral-rate estimates; many fear entrenched inflation. S&P -0.84% to 7,331.44 (3rd loss, below 7,376.74 range low); low 7,302.78 at 2:35 PM; 10Y 5.06 (-1), 2Y 4.83 (-2)",
-   "status": "Materially changed",
-   "rationale": "Lead: Fed path + market break; forecasts pm-1..pm-3",
-   "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
-   "last_report": "reports/2026/12/2026-12-30-pm.html",
-   "updated": "2026-12-30-pm"
-  },
-  {
    "id": "oil-eia-build-dec30",
    "headline": "EIA week to Dec 25: crude +5M to 428.3M (poll -2.1M), adjustment ~2.7M; gasoline -0.46M, distillates +4.4M; util 97.3%. WTI settles 76.36 (-3.3%), Brent 87.03 (-2.6%) per Reuters. UKMTO: projectile hit tanker at Aramco Jazan refinery; Saudi damage from Houthi claims unconfirmed",
    "status": "Continuing",
    "rationale": "Market-moving oil; graded am-1, am-2 correct",
    "first_seen": "2026-12-30",
    "last_seen": "2026-12-31",
-   "last_report": "reports/2026/12/2026-12-30-pm.html",
-   "updated": "2026-12-30-pm"
-  },
-  {
-   "id": "ai-lab-breaches-cyber-rally-dec30",
-   "headline": "Reuters (single source): Anthropic blocked break-in attempts similar to Google Gemini code theft; Mistral incident earlier. Cyber rally: RBRK +10.2%, NTSK +8.2%, S +7.7%, BB +11.7%, CRWD +3.4%, PANW +3.0% (52w hi 535.85); Benzinga ~$61B added. ANT +2.0% 153.37, GOOGL -1.2% 282.05",
-   "status": "Developing",
-   "rationale": "Sector move + AI security; graded am-3 wrong",
-   "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
    "last_report": "reports/2026/12/2026-12-30-pm.html",
    "updated": "2026-12-30-pm"
   },
@@ -79,6 +109,26 @@
    "last_seen": "2026-12-31",
    "last_report": "reports/2026/12/2026-12-31-am.html",
    "updated": "2026-12-31-am"
+  },
+  {
+   "id": "fomc-minutes-dec30",
+   "headline": "Minutes Dec 8-9: 'almost all' see further hikes; a couple saw merit in 50bp, a couple say >25bp steps could come; several raised neutral-rate estimates; many fear entrenched inflation. S&P -0.84% to 7,331.44 (3rd loss, below 7,376.74 range low); low 7,302.78 at 2:35 PM; 10Y 5.06 (-1), 2Y 4.83 (-2)",
+   "status": "Materially changed",
+   "rationale": "Lead: Fed path + market break; forecasts pm-1..pm-3",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
+  },
+  {
+   "id": "ai-lab-breaches-cyber-rally-dec30",
+   "headline": "Reuters (single source): Anthropic blocked break-in attempts similar to Google Gemini code theft; Mistral incident earlier. Cyber rally: RBRK +10.2%, NTSK +8.2%, S +7.7%, BB +11.7%, CRWD +3.4%, PANW +3.0% (52w hi 535.85); Benzinga ~$61B added. ANT +2.0% 153.37, GOOGL -1.2% 282.05",
+   "status": "Developing",
+   "rationale": "Sector move + AI security; graded am-3 wrong",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "last_report": "reports/2026/12/2026-12-30-pm.html",
+   "updated": "2026-12-30-pm"
   },
   {
    "id": "waymo-penndot-driverless-dec28",
@@ -301,6 +351,16 @@
    "updated": "2026-12-29-am"
   },
   {
+   "id": "cuba-strike-dec28",
+   "headline": "Havana strike Dec 28: 'Phase 1'; officials: no further strikes planned; Jeffries: war powers resolution next week; Murkowski criticizes consultation; Cuba severed ties (see cuba-severs-ties-dec28)",
+   "status": "Continuing",
+   "rationale": "Major US/world story; damage unverified",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
+   "last_report": "reports/2026/12/2026-12-29-am.html",
+   "updated": "2026-12-29-am"
+  },
+  {
    "id": "megaspeed-charged-dec28",
    "headline": "Singapore filed two criminal-proceeds charges vs Megaspeed Dec 28 (SCMP et al.); 7th company charged; NVDA -~3% early then flat; Nvidia 10-Q Dec 9 discloses SEC/DOJ/Commerce probes",
    "status": "New",
@@ -371,16 +431,6 @@
    "updated": "2026-12-28-pm"
   },
   {
-   "id": "cuba-strike-dec28",
-   "headline": "Havana strike Dec 28: 'Phase 1'; officials: no further strikes planned; Jeffries: war powers resolution next week; Murkowski criticizes consultation; Cuba severed ties (see cuba-severs-ties-dec28)",
-   "status": "Continuing",
-   "rationale": "Major US/world story; damage unverified",
-   "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29",
-   "last_report": "reports/2026/12/2026-12-29-am.html",
-   "updated": "2026-12-29-am"
-  },
-  {
    "id": "s6088-law-unsigned-jan1",
    "headline": "Trump Dec 27 Truth Social: won't sign S.6088 but will let it become law (Reuters: Jan 1); called it damaging to China ties; reportedly warned GOP it makes Taiwan invasion 'inevitable', referred to Taiwan as part of China; NVDA -2.7%, MU -3.4% premarket; Kospi -2%",
    "status": "Materially changed",
@@ -421,6 +471,16 @@
    "updated": "2026-12-28-am"
   },
   {
+   "id": "s6088-chip-law-week",
+   "first_seen": "2026-12-26",
+   "headline": "S.6088 Export Controls Modernization Act: Senate Dec 20, House 331-0 Dec 21; Trump told NBC Dec 24 he will sign; deadline ~Jan 2; SMH -4.7% wk, CDNS -13.8%, SNPS -11.5%, AMAT/KLAC/LRCX -9%",
+   "status": "Continuing",
+   "rationale": "Week's lead; keep on watchlist: signature, Commerce rules, China response",
+   "last_seen": "2026-12-28",
+   "last_report": "reports/2026/12/2026-12-28-am.html",
+   "updated": "2026-12-28-am"
+  },
+  {
    "id": "week-dec28-supply-minutes",
    "headline": "Week of Dec 28: $69B 2y + $70B 5y Mon, $44B 7y Tue; FOMC minutes Wed 2 PM; claims Thu; closed Jan 1",
    "status": "Developing",
@@ -439,16 +499,6 @@
    "last_seen": "2026-12-27",
    "last_report": "reports/2026/12/2026-12-27-sun.html",
    "updated": "2026-12-27-sun"
-  },
-  {
-   "id": "s6088-chip-law-week",
-   "first_seen": "2026-12-26",
-   "headline": "S.6088 Export Controls Modernization Act: Senate Dec 20, House 331-0 Dec 21; Trump told NBC Dec 24 he will sign; deadline ~Jan 2; SMH -4.7% wk, CDNS -13.8%, SNPS -11.5%, AMAT/KLAC/LRCX -9%",
-   "status": "Continuing",
-   "rationale": "Week's lead; keep on watchlist: signature, Commerce rules, China response",
-   "last_seen": "2026-12-28",
-   "last_report": "reports/2026/12/2026-12-28-am.html",
-   "updated": "2026-12-28-am"
   },
   {
    "id": "china-countermeasure-watch",
@@ -549,57 +599,7 @@
    "last_seen": "2026-12-26",
    "last_report": "reports/2026/12/2026-12-26-sat.html",
    "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "china-mofcom-s6088-dec25",
-   "first_seen": "2026-12-25",
-   "headline": "China MOFCOM: will 'assuredly take resolute countermeasures' if S.6088 enacted; no measure named; rare-earth options reported (Reuters)",
-   "status": "Materially changed",
-   "rationale": "Lead: firmer wording on holiday; Monday chip/rare-earth read-through; truce-to-Jul 10 test",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-pm.html",
-   "updated": "2026-12-25-pm"
-  },
-  {
-   "id": "ukraine-xmas-truce-end-dec25",
-   "first_seen": "2026-12-25",
-   "headline": "First 48h Christmas truce ended Dec 25; Kremlin: no extension discussed; Zelenskyy/Europe asked for one; Russia MoD alleges 3,210 violations/24h (AP)",
-   "status": "Developing",
-   "rationale": "Peace-talk signal; New Year and Jan 6-8 pauses next",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-pm.html",
-   "updated": "2026-12-25-pm"
-  },
-  {
-   "id": "btc-dec25-pm",
-   "first_seen": "2026-12-25",
-   "headline": "Bitcoin ~49,644 at 4:30 PM ET Dec 25, off 50,209 morning high, +~10% since Dec 21",
-   "status": "Continuing",
-   "rationale": "Only full market trading on holiday",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-pm.html",
-   "updated": "2026-12-25-pm"
-  },
-  {
-   "id": "mastercard-holiday-2026",
-   "first_seen": "2026-12-25",
-   "headline": "Mastercard SpendingPulse: holiday retail ex-auto/gas +5.7% y/y Nov 1-Dec 20 (online +13.7%, in-store +2.9%), nominal",
-   "status": "New",
-   "rationale": "Consumer read; official Dec retail sales mid-Jan",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-pm.html",
-   "updated": "2026-12-25-pm"
-  },
-  {
-   "id": "cuba-decision-weeks",
-   "first_seen": "2026-12-25",
-   "headline": "No Cuba decision; Trump 'next couple of weeks'; Democratic war-powers resolution filed",
-   "status": "Continuing",
-   "rationale": "Geopolitical risk; Congress returns Jan 3",
-   "last_seen": "2026-12-25",
-   "last_report": "reports/2026/12/2026-12-25-pm.html",
-   "updated": "2026-12-25-pm"
   }
  ],
- "updated": "2026-12-30-pm"
+ "updated": "2026-12-31-pm"
 }
