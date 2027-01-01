@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Morning Brief — Fri, Jan 1, 2027 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2027-01-01",
+    "slot": "am",
+    "title": "Morning Brief — Fri, Jan 1, 2027",
+    "path": "reports/2027/01/2027-01-01-am.html",
+    "summary": "With U.S. markets closed for New Year's Day, a 15% copper tariff and the chip-export law took effect, the president said new strikes on Iran are not imminent as Tehran's Hormuz ban on Israel-calling ships began, South Korea's December exports doubled on chips, and bitcoin slipped below $50,000.",
+    "headlines": [
+      "Markets closed; copper tariff and chip-export law take effect",
+      "Trump: Iran strikes not imminent; Iran's Hormuz ban on Israel-calling ships begins",
+      "Korea's December exports double to a record on a 258% chip surge"
+    ],
+    "reading_minutes": 20,
+    "generated_at": "2027-01-01T06:38:20-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="am">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Morning Edition</p>
+      <h1>Markets shut for New Year&rsquo;s as a copper tariff and the chip-export law take effect</h1>
+      <p class="paper-dateline">
+        Friday, January 1, 2027 <span class="sep">&middot;</span> 20 min read
+      </p>
+      <p class="paper-standfirst">
+        With U.S. markets closed, 2027 opens with a 15% copper tariff, the chip-export law now in force, Iran&rsquo;s ban on ships that call at Israel in effect and the president saying new strikes on Iran are not imminent; South Korea&rsquo;s exports doubled in December on chips, bitcoin slipped below $50,000, and Pittsburgh gets a mild, partly sunny holiday.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Closed today.</b> U.S. stocks, bonds and CME futures are shut for New Year&rsquo;s Day, as are nearly all markets abroad. Thursday&rsquo;s closes stand: S&amp;P 500 7,265.61 (2026: +6.1%), 10-year Treasury 5.21%, WTI crude $80.87 settled. Futures reopen Sunday evening; stocks trade again Monday, Jan. 4.</li>
+          <li><b>Two laws start today.</b> The 15% tariff on refined copper imports and S.&nbsp;6088, the chip-export law that became law without the president&rsquo;s signature. China has promised countermeasures and named none.</li>
+          <li><b>Iran.</b> The president said Thursday that renewed strikes were not imminent but that &ldquo;Iran is misbehaving,&rdquo; and U.S. Central Command denied reports of overnight strikes. Iran&rsquo;s two-year ban on ships that call at Israeli ports begins today.</li>
+          <li><b>Chips abroad.</b> South Korea&rsquo;s December exports doubled from a year earlier to a record $141.3 billion; chip exports rose 258.5% and made up more than half the total.</li>
+          <li><b>Crypto.</b> Bitcoin was about $49,500 on CoinGecko this morning, down 2.9% in 24 hours.</li>
+          <li><b>Ukraine.</b> The New Year truce ends at about 4 PM Eastern today on both sides&rsquo; published terms; the Orthodox Christmas pause is next.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>A copper tariff and the chip-export law take effect as 2027 begins</h3>
+          <p class="story-deck">Neither has yet met a trading session: U.S. markets are closed until Monday, when copper buyers and chip stocks get their first look at both in force.</p>
+          <div class="story-body">
+            <p>The president&rsquo;s Section 232 proclamation puts a 15% tariff on imports of refined copper and copper-alloy products from today, rising to 30% in 2028; ore, concentrate and scrap are excluded, as Reuters and others reported this week. Traders moved before it started. New York copper futures rose 10.8% on Thursday to about $6.03 a pound, and Freeport-McMoRan, the largest U.S. producer, rose 12.5% on three times its usual volume. A tariff that applies only to imports makes metal already inside the country worth more than metal outside it, which is why New York prices ran far ahead of London&rsquo;s this week (analysis).</p>
+            <p>S.&nbsp;6088, the Export Controls Modernization Act of 2026, also takes effect. Congress passed it without dissent, and it became law without the president&rsquo;s signature after his ten-day window ran out, as Reuters reported. It writes limits on advanced AI chips and chipmaking tools into statute and, according to reports, narrows a president&rsquo;s ability to relax them in trade talks. The effect will be slower than the headline: the Chip Security Act&rsquo;s main requirements have up to a year to take effect and can be waived, and a 90-day national-security waiver could push some restrictions into the second half of 2027, AP reported.</p>
+            <p>China&rsquo;s Commerce Ministry said on Dec. 25 that it will take countermeasures, but it has named no step, target or date, and we found none announced overnight. Analysts quoted by the South China Morning Post and the Asia News Network expect an early warning first, with larger steps only if Washington begins to enforce the law. The levers most often mentioned are limits on rare-earth exports, antitrust reviews and China&rsquo;s unreliable-entity list. Beijing confirmed on Dec. 24 that the trade truce runs to July 10, 2027.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Both measures raise costs on the same industry. Copper goes into wiring, power equipment and data-center construction. The chip law limits where the most advanced hardware can be sold. Chip stocks ended 2026 lower for a fourth day, and SMH closed 8% below its 50-day average (analysis).
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              Monday&rsquo;s session; any Chinese announcement naming a countermeasure; Commerce Department guidance on how the law will be carried out.
+            </div>
+          </div>
+          <p class="story-sourceline">Reuters, BusinessToday (copper proclamation, as reported) &middot; AP via ABC News, PBS and The Washington Times; South China Morning Post; Asia News Network (chip law and China&rsquo;s response, as reported) &middot; Yahoo Finance (copper futures and Freeport, <em>Previous close</em> Dec 31).</p>
+        </article>
+
+        <article class="story">
+          <h3>Trump says new strikes on Iran are not imminent as Tehran&rsquo;s shipping ban begins</h3>
+          <p class="story-deck">Reports differ on when he will decide; Central Command called reports of overnight strikes &ldquo;fake news.&rdquo;</p>
+          <div class="story-body">
+            <p>A day after the New York Times reported that he was &ldquo;seriously weighing&rdquo; a new round of major strikes, the president told reporters on Thursday that renewed military action was not imminent, while saying &ldquo;Iran is misbehaving,&rdquo; according to The Jerusalem Post, Ynet and Arab News. He had told Axios earlier that &ldquo;we haven&rsquo;t made a decision.&rdquo; Overnight, U.S. Central Command told The Jerusalem Post: &ldquo;This is fake news. There are no American strikes in Iran tonight.&rdquo;</p>
+            <p>Accounts of the timing differ. The Jerusalem Post, citing sources, said he would decide &ldquo;within days&rdquo;; a Korean outlet cited diplomatic estimates that a decision could come as early as Jan. 3 <span class="flag">estimate, single source</span>. Iranian officials warned on Thursday that any resumption of the war would bring wider retaliation than before. Democratic lawmakers say they will move to limit new combat operations once the new Congress is sworn in on Sunday.</p>
+            <p>Separately, the Persian Gulf Strait Authority&rsquo;s ban takes effect today: any commercial ship from any country that calls at an Israeli port is barred from the Strait of Hormuz for 24 months. Before this, only ships with a direct Israeli link by flag, owner or charterer were barred. The authority has not said how it will track port calls, and ships can switch off the transponders that record them, Marine Insight and The Defense Post noted. The United States and Israel have not responded publicly.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Oil rose 6% and the 10-year yield 15 basis points on Thursday on the strike report alone. A decision over the long weekend would land on markets that cannot trade it until Sunday evening (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">The Jerusalem Post, Ynet, Arab News, Seoul Economic Daily (remarks and CENTCOM statement, as reported) &middot; Axios (Dec 31) &middot; Iran International, Marine Insight, The Defense Post (shipping ban, as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>South Korea&rsquo;s exports double to a record on an AI-chip surge</h3>
+          <p class="story-deck">December shipments reached $141.3 billion; semiconductors alone were $74.45 billion, up 258.5% from a year earlier.</p>
+          <div class="story-body">
+            <p>Exports rose 103.3% from a year earlier in December to $141.3 billion, the largest month on record, according to preliminary figures from the Ministry of Trade, Industry and Resources reported by The Korea Times and other outlets. Chip exports made up 52.7% of the total. For 2026, exports topped $1 trillion for the first time, at about $1.19 trillion, with chips at $534.2 billion, roughly triple the year before. Reports attribute the surge to AI data-center demand and much higher memory prices, and note that those prices have hurt demand for consumer electronics: exports of display panels and wireless equipment fell.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Korea reports first each month, so this is the earliest hard data on global chip demand for December. Demand was extraordinary even as U.S. chip stocks fell. For memory makers, Micron among them, the figures point to pricing power rather than a slowdown. Chip stocks&rsquo; weakness has been more about export rules and valuations than about sales (analysis).
+            </div>
+          </div>
+          <p class="story-sourceline">The Korea Times, Free Malaysia Today, VLSI.kr, Chip Dispatch (ministry figures, as reported; <em>Preliminary</em>).</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin slips back below $50,000</h3>
+          <p class="story-deck">It is the one big market trading through the holiday, and it fell about 3% overnight.</p>
+          <div class="story-body">
+            <p>Bitcoin was $49,500 on CoinGecko at about 6:30 AM, down 2.9% in 24 hours. Ether was $1,615 (&minus;1.4%) and solana $60.70 (&minus;0.6%). Crypto&rsquo;s total market value was about $1.80 trillion, with bitcoin 55.3% of it. Bitcoin was $49,387 at Thursday&rsquo;s U.S. close, so most of the 24-hour fall came before the close. It was $50,209 on Christmas morning and sits roughly half its 52-week high of $97,861 on Yahoo&rsquo;s data. We found no single news event behind the move.</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (<em>Live (CoinGecko aggregate)</em>) &middot; Yahoo Finance (daily series).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-overnight">
+      <h2 id="s-overnight">Overnight &amp; Since the Close</h2>
+      <div class="story-body">
+        <p><b>Since Thursday&rsquo;s close.</b> Stocks ended the year with a fourth straight loss: S&amp;P 500 7,265.61 (&minus;0.90%), Nasdaq Composite 24,493.17 (&minus;0.96%), Dow 49,520.78 (&minus;0.88%), Russell 2000 2,621.44 (&minus;0.90%). CME futures traded until about 5 PM and then shut for the holiday; S&amp;P futures&rsquo; last price was 7,306.00 and Nasdaq-100 futures 27,471.00. These are Thursday&rsquo;s prices, not overnight moves.</p>
+        <p><b>Abroad.</b> Tokyo, Shanghai, Hong Kong, Seoul and the European exchanges are all closed today; Japan stays shut until Monday. No major equity market has traded since Thursday.</p>
+        <p><b>Currencies.</b> Thin holiday trade kept the dollar firm. The euro was about $1.055 late Thursday evening, its weakest of the past year on Yahoo&rsquo;s data, and the dollar bought 162.55 yen at about 6:30 AM. The ECB publishes no reference rates today; Thursday&rsquo;s fix put the euro at $1.0585.</p>
+        <p><b>Crypto.</b> Bitcoin below $50,000 (Top Stories).</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-closed">
+      <h2 id="s-closed">Markets Closed &mdash; New Year&rsquo;s Day</h2>
+      <div class="story-body">
+        <p>The New York Stock Exchange, Nasdaq and the U.S. bond market are closed, and CME Globex does not trade today. None of the U.S. market figures in this edition are new; all are Thursday&rsquo;s. Stock-index futures reopen at 6 PM Eastern on Sunday, and regular trading resumes Monday, Jan. 4. Sunday night&rsquo;s futures prices are not a guaranteed guide to Monday&rsquo;s open.</p>
+        <p><b>What the tape was pricing at Thursday&rsquo;s close.</b> A costlier 2027. The 10-year Treasury ended at 5.21%, its highest year-end since 2001, with the real yield at 3.01% and the 10-year breakeven at 2.20%, so most of Thursday&rsquo;s rise was real rates rather than inflation expectations. The 2-year was 4.98%, the curve +23 basis points from 2s to 10s. The VIX closed at 17.69, with the 9-day at 15.28 and the 3-month at 19.80: still in contango, so the market is paying more for protection further out, though less steeply than at Christmas. The high-yield spread was 3.56 percentage points on Dec. 30, tight by history but off its December low, and HYG closed at a 52-week low. The dollar index ended at 107.45, a 52-week high. WTI settled at $80.87 and gold at about $3,589, far below this year&rsquo;s record. Bitcoin was about $49,400.</p>
+        <p><b>The most fragile assumption.</b> That the long weekend passes quietly on Iran. Thursday&rsquo;s session priced a decision as open but not imminent, and the president has said as much. What would invalidate it: a strike order before Sunday evening, a confirmed Iranian attack on a laden tanker under the new shipping ban, or a named Chinese countermeasure hitting chipmakers before Monday&rsquo;s open. Any of the three would meet markets that cannot react until futures reopen.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><b>No U.S. data today.</b> The year&rsquo;s last numbers stand. Jobless claims were 188,000 in the week to Dec. 26, up from 182,000 and still near multi-decade lows. November core PCE prices were 3.4% higher than a year earlier, with the 12-month rate still rising. The level of inflation is high and its direction is up. Layoffs are rare, but payrolls have been roughly flat since September, so what is missing is hiring.</p>
+        <p><b>The Fed.</b> The target range is 4.00&ndash;4.25% after December&rsquo;s increase. The minutes released Wednesday showed almost all officials expecting further increases. The Fed&rsquo;s press feed has nothing new since then. The next decision is Jan. 27, after the Jan. 8 jobs report and December&rsquo;s inflation figures.</p>
+        <p><b>Treasury.</b> The 13-week ($98 billion) and 26-week ($85 billion) bills and the 6-week bill ($95 billion) auction next week for Jan. 7 issue. The first long-dated supply of the year, 3-, 10- and 30-year securities for Jan. 15 settlement, is listed but not yet sized. It will meet a 10-year yield above 5.2% and a 30-year at 5.59%. SOFR was 4.20% on Dec. 30.</p>
+        <p><b>Rates, nominal and real.</b> Of Thursday&rsquo;s 15-basis-point rise in the 10-year, about 11 was real yield and about 4 inflation expectations, on Treasury&rsquo;s real curve and FRED&rsquo;s breakeven. A pure oil shock would mostly have lifted breakevens. A rise led by real yields is consistent with markets leaning toward the minutes&rsquo; message of a firmer Fed (analysis).</p>
+        <p><b>Abroad.</b> Korea&rsquo;s export boom (Top Stories) is the only significant release today. China&rsquo;s official December factory survey, released Thursday, was 49.5, up from 49.4 but still showing contraction, as reported.</p>
+      </div>
+      <p class="story-sourceline">U.S. Treasury par and real yield curves (Dec 31, <em>EOD official</em>) &middot; FRED (ICSA, T10YIE, SOFR, BAMLH0A0HYM2; <em>EOD official</em>) &middot; TreasuryDirect &middot; Federal Reserve press feed &middot; this paper&rsquo;s Dec 30&ndash;31 reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><b>Copper users and producers.</b> Domestic producers stand to gain from the tariff: Freeport-McMoRan ($56.30), Southern Copper ($145.92) and Hudbay. Buyers of imported refined copper, including wire, cable and electrical-equipment makers, face higher costs. Exposure is not direction; Monday will show how much of Thursday&rsquo;s move holds.</p>
+        <p><b>Chips.</b> The law&rsquo;s most exposed names are Nvidia ($134.85, down 27.7% in 2026), AMD, Micron ($680.03 after six straight losses), Broadcom and the equipment makers, with rare-earth producers MP Materials and USA Rare Earth tied to any Chinese response. Korea&rsquo;s figures argue that the demand behind these companies&rsquo; sales was intact at year-end (analysis).</p>
+        <p><b>Anthropic.</b> Up to 303 million shares can be sold from Tuesday, when the IPO lock-up expires, as reported. The stock closed Thursday at $144.70 after falling 5.7% on a Times report that SpaceX engineers used Claude to train Grok.</p>
+        <p><b>Earnings.</b> None today. Next week: Constellation Brands (Tuesday, before the open) and Jefferies (Tuesday, after the close); TD Synnex, RPM, Commercial Metals and Worthington Steel on Wednesday; Lamb Weston on Thursday, on Finnhub&rsquo;s calendar. We could not check new SEC filings; this paper&rsquo;s access to SEC systems is paused.</p>
+      </div>
+      <p class="story-sourceline">Yahoo Finance (<em>Previous close</em>, Dec 31) &middot; Finnhub (calendar) &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-cal">
+      <h2 id="s-cal">Today&rsquo;s Calendar</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>New Year&rsquo;s Day through Friday, Jan 8. All times ET. Auctions from TreasuryDirect; launches from Launch Library 2; earnings from Finnhub; others as reported.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>All day</td><td class="txt">U.S. stocks, bonds and CME futures closed; copper tariff, S.&nbsp;6088 and Iran&rsquo;s shipping ban take effect</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>~16:00</td><td class="txt">Ukraine&ndash;Russia New Year truce ends (both sides&rsquo; published terms)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sat</td><td class="txt">Rose Parade, postponed from today</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 12:00</td><td class="txt">120th Congress convenes</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 18:00</td><td class="txt">CME stock-index futures reopen</td><td>&mdash;</td><td>ES 7,306.00</td></tr>
+            <tr><td>Mon 9:30</td><td class="txt">First stock session of 2027; S&amp;P index changes effective</td><td>&mdash;</td><td>S&amp;P 7,265.61</td></tr>
+            <tr><td>Tue</td><td class="txt">Anthropic lock-up expiry (up to 303M shares); Constellation Brands, Jefferies earnings</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Thu 18:59</td><td class="txt">Falcon 9, Amazon Leo LF-05, Cape Canaveral</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Fri 8:30</td><td class="txt"><strong>December jobs report</strong></td><td>&mdash;</td><td>Payrolls &minus;6K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the most consequential scheduled event. The president has said he will decide his next steps on Iran in January; the next Fed decision is Jan. 27.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>A weekend strike.</strong> We put the chance that the U.S. strikes Iranian territory by the end of Sunday, Jan. 3, at 8&ndash;18%. Basis: the president said Thursday action is not imminent, and Central Command denied overnight reports; against, sources cited by The Jerusalem Post put a decision within days, and he ordered the Cuba strikes in the quiet week after Christmas.</p>
+        <p><strong>Bitcoin holds up.</strong> We put the chance that bitcoin is above $48,000 on CoinGecko at 4 PM on Monday, Jan. 4, at 58&ndash;70%. Basis: $49,500 now, about 3% above the threshold; against, weekend trade is thin, and risk assets sold off into year-end.</p>
+        <p><strong>Calls still open.</strong> From Thursday&rsquo;s closing edition: the S&amp;P 500 above 7,265.61 on Monday, 45&ndash;57%; the 10-year par yield 5.15% or higher on Monday, 58&ndash;70%; WTI settling above $78.00 on Monday, 58&ndash;70%; U.S. strikes on Iranian territory by Jan. 8, 20&ndash;35%; China naming a specific measure against the chip law by Jan. 5, 30&ndash;45%.</p>
+        <p><strong>The bigger risks.</strong> A strike on Iran and retaliation against Gulf shipping; an incident enforcing the new Hormuz ban; a named Chinese countermeasure; the Ukraine truce ending in a large strike; a 10-year yield moving toward its 52-week high near 5.36%.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><b>A new Congress on Sunday.</b> The 120th Congress, with Democratic majorities in both chambers, convenes at noon on Jan. 3. War-powers measures are expected early on the Dec. 28 strikes on Cuba, and Democratic lawmakers have said they will move to limit any resumed combat against Iran, as reported. Both would need the president&rsquo;s signature or a two-thirds override to bind him.</p>
+        <p><b>Rules that start today.</b> Beyond the copper tariff and the chip law, the Medicaid work requirements in the 2025 budget law begin on Jan. 1. States must start screening applicants, though Pennsylvania, New Jersey and Delaware have opted into a federal grace period, so no one there can lose coverage solely for missing the requirements before June 30, as reported.</p>
+      </div>
+      <p class="story-sourceline">This paper&rsquo;s earlier reporting (Congress) &middot; Fox 29, Northeast Times (Medicaid timing, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><b>Ukraine.</b> Ukraine&rsquo;s General Staff set the New Year pause from 23:01 on Dec. 30 to 23:01 Kyiv time tonight, and Russia&rsquo;s version runs to 00:01 Moscow time on Jan. 2, as Ukrainian outlets and TASS reported. Both end at about 4 PM Eastern. It followed a week in which the two sides exchanged 1,400 prisoners and traded accusations of violations that have not been independently verified. The third U.S.-mediated pause covers Orthodox Christmas; Ukrainian outlets give its dates as Jan. 5&ndash;7, while earlier reports said Jan. 6&ndash;8, so we have not confirmed the exact window.</p>
+        <p><b>Cuba.</b> AFP reported that anti-aircraft guns stood in central Havana as Cubans marked the new year, four days after U.S. strikes on a naval shipyard and drone warehouses in the city&rsquo;s port. A Cuban diplomat said this week that there is no negotiation under way. We found no new U.S. action overnight.</p>
+        <p><b>The Gulf.</b> Iran&rsquo;s shipping ban and the White House deliberations are in Top Stories. The U.S. blockade of Iranian ports stands.</p>
+      </div>
+      <p class="story-sourceline">UNN, Liga.net, Anadolu, TASS (truce terms, as reported) &middot; AFP via CBC and Yahoo (Havana, as reported) &middot; CNN, Al Jazeera (Cuba strikes and diplomacy).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-ai">
+      <h2 id="s-ai">AI &amp; Technology</h2>
+      <div class="story-body">
+        <p><b>The chip law&rsquo;s other half.</b> Beyond export limits, S.&nbsp;6088 bundles chip-tracking, AI-oversight and AI model-theft provisions, as reported. It takes effect in a week with two disputes about one developer using another&rsquo;s work: Google&rsquo;s disclosure that code for two Gemini models was stolen, and the Times account of SpaceX engineers training Grok on Claude&rsquo;s output. The reports we found do not say how the theft provisions would apply to distillation by a U.S. company.</p>
+        <p><b>Demand.</b> Korea&rsquo;s December chip exports (Top Stories) are the clearest sign yet that spending on AI data centers did not slow into year-end.</p>
+      </div>
+      <p class="story-sourceline">Reuters, AP (law contents, as reported) &middot; this paper&rsquo;s Dec 30&ndash;31 reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-space">
+      <h2 id="s-space">Space</h2>
+      <div class="story-body">
+        <p><b>A quiet start.</b> No orbital launches are scheduled worldwide until next week, on Launch Library 2. Next up: a Falcon 9 with Amazon Leo LF-05 from Cape Canaveral on Thursday evening; USSF-494 from Vandenberg on Friday; a Space Force mission listed as &ldquo;R-10&rdquo; on Jan. 9 (to be confirmed); Japan&rsquo;s H3 with an intelligence-gathering satellite on Jan. 10; NROL-159 on Jan. 12; and Boeing&rsquo;s Starliner-1 on an Atlas V on Jan. 19. SpaceX closed 2026 at $152.34.</p>
+      </div>
+      <p class="story-sourceline">Launch Library 2 (fetched this morning) &middot; Yahoo Finance (<em>Previous close</em>, Dec 31).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-also">
+      <h2 id="s-also">Also in the News</h2>
+      <div class="story-body">
+        <p><b>The Rose Parade is postponed for the first time.</b> A powerful storm over Southern California moved the Tournament of Roses parade in Pasadena to Saturday, Jan. 2, the first weather postponement in its history, organizers confirmed, as reported by CBS Los Angeles, KTLA and LAist. Organizers cited high winds and lightning. The Rose Bowl game is still scheduled for this evening, one report said.</p>
+      </div>
+      <p class="story-sourceline">CBS Los Angeles, KTLA, LAist, Today (as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-local">
+      <h2 id="s-local">Local</h2>
+
+      <div class="weather">
+        <div class="weather-now">
+          <p class="weather-place">Bridgeville &middot; South Hills</p>
+          <p class="weather-temp">44&deg;<small>today&rsquo;s high</small></p>
+          <p class="weather-desc">Partly sunny and mild for the season; light southwest wind</p>
+        </div>
+        <div class="weather-days">
+          <div class="weather-day">
+            <b>New Year&rsquo;s Day</b>
+            <span class="hi">44&deg;</span>
+            <span class="sky">Partly sunny</span>
+          </div>
+          <div class="weather-day">
+            <b>Tonight</b>
+            <span class="hi">&mdash;</span> <span class="lo">34&deg;</span>
+            <span class="sky">A stray rain or snow shower near midnight, 20%</span>
+          </div>
+          <div class="weather-day">
+            <b>Saturday</b>
+            <span class="hi">43&deg;</span>
+            <span class="sky">Mostly sunny</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p><span class="local-place">Pennsylvania</span> <strong>Turnpike tolls rise 3.5% on Sunday, and open-road tolling goes statewide.</strong> The Pennsylvania Turnpike Commission&rsquo;s increase, approved in July, takes effect Jan. 3. It is the 19th straight annual increase and the smallest since 2014, as reported. For E-ZPass users on the mainline, the per-mile rate goes from 7.3 to 7.5 cents and the segment fee from $1.13 to $1.17; toll-by-plate rates rise from 14.6 to 15 cents a mile. The whole increase goes to debt service under Act 44, the 2007 law that requires Turnpike money to support transportation statewide. Reports conflict on whether the new section of the Mon/Fayette Expressway is covered. Open-road tolling, with no stopping at booths, starts statewide the same day.</p>
+        <p><span class="local-place">Pennsylvania</span> <strong>Medicaid work rules start, with a grace period.</strong> The state must begin screening Medicaid applicants for the new federal work requirements today, but under the federal hold-harmless option it chose, no one can lose coverage solely for them before June 30, as reported.</p>
+      </div>
+      <p class="story-sourceline">WPXI, Observer-Reporter, PhillyVoice, NBC Philadelphia (tolls, as reported) &middot; Fox 29, Northeast Times (Medicaid, as reported) &middot; National Weather Service (Pittsburgh office forecast).</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Holiday, markets closed</span> <b>For risk (as of Thursday&rsquo;s close):</b> jobless claims at 188,000; the S&amp;P recovered 48 points from Thursday&rsquo;s low; the VIX curve still in contango; the high-yield spread at 3.56, tight by history; Korea&rsquo;s record chip exports this morning. <b>Against:</b> four straight losses; the S&amp;P 1.5% below its 50-day and 1.9% below its 200-day; the 10-year at 5.21% with the real yield above 3%; HYG at a 52-week low; the dollar at a 52-week high; a copper tariff and the chip law now in force; an open decision on Iran; bitcoin back below $50,000. Confidence: low. Change since Thursday evening: little changed.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+<div class="table-wrap"><table class="data-table">
+<caption>U.S. indexes: Yahoo Finance, <em>Previous close</em> (Dec 31). Futures: Yahoo Finance, last trade about 16:59 ET Dec 31 (<em>Previous close</em>; CME closed Jan 1). Global markets closed Jan 1.</caption>
+<thead><tr><th class="txt">Index / contract</th><th>Level</th><th>Change %</th><th>As of</th></tr></thead><tbody>
+<tr><td class="txt">S&amp;P 500</td><td>7,265.61</td><td class="down">&minus;0.90</td><td>Dec 31</td></tr>
+<tr><td class="txt">Nasdaq Composite</td><td>24,493.17</td><td class="down">&minus;0.96</td><td>Dec 31</td></tr>
+<tr><td class="txt">Dow Jones Industrial Average</td><td>49,520.78</td><td class="down">&minus;0.88</td><td>Dec 31</td></tr>
+<tr><td class="txt">Russell 2000</td><td>2,621.44</td><td class="down">&minus;0.90</td><td>Dec 31</td></tr>
+<tr><td class="txt">S&amp;P 500 futures (Mar)</td><td>7,306.00</td><td class="flat">&mdash;</td><td>Dec 31, 16:59</td></tr>
+<tr><td class="txt">Nasdaq-100 futures (Mar)</td><td>27,471.00</td><td class="flat">&mdash;</td><td>Dec 31, 16:59</td></tr>
+<tr><td class="txt">Dow futures (Mar)</td><td>49,730</td><td class="flat">&mdash;</td><td>Dec 31, 16:59</td></tr>
+<tr><td class="txt">Russell 2000 futures (Mar)</td><td>2,629.30</td><td class="flat">&mdash;</td><td>Dec 31, 16:59</td></tr>
+</tbody></table></div>
+          <p>For 2026: S&amp;P 500 +6.14%, Nasdaq +5.38%, Dow +3.03%, Russell 2000 +5.62% (Thursday&rsquo;s closing edition).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>No new session. Latest whole-market counts (Massive, <em>EOD official</em> Dec 30): 1,226 advancers and 4,215 decliners; 27.0% of stocks above their 50-session trend; the 200-session share is <em>Estimated &mdash; EMA proxy, accumulating history</em>. Thursday&rsquo;s file will be folded in on Monday. Thursday&rsquo;s proxy: RSP &minus;0.96% and IWM &minus;0.96% against SPY &minus;0.85%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+          <p>U.S. Treasury par curve (<em>Previous close</em>, Dec 31): 1-month 4.37%, 3-month 4.46%, 6-month 4.66%, 1-year 4.82%, 2-year 4.98%, 3-year 5.00%, 5-year 5.04%, 7-year 5.12%, 10-year 5.21%, 20-year 5.62%, 30-year 5.59%; 2s10s +23bp, 3m10y +75bp, 5s30s +55bp. Real curve: 5-year 2.82%, 10-year 3.01%, 30-year 3.40%. 10-year breakeven 2.20% (FRED T10YIE, <em>EOD official</em> Dec 31). SOFR 4.20% (FRED, <em>EOD official</em> Dec 30). The cash market is closed today.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 30): 3.56 percentage points, from 3.51 (Dec 29) and 3.55 (Dec 23). The Dec 31 reading has not yet posted. HYG closed at a 52-week low on Dec 31.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance (<em>Previous close</em>, Dec 31): VIX 17.69, VIX9D 15.28, VIX3M 19.80; contango (VIX9D/VIX 0.86, VIX/VIX3M 0.89), flatter than on Dec 24 (0.79, 0.79). The MOVE index has no allowlisted free source and is not available. Put/call ratios and dealer gamma are not tracked. FINRA short-sale volume: no session today.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Yahoo Finance (<em>Delayed</em>): EUR/USD 1.0552 (about 23:30 ET Dec 31), USD/JPY 162.55 (about 06:30 ET Jan 1). ECB reference rates via Frankfurter (<em>EOD official</em>, ECB reference Dec 31; no fix Jan 1; per U.S. dollar): EUR 0.94473, GBP 0.78696, JPY 162.60, CNY 6.6665, CHF 0.8700, CAD 1.4434, AUD 1.5427, MXN 20.03, BRL 5.7177, INR 93.53. Dollar index 107.45 (Yahoo, <em>Previous close</em> Dec 31), its 52-week high.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>Futures, last trade Thursday (Yahoo Finance, <em>Previous close</em>, about 16:59 ET Dec 31; CME closed Jan 1): WTI $80.64 (official settlement $80.87, as reported by CNBC), gold $3,588.90, copper $6.026 a pound, natural gas $2.697. Brent&rsquo;s continuous contract has rolled and is not cited for change.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 06:30 ET Jan 1; 24-hour change): bitcoin $49,500 (&minus;2.95%), ether $1,615.30 (&minus;1.40%), solana $60.70 (&minus;0.59%), cardano $0.1283 (&minus;0.09%). Total market value $1.80 trillion; bitcoin dominance 55.3%. Yahoo Finance BTC-USD $49,460 at 06:33 ET.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect, announced: 13-week $98B, 26-week $85B and 6-week $95B bills issuing Jan 7; 4-, 8- and 17-week bills issuing Jan 12 and 13-, 26-week and 6-week bills issuing Jan 14, sizes to come; 3-year note, 10-year note reopening and 30-year bond reopening issuing Jan 15, sizes to come.</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> The U.S. Treasury par and real yield curves; TreasuryDirect; FRED (Federal Reserve Bank of St. Louis); the Federal Reserve press feed; Yahoo Finance (index closes, futures, currencies, commodities, VIX); CoinGecko; ECB reference rates via Frankfurter; the National Weather Service; Launch Library 2; Finnhub; reporting from AP, Reuters, The Jerusalem Post, Axios, The Korea Times, CBS Los Angeles, WPXI and others named in the source lines. News research relied on search-result summaries rather than full articles.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="../../2026/12/2026-12-31-pm.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>

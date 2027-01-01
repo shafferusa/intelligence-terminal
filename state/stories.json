@@ -1,6 +1,86 @@
 {
  "stories": [
   {
+   "id": "copper-tariff-232",
+   "headline": "15% refined-copper tariff in effect Jan 1 (30% 2028); Comex ~$6.03 Dec 31, FCX 56.30. First session Mon Jan 4.",
+   "status": "Continuing",
+   "rationale": "Lead (holiday): policy in force; commodities/miners",
+   "first_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "s6088-chip-law",
+   "headline": "S.6088 Export Controls Modernization Act in effect Jan 1 without signature; key Chip Security Act reqs up to 1 yr, waivable; 90-day waiver possible (AP). China: countermeasures vowed Dec 25, none named as of Jan 1 am.",
+   "status": "Continuing",
+   "rationale": "Chips/China; standing forecasts on countermeasures",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "iran-strikes-weighed-dec31",
+   "headline": "Trump Dec 31: renewed Iran action not imminent, 'Iran is misbehaving'; CENTCOM: 'fake news, no strikes tonight' (JPost); decision 'within days' per JPost sources; Jan 3 estimate single-sourced. Forecast am-1 (8-18% by Jan 3).",
+   "status": "Materially changed",
+   "rationale": "Oil/rates risk over 3-day weekend",
+   "first_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "iran-hormuz-israel-ban",
+   "headline": "PGSA 24-month Hormuz ban on any ship calling at Israeli ports begins Jan 1; enforcement method unstated; no US/Israel response.",
+   "status": "Developing",
+   "rationale": "Shipping/oil",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "korea-exports-dec2026",
+   "headline": "Korea Dec exports $141.3B (+103.3% y/y, record); chips $74.45B (+258.5%, 52.7% share); 2026 exports ~$1.19T, chips $534.2B (preliminary).",
+   "status": "New",
+   "rationale": "Earliest global chip-demand data; MU/memory read-through",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "btc-below-50k-jan1",
+   "headline": "BTC $49,500 CoinGecko 06:30 ET Jan 1 (-2.9% 24h); forecast am-2 (>$48K Mon 4 PM, 58-70%).",
+   "status": "Developing",
+   "rationale": "Only market trading through holiday",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "rose-parade-postponed",
+   "headline": "Rose Parade postponed to Sat Jan 2, first weather postponement in history (CBS LA, KTLA, LAist); Rose Bowl game Jan 1 evening.",
+   "status": "New",
+   "rationale": "Also in the News",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
+   "id": "pa-turnpike-2027",
+   "headline": "PA Turnpike tolls +3.5% Jan 3 (19th straight; smallest since 2014); open-road tolling statewide same day; Act 44 debt service.",
+   "status": "New",
+   "rationale": "Local PA beat",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "last_report": "reports/2027/01/2027-01-01-am.html",
+   "updated": "2027-01-01-am"
+  },
+  {
    "id": "pps-2027-budget",
    "headline": "Pittsburgh Public Schools 2027 budget ~$738.6M (PG; WPXI $736.1M), 7-2, no tax increase, ~$10M from fund balance; Walters 4-yr contract 5-4.",
    "status": "New",
@@ -21,16 +101,6 @@
    "updated": "2026-12-31-pm"
   },
   {
-   "id": "copper-tariff-232",
-   "headline": "Copper 15% tariff on refined imports from Jan 1 (30% 2028). Comex front ~$6.02 (+10.8%) Dec 31; FCX +12.5% to 56.30 (3.2x vol), HBM +13.1%, SCCO +4.5%. am-2 correct.",
-   "status": "Developing",
-   "rationale": "Commodities/miners",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "last_report": "reports/2026/12/2026-12-31-pm.html",
-   "updated": "2026-12-31-pm"
-  },
-  {
    "id": "anthropic-grok-distillation",
    "headline": "NYT (Dec 30): SpaceX engineers used Claude to train Grok; Musk: \"microscopic\"; Anthropic declined comment. ANT -5.65% to 144.70 Dec 31; 303M-share lockup Jan 5. SpaceX Grok 5 beta (Ultra, $2/$6 per M tokens).",
    "status": "New",
@@ -45,16 +115,6 @@
    "headline": "S&P 500 -0.90% to 7,265.61 Dec 31, 4th straight loss, low 7,217.92 at 12:50; 2026 +6.14% (smallest since 2022 per AP/Local10), Nasdaq +5.38%, Dow +3.03%, R2K +5.62%; week -2.2%. Energy XLE +40.3% year.",
    "status": "Developing",
    "rationale": "Year-end tape; forecast pm-1",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "last_report": "reports/2026/12/2026-12-31-pm.html",
-   "updated": "2026-12-31-pm"
-  },
-  {
-   "id": "iran-strikes-weighed-dec31",
-   "headline": "Trump to Axios: \"We haven't made a decision\" on new Iran strikes; no WH/Pentagon statement; Iran threatens broader retaliation. WTI settled 80.87 (+5.9%), Brent 90.33 (+7%) per CNBC; 2026 Brent ~+47%, WTI ~+41% (Reuters tally). 10Y par 5.21 (+15bp), 2Y 4.98 (+15), real 10Y 3.01 (+11).",
-   "status": "Materially changed",
-   "rationale": "Lead pm: oil + rates; forecasts pm-2, pm-3, pm-4",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "last_report": "reports/2026/12/2026-12-31-pm.html",
@@ -536,66 +596,6 @@
    "headline": "Nov core PCE +0.2% m/m (0.25), 3.4% y/y rising; Q3 GDP 4.3%; claims 181k, 4wk avg lowest since 1969",
    "status": "Resolved",
    "rationale": "Data released; Dec CPI mid-Jan next",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "hormuz-gulf-week",
-   "first_seen": "2026-12-26",
-   "headline": "WTI 84.34 Dec 22 on IRGC claims, -3.6% Dec 23 after Trump 'no immediate plan'; 80.93 wk -0.4%; Hormuz 4% of pre-war transits; Iran ban on Israel-calling ships Jan 1; Eisenkot-Trump outcome unknown",
-   "status": "Continuing",
-   "rationale": "Keep on watchlist; Jan 1 ban",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "ant-ndx-week",
-   "first_seen": "2026-12-26",
-   "headline": "Anthropic Nasdaq-100 week: 148.50, 137.85, 152.91, record 157.05 Dec 24",
-   "status": "Continuing",
-   "rationale": "Keep (forecast 2026-12-24-pm-3 open); stop supply-event calls",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "starship-f16-both-caught",
-   "first_seen": "2026-12-26",
-   "headline": "Starship Flight 16: launched Dec 21 4:13 PM ET, booster caught; Ship 43 caught Dec 22, first full two-stage recovery",
-   "status": "Resolved",
-   "rationale": "Done; watch Flight 17 date",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "ukraine-truce-week",
-   "first_seen": "2026-12-26",
-   "headline": "First Christmas truce Dec 23 4:01 PM ET to Dec 25; no extension; next Dec 31-Jan 2, Jan 6-8",
-   "status": "Developing",
-   "rationale": "Keep on watchlist",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "ndaa-lapse-congress",
-   "first_seen": "2026-12-26",
-   "headline": "NDAA lapses to new Congress (first since 1961); farm bill signed Dec 23 (see correction); Democrats control both chambers Jan 3",
-   "status": "Continuing",
-   "rationale": "Keep; new Congress Jan 3",
-   "last_seen": "2026-12-26",
-   "last_report": "reports/2026/12/2026-12-26-sat.html",
-   "updated": "2026-12-26-sat"
-  },
-  {
-   "id": "btc-weekend-dec26",
-   "first_seen": "2026-12-26",
-   "headline": "Bitcoin ~49,415 at 9:10 AM ET Dec 26 (CoinGecko), +8% vs Dec 18 4 PM",
-   "status": "Continuing",
-   "rationale": "Weekend market; forecast 2026-12-26-sat-4",
    "last_seen": "2026-12-26",
    "last_report": "reports/2026/12/2026-12-26-sat.html",
    "updated": "2026-12-26-sat"
