@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!--
+  Logan's Daily Newspaper - report page template & design reference (v2).
+
+  HOW THE CLOUD ROUTINE USES THIS FILE
+  1. Copy site/report-template.html to site/reports/YYYY/MM/YYYY-MM-DD-{am|pm|sat|sun|learn|sie}.html
+  2. Replace the text of the page TITLE element (in the HEAD, just below the robots meta).
+     Edit that one element directly -- never a find-and-replace across the whole file:
+     this comment is part of the file too, and a pattern that matched in here once
+     commented out the whole head and sent eight reports out unstyled (2026-10).
+     NOTE: this comment must never contain a literal tag in angle brackets.
+  3. Replace the JSON inside the report-meta script block in the HEAD
+     (keep its id and type attributes exactly as they are).
+  4. Set data-slot on the MAIN element (class "wrap paper") to am | pm | sat | sun | learn | sie.
+     That one attribute drives the edition colour throughout the page.
+  5. Replace everything between the REPORT:START and REPORT:END marker comments
+     with the new report body. Everything outside the markers is boilerplate
+     shared by every report page - do not edit it per run.
+  6. Prepend a matching entry to site/reports/index.json
+     ({date, slot, title, path, summary, headlines, reading_minutes}).
+  7. Before committing, run: python3 .github/scripts/check_report.py PATH-TO-THE-NEW-PAGE
+     It must print OK (shared-rules section 12, step 10).
+
+  RELATIVE PATH DEPTH RULE (read before touching any href/src)
+  Published reports live exactly three directories below the site root:
+      site/reports/YYYY/MM/YYYY-MM-DD-slot.html
+  so every reference back to a site-root resource uses the ../../../ prefix.
+  All relative paths in this template are ALREADY written for that destination
+  depth. They intentionally do NOT resolve from this file's own location
+  (site/report-template.html) - this file is a template, never a served page.
+  Never use root-absolute paths (/assets/...): the site serves from a
+  subdirectory (https://shafferusa.github.io/intelligence-terminal/).
+
+  WHAT THIS TEMPLATE IS NOT
+  There is no freshness table, no meta grid, no per-run system-health footer,
+  no section numbering, and no verification chip on every claim. Those were
+  removed on 2026-08-16: the reader is a reader, not the operator. Run health
+  lives in state/run-log.jsonl and on the status page. A caution flag appears
+  ONLY where a specific claim is genuinely single-sourced, unconfirmed or
+  disputed - if every story carries one, they stop meaning anything.
+
+  The sample content between the markers is a design reference showing every
+  structural element. All figures in it are ILLUSTRATIVE ONLY.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Closing Brief — Fri, Jan 1, 2027 · Logan’s Daily Newspaper</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131816">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    /* Stamp persisted theme/text-size before first paint (no flash). */
+    (function () {
+      try {
+        var t = localStorage.getItem("lt-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var s = localStorage.getItem("lt-textsize");
+        if (s === "1" || s === "3") document.documentElement.setAttribute("data-textsize", s);
+      } catch (e) { /* storage unavailable - defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+
+  <!-- Machine-readable report metadata. The routine replaces this JSON every
+       run; it must stay consistent with the entry in reports/index.json.
+       `headlines` is what the Telegram push renders as bullets. -->
+  <script type="application/json" id="report-meta">
+  {
+    "date": "2027-01-01",
+    "slot": "pm",
+    "title": "Closing Brief — Fri, Jan 1, 2027",
+    "path": "reports/2027/01/2027-01-01-pm.html",
+    "summary": "With U.S. markets closed for New Year's Day, the New York Post reported that the president has decided to resume strikes on Iran, which the White House has not confirmed; bitcoin fell below $48,000, and Thursday's closes stand until futures reopen Sunday evening.",
+    "headlines": [
+      "Report: Trump has decided to resume Iran strikes; White House silent",
+      "Bitcoin falls below $48,000 as markets stay shut",
+      "Futures reopen Sunday 6 PM; first 2027 session Monday"
+    ],
+    "reading_minutes": 15,
+    "generated_at": "2027-01-01T16:36:06-05:00",
+    "timezone": "America/New_York"
+  }
+  </script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="wrap">
+      <a href="../../../index.html">&larr; Logan&rsquo;s Daily Newspaper</a>
+    </div>
+  </div>
+
+  <main class="wrap paper" data-slot="pm">
+<!--REPORT:START-->
+
+    <header class="paper-head">
+      <p class="paper-edition">Closing Edition</p>
+      <h1>Report says Trump has decided to resume Iran strikes as markets stay shut for New Year&rsquo;s</h1>
+      <p class="paper-dateline">
+        Friday, January 1, 2027 <span class="sep">&middot;</span> 15 min read
+      </p>
+      <p class="paper-standfirst">
+        On a day with no U.S. trading, the New York Post reported that the president has decided to restart strikes on Iran, an account the White House has not confirmed and that sits against his own &ldquo;nothing imminent&rdquo; remarks; bitcoin, the one big market open, fell below $48,000, and Thursday&rsquo;s closes stand until futures reopen Sunday evening.
+      </p>
+    </header>
+
+    <section class="paper-section" aria-labelledby="s-brief">
+      <h2 id="s-brief">The Brief</h2>
+      <div class="brief">
+        <h3>If you read nothing else</h3>
+        <ul>
+          <li><b>Closed all day.</b> No U.S. stock, bond or CME futures trading today; the Board below shows Thursday&rsquo;s year-end closes (S&amp;P 500 7,265.61, 10-year Treasury 5.21%). Futures reopen Sunday at 6 PM Eastern; stocks trade Monday, Jan. 4.</li>
+          <li><b>Iran.</b> The New York Post reported today, citing unnamed sources, that the president has decided to resume airstrikes on Iran, with timing unclear. The White House has not confirmed it, and on Thursday he said action was not imminent.</li>
+          <li><b>Crypto.</b> Bitcoin was $47,885 on CoinGecko at about 4:30 PM, down 3.1% in 24 hours and 3.3% since this morning.</li>
+          <li><b>In force.</b> The 15% copper tariff, the chip-export law and Iran&rsquo;s Hormuz ban on ships that call at Israel all began today. We found no Chinese countermeasure named and no reported enforcement of the shipping ban.</li>
+          <li><b>Ukraine.</b> The New Year truce ends at about 4 PM Eastern today by both sides&rsquo; published terms; the third pause, for Orthodox Christmas, is next week.</li>
+          <li><b>Monday.</b> The first session of 2027 meets any weekend decision on Iran, then a week that ends with the December jobs report.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-board">
+      <h2 id="s-board">The Board</h2>
+      <div class="board">
+        <div class="board-head">
+          <h3>Watchlist &mdash; last official closes</h3>
+          <span class="board-asof">4:00 PM ET close &middot; Thu, Dec 31, 2026 &middot; markets closed Fri</span>
+        </div>
+        <div class="board-scroll">
+          <table class="board-table">
+            <caption class="visually-hidden">Watchlist last official closing levels, changes and 52-week position, Thursday Dec 31, 2026. U.S. markets were closed for New Year&rsquo;s Day on Jan 1, 2027.</caption>
+            <thead>
+              <tr><th class="sym">Symbol</th><th>Price</th><th>Chg</th><th>%Chg</th><th>52-week range</th><th>Volume</th><th>Avg vol</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th colspan="7">Indexes</th></tr>
+              <tr><td class="sym">SPX<small>S&amp;P 500</small></td><td>7,265.61</td><td class="down">&minus;65.83</td><td class="down">&minus;0.90%</td><td class="range-cell"><span class="range-nums">6,316.91 &ndash; 7,844.52</span><span class="range-bar" style="--pos:62"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">COMP<small>Nasdaq Composite</small></td><td>24,493.17</td><td class="down">&minus;236.65</td><td class="down">&minus;0.96%</td><td class="range-cell"><span class="range-nums">20,690.25 &ndash; 27,722.75</span><span class="range-bar" style="--pos:54"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">DJIA<small>Dow Jones Industrial Average</small></td><td>49,520.78</td><td class="down">&minus;441.73</td><td class="down">&minus;0.88%</td><td class="range-cell"><span class="range-nums">45,057.28 &ndash; 54,744.33</span><span class="range-bar" style="--pos:46"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="group"><th colspan="7">Sectors</th></tr>
+              <tr><td class="sym">XLK<small>Technology Select Sector SPDR</small></td><td>162.99</td><td class="down">&minus;2.26</td><td class="down">&minus;1.37%</td><td class="range-cell"><span class="range-nums">126.68 &ndash; 203.25</span><span class="range-bar" style="--pos:47"><i></i></span></td><td>8M</td><td>12M</td></tr>
+              <tr><td class="sym">XLC<small>Communication Services Select Sector SPDR</small></td><td>113.92</td><td class="down">&minus;0.58</td><td class="down">&minus;0.51%</td><td class="range-cell"><span class="range-nums">99.33 &ndash; 120.41</span><span class="range-bar" style="--pos:69"><i></i></span></td><td>4.7M</td><td>6.9M</td></tr>
+              <tr><td class="sym">XLY<small>Consumer Discretionary Select Sector SPDR</small></td><td>116.83</td><td class="down">&minus;0.85</td><td class="down">&minus;0.72%</td><td class="range-cell"><span class="range-nums">105.19 &ndash; 125.01</span><span class="range-bar" style="--pos:59"><i></i></span></td><td>4.9M</td><td>7.9M</td></tr>
+              <tr><td class="sym">XLP<small>Consumer Staples Select Sector SPDR</small></td><td>87.88</td><td class="down">&minus;0.22</td><td class="down">&minus;0.25%</td><td class="range-cell"><span class="range-nums">76.51 &ndash; 93.75</span><span class="range-bar" style="--pos:66"><i></i></span></td><td>6.6M</td><td>17M</td></tr>
+              <tr><td class="sym">XLF<small>Financial Select Sector SPDR</small></td><td>54.90</td><td class="down">&minus;0.53</td><td class="down">&minus;0.96%</td><td class="range-cell"><span class="range-nums">47.67 &ndash; 60.04</span><span class="range-bar" style="--pos:58"><i></i></span></td><td>26M</td><td>37M</td></tr>
+              <tr><td class="sym">XLV<small>Health Care Select Sector SPDR</small></td><td>179.66</td><td class="down">&minus;1.04</td><td class="down">&minus;0.58%</td><td class="range-cell"><span class="range-nums">141.97 &ndash; 192.32</span><span class="range-bar" style="--pos:75"><i></i></span></td><td>7.4M</td><td>11M</td></tr>
+              <tr><td class="sym">XLI<small>Industrial Select Sector SPDR</small></td><td>165.39</td><td class="down">&minus;2.50</td><td class="down">&minus;1.49%</td><td class="range-cell"><span class="range-nums">154.98 &ndash; 188.19</span><span class="range-bar" style="--pos:31"><i></i></span></td><td>6.5M</td><td>8.3M</td></tr>
+              <tr><td class="sym">XLE<small>Energy Select Sector SPDR</small></td><td>62.74</td><td class="up">+0.07</td><td class="up">+0.11%</td><td class="range-cell"><span class="range-nums">44.49 &ndash; 70.15</span><span class="range-bar" style="--pos:71"><i></i></span></td><td>22M</td><td>32M</td></tr>
+              <tr><td class="sym">XLB<small>Materials Select Sector SPDR</small></td><td>48.92</td><td class="down">&minus;0.21</td><td class="down">&minus;0.43%</td><td class="range-cell"><span class="range-nums">45.27 &ndash; 54.63</span><span class="range-bar" style="--pos:39"><i></i></span></td><td>10M</td><td>12M</td></tr>
+              <tr><td class="sym">XLU<small>Utilities Select Sector SPDR</small></td><td>42.62</td><td class="down">&minus;0.38</td><td class="down">&minus;0.88%</td><td class="range-cell"><span class="range-nums">39.03 &ndash; 47.80</span><span class="range-bar" style="--pos:41"><i></i></span></td><td>13M</td><td>25M</td></tr>
+              <tr><td class="sym">XLRE<small>Real Estate Select Sector SPDR</small></td><td>43.70</td><td class="down">&minus;0.59</td><td class="down">&minus;1.33%</td><td class="range-cell"><span class="range-nums">39.90 &ndash; 46.45</span><span class="range-bar" style="--pos:58"><i></i></span></td><td>5.1M</td><td>7.5M</td></tr>
+              <tr class="group"><th colspan="7">Treasury yields</th></tr>
+              <tr><td class="sym">US2Y<small>U.S. 2-year Treasury note</small></td><td>4.98%</td><td class="up">+15bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">US10Y<small>U.S. 10-year Treasury note</small></td><td>5.21%</td><td class="up">+15bp</td><td class="flat">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr class="group"><th colspan="7">Gold, oil, dollar, VIX &amp; bitcoin</th></tr>
+              <tr><td class="sym">GLD<small>SPDR Gold Shares</small></td><td>326.88</td><td class="up">+4.65</td><td class="up">+1.44%</td><td class="range-cell"><span class="range-nums">313.96 &ndash; 509.70</span><span class="range-bar" style="--pos:7"><i></i></span></td><td>6M</td><td>9M</td></tr>
+              <tr><td class="sym">USO<small>United States Oil Fund</small></td><td>136.25</td><td class="up">+5.94</td><td class="up">+4.56%</td><td class="range-cell"><span class="range-nums">67.35 &ndash; 171.82</span><span class="range-bar" style="--pos:66"><i></i></span></td><td>3.9M</td><td>3.8M</td></tr>
+              <tr><td class="sym">DXY<small>U.S. Dollar Index</small></td><td>107.45</td><td class="up">+0.45</td><td class="up">+0.42%</td><td class="range-cell"><span class="range-nums">95.55 &ndash; 107.51</span><span class="range-bar" style="--pos:99"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">VIX<small>Cboe Volatility Index</small></td><td>17.69</td><td class="up">+0.87</td><td class="up">+5.17%</td><td class="range-cell"><span class="range-nums">13.80 &ndash; 40.03</span><span class="range-bar" style="--pos:15"><i></i></span></td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td class="sym">BTC<small>Grayscale Bitcoin Mini Trust ETF</small></td><td>21.73</td><td class="up">+0.43</td><td class="up">+2.02%</td><td class="range-cell"><span class="range-nums">18.77 &ndash; 43.36</span><span class="range-bar" style="--pos:12"><i></i></span></td><td>4.4M</td><td>2.5M</td></tr>
+              <tr class="group"><th colspan="7">Biggest gainers</th></tr>
+              <tr><td class="sym" colspan="7">No session today &mdash; markets closed for New Year&rsquo;s Day</td></tr>
+              <tr class="group"><th colspan="7">Biggest losers</th></tr>
+              <tr><td class="sym" colspan="7">No session today &mdash; markets closed for New Year&rsquo;s Day</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="small muted">U.S. markets were closed for New Year&rsquo;s Day, so these are Thursday&rsquo;s official closes, not new prices (Yahoo Finance; changes against Wednesday, Dec. 30). The dollar index is its final Thursday level. The 2- and 10-year yields are Treasury&rsquo;s par curve for Dec. 31. There were no market-wide movers today; Thursday&rsquo;s are in that evening&rsquo;s edition. The board updates after Monday&rsquo;s close.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-top">
+      <h2 id="s-top">Top Stories</h2>
+      <div class="stories">
+
+        <article class="story story--lead">
+          <h3>Trump has decided to resume strikes on Iran, the New York Post reports; the White House has not confirmed it</h3>
+          <p class="story-deck">The report rests on unnamed sources and gives no timing. It sits against the president&rsquo;s own statement on Thursday that &ldquo;nothing&rdquo; was imminent.</p>
+          <div class="story-body">
+            <p>The New York Post reported on Friday, citing two sources, that the president has decided to resume airstrikes against Iran and is expected to authorize a renewed campaign; a third source described him as inclined to press ahead because negotiations have stalled. According to the report, Secretary of State Marco Rubio and adviser Stephen Miller back the harder line. The timing of any strikes was unclear, the report said. The Jerusalem Post and Israel National News carried the account, citing the New York Post <span class="flag">single source, unconfirmed</span>. We found no White House statement on it.</p>
+            <p>It is a change from what the public record showed this morning. On Thursday the president told Axios, &ldquo;I haven&rsquo;t made a decision yet,&rdquo; and told reporters at Mar-a-Lago that there was &ldquo;nothing imminent, but Iran is misbehaving.&rdquo; Overnight, Central Command denied reports of new strikes. Iran&rsquo;s foreign minister has said Tehran is &ldquo;preparing for every possibility,&rdquo; and Iranian officials have warned of a wider regional war if the U.S. attacks again, as reported. Israel is expected to take part in any renewed offensive, according to the reports. The war began with U.S. and Israeli strikes on Feb. 28, 2026; a U.S. blockade of Iranian ports remains in place.</p>
+            <p>The two accounts can both be true: a decision in principle can precede an order, and the president has announced strikes without warning before, including the Dec. 28 strikes on Cuba. What is missing is any confirmed order, date or target. We have not been able to read the Post&rsquo;s article itself, only reports of it.</p>
+            <div class="story-note">
+              <b>Why it matters</b>
+              Thursday&rsquo;s strike reporting alone lifted WTI about 6% and the 10-year yield 15 basis points. Markets cannot trade a weekend decision until CME futures reopen Sunday at 6 PM, so oil, Treasuries and the dollar would absorb it in one move (analysis).
+            </div>
+            <div class="story-note">
+              <b>What&rsquo;s next</b>
+              Any White House or Pentagon statement; the new Congress, with Democratic majorities, convenes Sunday, and Democratic lawmakers have said they will move to limit new combat operations.
+            </div>
+          </div>
+          <p class="story-sourceline">New York Post, as reported by The Jerusalem Post and Israel National News (Jan 1) &middot; Axios, The Hill, Ynet, Arab News (Dec 31 remarks, as reported) &middot; CNN, Fox News (Iranian warnings, as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>Bitcoin falls below $48,000 on the holiday</h3>
+          <p class="story-deck">The one large market trading today lost another 3% since this morning, and crypto&rsquo;s total value slipped to about $1.78 trillion.</p>
+          <div class="story-body">
+            <p>Bitcoin was $47,885 on CoinGecko at about 4:30 PM Eastern, down 3.1% in 24 hours and from $49,500 this morning. Ether was $1,568 (&minus;1.7%) and solana $59.28 (&minus;1.2%). The total crypto market was about $1.78 trillion, down 4.4% in 24 hours on CoinGecko&rsquo;s measure, with bitcoin&rsquo;s share at 53.9%, from 55.3% this morning. Bitcoin is now below the $48,000 line in this morning&rsquo;s forecast for Monday afternoon, and about 6% below its realized price of roughly $51,000, a measure of holders&rsquo; average cost reported by Bitfinex in mid-December. We found no single news event behind the move; it coincided with the Iran report and followed a year-end sell-off in risk assets.</p>
+          </div>
+          <p class="story-sourceline">CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 16:33 ET) &middot; FXStreet (realized price, as reported).</p>
+        </article>
+
+        <article class="story">
+          <h3>Three measures take effect with no reaction yet</h3>
+          <p class="story-deck">The copper tariff, the chip-export law and Iran&rsquo;s wider Hormuz ban all started today; none has yet met a trading session.</p>
+          <div class="story-body">
+            <p>The 15% Section 232 tariff on refined copper and copper-alloy imports is in force; Comex copper rose 10.8% on Thursday in anticipation. S.&nbsp;6088, the Export Controls Modernization Act, became law without the president&rsquo;s signature; China&rsquo;s Commerce Ministry promised countermeasures on Dec. 25, and as of this evening we found none named. Iran&rsquo;s Persian Gulf Strait Authority now bars, for 24 months, any ship that calls at an Israeli port on or after today; it has not said how it will identify such ships, and we found no report of a ship stopped. Commercial traffic through the strait has been running about 80% below pre-war levels, according to the UK&rsquo;s maritime trade office, as reported.</p>
+          </div>
+          <p class="story-sourceline">Reuters, AP (tariff and law, as reported) &middot; Al Jazeera, Marine Insight, The Defense Post (Hormuz ban, as reported) &middot; this paper&rsquo;s morning edition.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-closed">
+      <h2 id="s-closed">Markets Closed &mdash; New Year&rsquo;s Day</h2>
+      <div class="story-body">
+        <p>The New York Stock Exchange, Nasdaq and the bond market were closed, CME Globex did not trade, and nearly every major market abroad was shut. Nothing on the Board is a new price. The stock and bond figures in this edition are Thursday&rsquo;s year-end closes: the S&amp;P 500 finished 2026 at 7,265.61, up 6.14% for the year after a fourth straight daily loss; the 10-year Treasury at 5.21%, its highest year-end since 2001; WTI at $80.87 settled; the dollar index at 107.45, a 52-week high; the VIX at 17.69.</p>
+        <p><b>What traded.</b> Only crypto and a thin currency market. Bitcoin&rsquo;s slide is in Top Stories. We could not refresh currency quotes this afternoon; this morning the dollar bought about 162.55 yen and the euro was near $1.055, its weakest of the past year. The ECB published no reference rates today.</p>
+        <p><b>How Monday may open.</b> Stock-index futures reopen at 6 PM Eastern on Sunday, and their first prices are not a guaranteed guide to Monday&rsquo;s open. If the Post&rsquo;s report is borne out before then, the first read would come in oil and Treasury futures. Thursday&rsquo;s rise in the 10-year was led by the real yield (about 11 of the 15 basis points), not inflation expectations (analysis).</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-changed">
+      <h2 id="s-changed">What Changed Today</h2>
+      <div class="story-body">
+        <p><b>Iran.</b> This morning: the president said action was not imminent, and the reported decision window was &ldquo;within days.&rdquo; Now: a single outlet, citing sources, reports that the decision to resume strikes has been made. Why it matters: it raises the odds of a weekend move that markets cannot trade until Sunday evening. Confidence: low to moderate; the report is unconfirmed, and the White House has not responded publicly.</p>
+        <p><b>Bitcoin.</b> This morning: $49,500, about 3% above the $48,000 mark in our Monday forecast. Now: $47,885, below it. Why it matters: the forecast is now running against us, and we have lowered it (Risks).</p>
+        <p><b>Unchanged.</b> No Chinese countermeasure named; no reported enforcement of the Hormuz ban; no new U.S. action on Cuba found.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-econ">
+      <h2 id="s-econ">The Economy</h2>
+      <div class="story-body">
+        <p><b>No data today.</b> The year&rsquo;s last readings stand: jobless claims 188,000 in the week to Dec. 26; November core PCE inflation 3.4% from a year earlier and still rising; payrolls roughly flat since September. The Fed&rsquo;s target range is 4.00&ndash;4.25% after December&rsquo;s increase, and the minutes showed almost all officials expecting more. The next decision is Jan. 27.</p>
+        <p><b>Rates and credit.</b> The high-yield spread was 3.56 percentage points on Dec. 30 on FRED; the Dec. 31 reading had not posted by this evening. SOFR was 4.20% on Dec. 30.</p>
+        <p><b>Treasury.</b> Next week brings $98 billion of 13-week and $85 billion of 26-week bills and a $95 billion 6-week bill for Jan. 7 issue. The 3-year, 10-year and 30-year auctions for Jan. 15 settlement are not yet sized.</p>
+      </div>
+      <p class="story-sourceline">FRED (BAMLH0A0HYM2, SOFR; <em>EOD official</em> Dec 30) &middot; U.S. Treasury par curve (Dec 31) &middot; TreasuryDirect &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-biz">
+      <h2 id="s-biz">Business &amp; Earnings</h2>
+      <div class="story-body">
+        <p><b>Names to watch Monday.</b> Energy producers and tanker operators on the Iran report; copper producers Freeport-McMoRan ($56.30) and Hudbay ($20.44) after Thursday&rsquo;s tariff rally; chipmakers and the rare-earth names on any Chinese response to the chip law. Exposure is not direction.</p>
+        <p><b>Anthropic.</b> Its IPO lock-up expires Tuesday, when up to 303 million shares can be sold, as reported; the stock closed 2026 at $144.70.</p>
+        <p><b>Earnings.</b> None today. Tuesday: Constellation Brands before the open, Jefferies after the close; Wednesday: TD Synnex, RPM, Commercial Metals, Worthington Steel; Thursday: Lamb Weston (Finnhub calendar). We could not check new SEC filings; this paper&rsquo;s access to SEC systems is paused.</p>
+      </div>
+      <p class="story-sourceline">Yahoo Finance (<em>Previous close</em>, Dec 31) &middot; Finnhub (calendar) &middot; this paper&rsquo;s earlier reporting.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-tomorrow">
+      <h2 id="s-tomorrow">Tomorrow</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Saturday through Friday, Jan 8. All times ET. Auctions from TreasuryDirect; launches from Launch Library 2; earnings from Finnhub; others as reported.</caption>
+          <thead>
+            <tr><th>Time</th><th>Event</th><th>Consensus</th><th>Previous</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sat</td><td class="txt">Rose Parade in Pasadena, postponed from today for weather</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 12:00</td><td class="txt">120th Congress convenes</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun</td><td class="txt">Pennsylvania Turnpike tolls rise 3.5%; open-road tolling statewide</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Sun 18:00</td><td class="txt"><strong>CME futures reopen</strong></td><td>&mdash;</td><td>ES 7,306.00</td></tr>
+            <tr><td>Mon 9:30</td><td class="txt">First stock session of 2027</td><td>&mdash;</td><td>S&amp;P 7,265.61</td></tr>
+            <tr><td>Tue</td><td class="txt">Anthropic lock-up expiry; Constellation Brands, Jefferies earnings</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Tue&ndash;Thu</td><td class="txt">Ukraine&ndash;Russia Orthodox Christmas pause (dates as reported differ)</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Thu 18:59</td><td class="txt">Falcon 9, Amazon Leo LF-05, Cape Canaveral</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td>Fri 8:30</td><td class="txt">December jobs report</td><td>&mdash;</td><td>Payrolls &minus;6K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Bold marks the most consequential scheduled event: the first chance for markets to react to the weekend.</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-risk">
+      <h2 id="s-risk">Risks &amp; Scenarios</h2>
+      <div class="story-body">
+        <p><strong>A weekend strike, revised up.</strong> We now put the chance that the U.S. strikes Iranian territory by the end of Sunday, Jan. 3, at 12&ndash;25%, up from 8&ndash;18% this morning. Basis: a reported decision in principle, with two named senior backers; against, no confirmed order or date, and the president&rsquo;s own &ldquo;nothing imminent&rdquo; on Thursday. Our call for strikes by Jan. 8 stays at 20&ndash;35%.</p>
+        <p><strong>Bitcoin, revised down.</strong> We now put the chance that bitcoin is above $48,000 on CoinGecko at 4 PM on Monday, Jan. 4, at 38&ndash;52%, down from 58&ndash;70%. Basis: it is $47,885, just below the line, and falling; a few percent either way over a weekend is ordinary for bitcoin.</p>
+        <p><strong>Still open from Thursday.</strong> The S&amp;P 500 above 7,265.61 on Monday, 45&ndash;57%; the 10-year par yield at 5.15% or higher on Monday, 58&ndash;70%; WTI settling above $78.00 on Monday, 58&ndash;70%; China naming a specific measure against the chip law by Jan. 5, 30&ndash;45%.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-us">
+      <h2 id="s-us">The United States</h2>
+      <div class="story-body">
+        <p><b>Congress on Sunday.</b> The 120th Congress, with Democratic majorities in both chambers, convenes at noon on Jan. 3. War-powers measures on the Dec. 28 Cuba strikes are expected early, and Democratic leaders have said they will seek limits on any resumed action against Iran. Either would need the president&rsquo;s signature or a two-thirds vote in both chambers to override a veto.</p>
+        <p><b>Medicaid.</b> The federal work requirements began today; states must start screening, though Pennsylvania, New Jersey and Delaware chose a grace period under which no one loses coverage solely for them before June 30, as reported.</p>
+      </div>
+      <p class="story-sourceline">This paper&rsquo;s earlier reporting &middot; Fox 29, Northeast Times (Medicaid, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-world">
+      <h2 id="s-world">The World</h2>
+      <div class="story-body">
+        <p><b>Ukraine.</b> The second of three U.S.-brokered holiday pauses was set to end at 23:01 Kyiv time tonight, about 4 PM Eastern, on Ukraine&rsquo;s terms, and at 00:01 Moscow time on Jan. 2 on Russia&rsquo;s, the same moment. Both sides have accused each other of violations, and one Ukrainian tally put Russia&rsquo;s in the thousands; none of the claims has been independently verified. After the first pause ended, Russia resumed large strikes on Ukraine&rsquo;s energy system, as reported. The Orthodox Christmas pause runs from Jan. 5 to Jan. 7 on Kyiv&rsquo;s schedule; TASS gives Jan. 6 to Jan. 8 Moscow time.</p>
+        <p><b>Cuba.</b> Havana cut diplomatic relations with Washington after the Dec. 28 strikes, and the president has spoken of &ldquo;extremely good talks&rdquo; since; Cuba&rsquo;s leader says he is open to dialogue on conditions. We found no new U.S. action today.</p>
+      </div>
+      <p class="story-sourceline">Liga.net, UNN, Censor.net, TASS, Anadolu (truce terms and claims, as reported) &middot; ABC News, CBS News (Cuba, as reported).</p>
+    </section>
+
+    <section class="paper-section" aria-labelledby="s-also">
+      <h2 id="s-also">Also in the News</h2>
+      <div class="story-body">
+        <p><b>Storms at both ends of the country.</b> A storm that forecasters called a bomb cyclone brought heavy rain and wind to Southern California through today, forcing the Rose Parade to move to Saturday for the first time. A separate storm hit the Northeast during a holiday travel period in which about 121 million Americans were expected on the move through Jan. 3, as reported. One report describes deaths in eastern states; we could not confirm a count.</p>
+      </div>
+      <p class="story-sourceline">Beinsure, Gizmodo, CBS Los Angeles, KTLA (as reported).</p>
+    </section>
+
+    <section class="paper-section appendix" aria-labelledby="s-appendix">
+      <h2 id="s-appendix">Market Appendix</h2>
+      <details class="appendix-shell">
+        <summary>Open the full market &amp; economic analysis</summary>
+
+        <details class="appendix-block">
+          <summary>Market regime</summary>
+          <p><span class="chip chip--warn">Holiday, markets closed</span> <b>For risk (as of Thursday&rsquo;s close):</b> jobless claims near lows; the VIX curve in contango; the high-yield spread at 3.56, tight by history; Korea&rsquo;s record chip exports. <b>Against:</b> four straight losses; the S&amp;P below its 50- and 200-day averages; the 10-year at 5.21% with a real yield above 3%; the dollar at a 52-week high; an unconfirmed report of a decision to resume strikes on Iran; bitcoin below $48,000. Confidence: low. Change since this morning: slightly more defensive, on the Iran report and crypto.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Broad equities</summary>
+          <p>No session. Yahoo Finance, <em>Previous close</em> (Dec 31): S&amp;P 500 7,265.61 (&minus;0.90%), Nasdaq Composite 24,493.17 (&minus;0.96%), Dow 49,520.78 (&minus;0.88%), Russell 2000 2,621.44 (&minus;0.90%). Futures last traded about 16:59 ET Dec 31: S&amp;P 500 (Mar) 7,306.00, Nasdaq-100 (Mar) 27,471.00. For 2026: S&amp;P 500 +6.14%, Nasdaq +5.38%, Dow +3.03%, Russell 2000 +5.62%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Breadth</summary>
+          <p>No new session. Latest whole-market counts (Massive, <em>EOD official</em> Dec 30): 1,226 advancers, 4,215 decliners; 27.0% above their 50-session trend. Thursday&rsquo;s file will be folded in on Monday.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Rates</summary>
+          <p>U.S. Treasury par curve (<em>Previous close</em>, Dec 31): 3-month 4.46%, 2-year 4.98%, 5-year 5.04%, 10-year 5.21%, 30-year 5.59%; 2s10s +23bp, 3m10y +75bp, 5s30s +55bp. Real 10-year 3.01%; 10-year breakeven 2.20% (FRED T10YIE, <em>EOD official</em> Dec 31). FRED&rsquo;s constant-maturity 10-year (DGS10) shows 5.06% for Dec 30; its Dec 31 value had not posted. SOFR 4.20% (FRED, <em>EOD official</em> Dec 30).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Credit</summary>
+          <p>ICE BofA US High Yield OAS (FRED BAMLH0A0HYM2, <em>EOD official</em> Dec 30): 3.56 percentage points, from 3.51 (Dec 29). Dec 31 not yet posted as of 16:30 ET Jan 1.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Volatility &amp; options</summary>
+          <p>Yahoo Finance (<em>Previous close</em>, Dec 31): VIX 17.69, VIX9D 15.28, VIX3M 19.80; contango. The MOVE index is not available from an allowlisted free source; put/call ratios and dealer gamma are not tracked. No FINRA short-volume file today.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>FX</summary>
+          <p>Afternoon quotes unavailable (Yahoo rate-limited). Morning levels (Yahoo Finance, <em>Delayed</em>): EUR/USD 1.0552 (about 23:30 ET Dec 31), USD/JPY 162.55 (about 06:30 ET Jan 1). ECB reference (Frankfurter, <em>EOD official</em> Dec 31; no fix Jan 1): EUR 0.94473 per dollar, JPY 162.60, GBP 0.78696, CNY 6.6665. Dollar index 107.45 (<em>Previous close</em> Dec 31).</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Commodities</summary>
+          <p>No trading. Last trade Thursday (Yahoo Finance, <em>Previous close</em>, about 16:59 ET Dec 31): WTI $80.64 (settlement $80.87, as reported by CNBC), gold $3,588.90, copper $6.026 a pound, natural gas $2.697.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Crypto</summary>
+          <p>CoinGecko (<em>Live (CoinGecko aggregate)</em>, about 16:33 ET Jan 1; 24-hour change): bitcoin $47,885 (&minus;3.07%), ether $1,568.36 (&minus;1.69%), solana $59.28 (&minus;1.22%), cardano $0.1240 (&minus;0.13%). Total market value $1.78 trillion (&minus;4.4% in 24 hours); bitcoin dominance 53.9%.</p>
+        </details>
+
+        <details class="appendix-block">
+          <summary>Auctions &amp; liquidity</summary>
+          <p>TreasuryDirect, announced: 13-week $98B, 26-week $85B and 6-week $95B bills issuing Jan 7; further bills issuing Jan 12 and Jan 14, sizes to come; 3-year note, 10-year reopening and 30-year reopening issuing Jan 15, sizes to come.</p>
+        </details>
+
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p><strong>Sources.</strong> CoinGecko; FRED (Federal Reserve Bank of St. Louis); the U.S. Treasury par and real yield curves and TreasuryDirect (as fetched Dec 31 and this morning); Yahoo Finance (Thursday&rsquo;s closes); Finnhub; Launch Library 2; reporting from the New York Post (as relayed by The Jerusalem Post and Israel National News), Axios, The Hill, Al Jazeera, TASS and others named in the source lines. News research relied on search-result summaries rather than full articles; coverage of today was thin.</p>
+      <p><strong>Corrections.</strong> None in this edition.</p>
+      <p><strong>Method.</strong> Free-tier quotes are single-venue and can differ slightly from official closes. Missing data is declared missing, never estimated. Written and published automatically; nobody reviews it before you do. All times Eastern. <a href="../../../status.html">System status</a>.</p>
+    </footer>
+
+    <nav class="report-nav" aria-label="Report navigation">
+      <a href="./2027-01-01-am.html">&larr; Previous report</a>
+      <a href="../../../index.html">Archive &amp; search</a>
+      <a class="is-disabled" aria-disabled="true">Next report &rarr;</a>
+    </nav>
+
+
+<!--REPORT:END-->
+  </main>
+
+  <script src="../../../assets/report.js" defer></script>
+  <script>
+    /* Print support: expand every collapsed <details> before printing
+       (PDF export via Safari share sheet), restore afterwards. The page is
+       fully readable with JS off - details/summary work natively. */
+    (function () {
+      var touched = [];
+      function openAll() {
+        touched = [];
+        document.querySelectorAll("details:not([open])").forEach(function (d) {
+          d.setAttribute("open", "");
+          touched.push(d);
+        });
+      }
+      function restore() {
+        touched.forEach(function (d) { d.removeAttribute("open"); });
+        touched = [];
+      }
+      window.addEventListener("beforeprint", openAll);
+      window.addEventListener("afterprint", restore);
+    })();
+  </script>
+</body>
+</html>
