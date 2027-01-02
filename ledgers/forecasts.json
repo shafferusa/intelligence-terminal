@@ -8523,8 +8523,11 @@
    "horizon": "2026-11-25",
    "probability": "50-65%",
    "basis": "The 5-year tailed 0.3 bp with the lowest indirect share since 2020; recent coupon sales have mostly tailed.",
-   "status": "open",
-   "note": "Not graded 2026-11-28: the 7-year when-issued yield was not found in any source we could read; stays open until verified. Not graded 2026-12-12: when-issued yield still not found. Not graded 2026-12-26: when-issued yield still not found."
+   "status": "correct",
+   "note": "Not graded 2026-11-28: the 7-year when-issued yield was not found in any source we could read; stays open until verified. Not graded 2026-12-12: when-issued yield still not found. Not graded 2026-12-26: when-issued yield still not found.",
+   "outcome": "The Nov 25 7-year sold at 4.708% against a 4.698% when-issued yield, a 1 bp tail (as reported by Newsquawk and others).",
+   "graded": "2027-01-02",
+   "lesson": "Graded late: this entry was missed at the Nov 28 grading. Held."
   },
   {
    "id": "2026-11-24-pm-4",
@@ -11196,7 +11199,10 @@
    "horizon": "2026-12-31",
    "probability": "45-65%",
    "basis": "Unanimous passage both chambers; against: administration allowed H200 sales in Jan 2026, no White House statement, pocket-veto possibility with Congress adjourned.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "Not signed: the president let S. 6088 become law without his signature; it took effect Jan 1, 2027.",
+   "graded": "2027-01-02",
+   "lesson": "The law happened but not by signature; 45-65% straddles 50%, partial. A public pledge to sign was reversed within three days."
   },
   {
    "id": "2026-12-23-am-1",
@@ -11245,7 +11251,10 @@
    "horizon": "2027-01-02",
    "probability": "33-48%",
    "basis": "Trump: 'We'll see', WSJ trade-war warning, Blackwell-only text; against: unanimous passage, no veto stated. Revises pm-5 (45-65% by Dec 31) down.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Not signed; S. 6088 became law on Jan 1, 2027 without the president's signature.",
+   "graded": "2027-01-02",
+   "lesson": "Held, though for the wrong reason: we expected delay, not an unsigned enactment."
   },
   {
    "id": "2026-12-23-pm-1",
@@ -11307,7 +11316,10 @@
    "horizon": "2027-01-02",
    "probability": "30-45%",
    "basis": "President's stated reservations and trade-war warning; truce extension gives a reason not to provoke Beijing; against: veto-proof margins, no veto threat.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Not signed; S. 6088 became law on Jan 1, 2027 without the president's signature.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-24-am-1",
@@ -11343,7 +11355,10 @@
    "horizon": "2026-12-31",
    "probability": "60-75%",
    "basis": "181,000 two weeks running; 4-wk average 184,500; against: holiday seasonal noise and state-system disruptions.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Initial claims for the week to Dec 26 were 188,000 (FRED ICSA).",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-24-pm-1",
@@ -11353,7 +11368,10 @@
    "horizon": "2026-12-28",
    "probability": "48-58%",
    "basis": "Year-end seasonal tendency and momentum; against: Dec 24 gain on ~20% of normal volume, chips lagging.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P 500 closed Mon Dec 28 at 7,418.97, below 7,430.93.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 48-58% straddles 50%, partial."
   },
   {
    "id": "2026-12-24-pm-2",
@@ -11363,7 +11381,10 @@
    "horizon": "2026-12-28",
    "probability": "72-85%",
    "basis": "5.04% Dec 24, at/above 5% four sessions; against: year-end duration demand, 2-year sale.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.04% on Dec 28.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-24-pm-3",
@@ -11373,7 +11394,10 @@
    "horizon": "2026-12-28",
    "probability": "55-68%",
    "basis": "157.05 Dec 24, 1.3% above; against: 3-11% daily moves this week.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "ANT closed Mon Dec 28 at $154.16, below $155.07.",
+   "graded": "2027-01-02",
+   "lesson": "Record-close momentum did not carry over a long weekend of negative AI-security and Cuba headlines."
   },
   {
    "id": "2026-12-24-pm-4",
@@ -11383,7 +11407,10 @@
    "horizon": "2026-12-28",
    "probability": "70-82%",
    "basis": "$48,461 Dec 24 afternoon after four up days; against: thin holiday trading, several-percent daily swings.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Bitcoin about $48,600 at 4 PM ET Dec 28 (CoinGecko hourly).",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-25-am-1",
@@ -11393,7 +11420,10 @@
    "horizon": "2027-01-02",
    "probability": "80-92%",
    "basis": "President told NBC on Dec 24 he will sign and not veto (multiple outlets); unanimous Congress. Against: two reversals in a week; pocket-veto speculation.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "Not signed: the president said Dec 27 he would let S. 6088 become law without his signature, which happened Jan 1.",
+   "graded": "2027-01-02",
+   "lesson": "We put 80-92% on a public pledge; a president's stated intention on a bill he called damaging was weaker evidence than we treated it."
   },
   {
    "id": "2026-12-25-am-2",
@@ -11403,7 +11433,10 @@
    "horizon": "2026-12-28",
    "probability": "50-62%",
    "basis": "Sign pledge came after Dec 24 close; Nikkei/Shanghai fell Dec 25 with AP citing chip curbs. Against: law widely expected; NVDA already 28% below 200-DMA.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "NVDA closed Mon Dec 28 at $141.85, two cents above $141.83, after falling almost 3% early.",
+   "graded": "2027-01-02",
+   "lesson": "Premarket weakness on the chip law was bought back; an intraday call would have been right, the close call was not."
   },
   {
    "id": "2026-12-25-am-3",
@@ -11413,7 +11446,10 @@
    "horizon": "2026-12-28",
    "probability": "60-72%",
    "basis": "$50,209 at 6:30 AM Dec 25, ~+12% on the week. Against: thin weekend trade, multi-percent daily swings this month.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Bitcoin about $48,600 at 4 PM ET Dec 28 (CoinGecko hourly).",
+   "graded": "2027-01-02",
+   "lesson": "Held, narrowly."
   },
   {
    "id": "2026-12-25-pm-1",
@@ -11433,7 +11469,10 @@
    "horizon": "2026-12-31",
    "probability": "52-62%",
    "basis": "Two winning weeks, VIX 14.82 in steep contango, HY OAS at the month's tightest, year-end seasonality; against: chip bill signing and a possible named Chinese countermeasure, $183B of coupon supply, 10Y above 5%.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "S&P 500 closed Thu Dec 31 at 7,265.61, down 2.2% from 7,430.93.",
+   "graded": "2027-01-02",
+   "lesson": "Four straight losses on rising yields, hawkish minutes and the Iran report; year-end seasonality was weaker than the rate pressure."
   },
   {
    "id": "2026-12-26-sat-2",
@@ -11443,7 +11482,10 @@
    "horizon": "2026-12-31",
    "probability": "68-80%",
    "basis": "5.04% Dec 24; weekly moves of 6-20bp this month; holiday week with 2/5/7-year sales and claims as the only data.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "10-year par yield 5.21% on Dec 31, above the 5.15% top of the band.",
+   "graded": "2027-01-02",
+   "lesson": "A one-day 15 bp jump on the Iran report broke the band; geopolitical oil shocks can move real yields, not only breakevens."
   },
   {
    "id": "2026-12-26-sat-3",
@@ -11453,7 +11495,10 @@
    "horizon": "2026-12-31",
    "probability": "8-18%",
    "basis": "3.55 on Dec 23, down 36bp from the Dec 15 peak; widening would need a chip-war or Gulf shock in a thin week.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "HY OAS peaked at 3.56 (Dec 30) across Dec 24-30 observations; Dec 31 not yet posted at grading.",
+   "graded": "2027-01-02",
+   "lesson": "Low-probability event did not occur."
   },
   {
    "id": "2026-12-26-sat-4",
@@ -11463,7 +11508,10 @@
    "horizon": "2026-12-31",
    "probability": "68-80%",
    "basis": "About $49,400 Saturday morning, +8% on the week; the 4 PM reading was below $45,000 once in the past week (Dec 21, $44,671); against: thin holiday liquidity and extreme-fear sentiment earlier this month.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Bitcoin about $49,200 at 4 PM ET Dec 31 (CoinGecko hourly).",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-26-sat-5",
@@ -11473,7 +11521,10 @@
    "horizon": "2026-12-31",
    "probability": "65-78%",
    "basis": "14.82 on Dec 24 with VIX9D 11.71 and VIX3M 18.71; a named Chinese countermeasure or Gulf escalation is the main risk.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "VIX closed 17.69 on Dec 31, below 18.",
+   "graded": "2027-01-02",
+   "lesson": "Held, by 0.31 after an intraday high of 19.47."
   },
   {
    "id": "2026-12-27-sun-1",
@@ -11483,7 +11534,10 @@
    "horizon": "2026-12-31",
    "probability": "70-80%",
    "basis": "Sunday week-ahead outlook; Prior week's 3% base case held; holiday week; VIX 14.82; weekend Gulf/Lebanon risk and heavy note supply",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P 500 closed Dec 31 at 7,265.61, inside 7,208-7,654.",
+   "graded": "2027-01-02",
+   "lesson": "Held by 58 points; the index touched 7,217.92 intraday."
   },
   {
    "id": "2026-12-27-sun-2",
@@ -11493,7 +11547,10 @@
    "horizon": "2026-12-31",
    "probability": "8-14%",
    "basis": "Sunday week-ahead outlook; Would need strong auctions, 10Y below 5%, limited China response",
-   "status": "open"
+   "status": "correct",
+   "outcome": "No rally; S&P fell 2.2% on the week.",
+   "graded": "2027-01-02",
+   "lesson": "Low-probability tail did not occur."
   },
   {
    "id": "2026-12-27-sun-3",
@@ -11503,7 +11560,10 @@
    "horizon": "2026-12-31",
    "probability": "10-16%",
    "basis": "Sunday week-ahead outlook; Weak 5Y auction plus hawkish minutes, China rare-earth step or oil spike",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed 7,265.61, above 7,208, though it traded as low as 7,217.92.",
+   "graded": "2027-01-02",
+   "lesson": "Low-probability tail did not occur, narrowly."
   },
   {
    "id": "2026-12-27-sun-4",
@@ -11513,7 +11573,10 @@
    "horizon": "2026-12-31",
    "probability": "2-4%",
    "basis": "Sunday week-ahead outlook; Requires a confirmed Gulf supply loss, broad rare-earth ban or year-end funding disorder",
-   "status": "open"
+   "status": "correct",
+   "outcome": "No shock; lowest close 7,265.61.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-27-sun-5",
@@ -11523,7 +11586,10 @@
    "horizon": "2027-01-01",
    "probability": "80-90%",
    "basis": "Sunday week-ahead outlook; President's Dec 24 public pledge to sign; unanimous Congress; CNBC deadline count Jan 1",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "Not signed; S. 6088 became law on Jan 1, 2027 without the president's signature.",
+   "graded": "2027-01-02",
+   "lesson": "Same miss as the Christmas call: a pledge is not a signature. Enactment and signature should have been separate questions."
   },
   {
    "id": "2026-12-27-sun-6",
@@ -11533,7 +11599,10 @@
    "horizon": "2026-12-31",
    "probability": "20-35%",
    "basis": "Sunday week-ahead outlook; Beijing ties action to enactment; signature may come late in week; analysts say it may wait",
-   "status": "open"
+   "status": "correct",
+   "outcome": "No specific Chinese countermeasure tied to S. 6088 announced by Dec 31, as far as reports show.",
+   "graded": "2027-01-02",
+   "lesson": "Low-probability event did not occur."
   },
   {
    "id": "2026-12-27-sun-7",
@@ -11543,7 +11612,10 @@
    "horizon": "2026-12-31",
    "probability": "62-75%",
    "basis": "Sunday week-ahead outlook; Closed >=5% every day since Dec 21 (5.04% Dec 24); $183B 2/5/7y supply",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.21% on Dec 31.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-27-sun-8",
@@ -11553,7 +11625,10 @@
    "horizon": "2026-12-31",
    "probability": "10-18%",
    "basis": "Sunday week-ahead outlook; Upper side of Saturday's 4.90-5.15% range call; needs weak auctions or hawkish minutes",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "10-year par yield 5.21% on Dec 31, above 5.15%.",
+   "graded": "2027-01-02",
+   "lesson": "The tail we priced at 10-18% happened on a single day's oil shock."
   },
   {
    "id": "2026-12-27-sun-9",
@@ -11563,7 +11638,10 @@
    "horizon": "2026-12-31",
    "probability": "55-68%",
    "basis": "Sunday week-ahead outlook; 80.93 Dec 24; Jubail tanker strike Dec 25 and Hezbollah chief killed Dec 26-27 vs market selling Gulf rallies",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI front month last $80.63 on Yahoo at Dec 31 close (settled $80.87, as reported).",
+   "graded": "2027-01-02",
+   "lesson": "Held, after trading as low as $76.36 on Dec 30."
   },
   {
    "id": "2026-12-27-sun-10",
@@ -11573,7 +11651,10 @@
    "horizon": "2026-12-31",
    "probability": "8-15%",
    "basis": "Sunday week-ahead outlook; Requires wider Gulf/Lebanon escalation or confirmed supply loss; Dec 22 peak 84.34",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI ended Dec 31 near $80.6-80.9, below $85.",
+   "graded": "2027-01-02",
+   "lesson": "Low-probability event did not occur."
   },
   {
    "id": "2026-12-27-sun-11",
@@ -11583,7 +11664,10 @@
    "horizon": "2026-12-31",
    "probability": "58-70%",
    "basis": "Sunday week-ahead outlook; 49,697 Sun 9 AM; range ~48,600-50,400 since Dec 24",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Bitcoin about $49,200 at 4 PM ET Dec 31 (CoinGecko hourly).",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-28-am-1",
@@ -11593,7 +11677,10 @@
    "horizon": "2026-12-28",
    "probability": "58-70%",
    "basis": "ES -0.53% at 6:22 AM after chip-law and Cuba news; against: year-end drift, last week's resilience",
-   "status": "open"
+   "status": "correct",
+   "outcome": "S&P closed Dec 28 at 7,418.97.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-28-am-2",
@@ -11603,7 +11690,10 @@
    "horizon": "2026-12-28",
    "probability": "65-78%",
    "basis": "NVDA -2.7%, MU -3.4% premarket (Reuters); Kospi -2.05%",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "SMH closed Dec 28 at $451.88, above $448.65, as equipment makers rallied.",
+   "graded": "2027-01-02",
+   "lesson": "Expected the chip law to hit the whole group; equipment makers rose 2-4% with no explanation found."
   },
   {
    "id": "2026-12-28-am-3",
@@ -11613,7 +11703,10 @@
    "horizon": "2026-12-28",
    "probability": "75-88%",
    "basis": "2Y par 4.85% Dec 24; front end stable two weeks",
-   "status": "open"
+   "status": "correct",
+   "outcome": "2-year auction high yield 4.864%.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-28-am-4",
@@ -11623,7 +11716,10 @@
    "horizon": "2026-12-28",
    "probability": "70-82%",
    "basis": "CL=F 81.27 at 6:22 AM; Khasab tanker; market waiting on supply loss",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "WTI settled Dec 28 at about $79.89 (Yahoo), below $80.00.",
+   "graded": "2027-01-02",
+   "lesson": "Unclaimed tanker attacks without lost barrels did not hold a premium."
   },
   {
    "id": "2026-12-28-am-5",
@@ -11633,7 +11729,10 @@
    "horizon": "2026-12-28",
    "probability": "72-85%",
    "basis": "VIX 17.16 at 6:17 AM vs 14.82 close",
-   "status": "open"
+   "status": "correct",
+   "outcome": "VIX closed 15.43 on Dec 28.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-28-pm-1",
@@ -11643,7 +11742,10 @@
    "horizon": "2026-12-29",
    "probability": "75-88%",
    "basis": "7Y par 4.94% Dec 28; curve moving 1-2bp/day for two weeks",
-   "status": "open"
+   "status": "correct",
+   "outcome": "7-year auction high yield 4.985%.",
+   "graded": "2027-01-02",
+   "lesson": "Held, near the top of the band."
   },
   {
    "id": "2026-12-28-pm-2",
@@ -11653,7 +11755,10 @@
    "horizon": "2026-12-29",
    "probability": "48-60%",
    "basis": "late-session recovery Dec 28 and year-end seasonality vs unresolved China response",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Dec 29 at 7,393.40, below 7,418.97.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 48-60% straddles 50%, partial."
   },
   {
    "id": "2026-12-28-pm-3",
@@ -11663,7 +11768,10 @@
    "horizon": "2026-12-29",
    "probability": "55-68%",
    "basis": "VIX 15.43 Dec 28 after fading from 17.29 intraday; contango",
-   "status": "open"
+   "status": "correct",
+   "outcome": "VIX closed 15.55 on Dec 29.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-28-pm-4",
@@ -11683,7 +11791,10 @@
    "horizon": "2026-12-29",
    "probability": "40-52%",
    "basis": "+13% Dec 28 on ~6x volume tends to partly reverse; China retaliation question could revive",
-   "status": "open"
+   "status": "partial",
+   "outcome": "USAR rose about 5% on Dec 29, above $6.89.",
+   "graded": "2027-01-02",
+   "lesson": "Happened; 40-52% straddles 50%, partial."
   },
   {
    "id": "2026-12-29-am-1",
@@ -11693,7 +11804,10 @@
    "horizon": "2026-12-29",
    "probability": "52-64%",
    "basis": "Asia chip-led gains 1.4-2.4% (Taiex, Kospi, Nikkei) and Dec 28 equipment rally; against: NQ futures -0.34% at 6:22 AM, China response unresolved",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "SMH closed Dec 29 at $444.03, below $451.88, after the Pentagon removed CXMT from its list.",
+   "graded": "2027-01-02",
+   "lesson": "An Asian rally overnight was not a guide to the U.S. session; a policy surprise reversed it."
   },
   {
    "id": "2026-12-29-am-2",
@@ -11703,7 +11817,10 @@
    "horizon": "2026-12-29",
    "probability": "58-70%",
    "basis": "WTI $80.29 at 6:22 AM after two more tanker strikes near Musandam; against: Dec 28 fade from $82.18 high, market awaiting real supply loss",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "WTI settled Dec 29 at $78.93.",
+   "graded": "2027-01-02",
+   "lesson": "Second straight miss on a Gulf premium holding without supply loss."
   },
   {
    "id": "2026-12-29-am-3",
@@ -11723,7 +11840,10 @@
    "horizon": "2026-12-30",
    "probability": "45-57%",
    "basis": "two down days on thin year-end volume, index at 50-day; against: chip pressure after CXMT delisting, FOMC minutes risk",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Dec 30 at 7,331.44, below 7,393.40.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 45-57% straddles 50%, partial."
   },
   {
    "id": "2026-12-29-pm-2",
@@ -11733,7 +11853,10 @@
    "horizon": "2026-12-30",
    "probability": "62-75%",
    "basis": "5.07% Dec 29 after soft 7Y auction; dovish minutes surprise main downside",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.06% on Dec 30.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-29-pm-3",
@@ -11743,7 +11866,10 @@
    "horizon": "2026-12-30",
    "probability": "45-57%",
    "basis": "four straight losses, -4.5% day often partly reverses; against: new CXMT competition worry unanswered",
-   "status": "open"
+   "status": "partial",
+   "outcome": "MU closed Dec 30 at $698.22, below $712.35.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 45-57% straddles 50%, partial."
   },
   {
    "id": "2026-12-29-pm-4",
@@ -11753,7 +11879,10 @@
    "horizon": "2026-12-30",
    "probability": "62-75%",
    "basis": "VIX 15.55 Dec 29, contango intact; risks hawkish minutes or large Russian strike",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "VIX closed 16.82 on Dec 30.",
+   "graded": "2027-01-02",
+   "lesson": "Underweighted the Fed minutes as a volatility event."
   },
   {
    "id": "2026-12-30-am-1",
@@ -11763,7 +11892,10 @@
    "horizon": "2026-12-30",
    "probability": "62-75%",
    "basis": "WTI $76.90 at 6:22 AM after API-reported 8.5M bbl crude build; against: EIA could differ, or a confirmed Houthi hit on Saudi export facilities",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI settled Dec 30 at $76.36.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-30-am-2",
@@ -11773,7 +11905,10 @@
    "horizon": "2026-12-30",
    "probability": "62-74%",
    "basis": "API reported +8.5M bbl (as reported); API and EIA usually agree in direction but not always",
-   "status": "open"
+   "status": "correct",
+   "outcome": "EIA reported a 5-million-barrel rise in commercial crude stocks.",
+   "graded": "2027-01-02",
+   "lesson": "Held; the industry survey was a good guide to direction, not size."
   },
   {
    "id": "2026-12-30-am-3",
@@ -11783,7 +11918,10 @@
    "horizon": "2026-12-30",
    "probability": "48-60%",
    "basis": "NQ futures +0.34% at 6:22 AM; Google says no customer/training data accessed; against: scope of Gemini code theft unknown",
-   "status": "open"
+   "status": "partial",
+   "outcome": "GOOGL closed Dec 30 near $282, below $285.55.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 48-60% straddles 50%, partial."
   },
   {
    "id": "2026-12-30-pm-1",
@@ -11793,7 +11931,10 @@
    "horizon": "2026-12-31",
    "probability": "45-57%",
    "basis": "Three straight losses and a late recovery from the low vs a break below the week's range and hawkish minutes.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "S&P closed Dec 31 at 7,265.61, below 7,331.44.",
+   "graded": "2027-01-02",
+   "lesson": "Did not happen; 45-57% straddles 50%, partial."
   },
   {
    "id": "2026-12-30-pm-2",
@@ -11803,7 +11944,10 @@
    "horizon": "2026-12-31",
    "probability": "52-65%",
    "basis": "5.06% Dec 30 with little reaction to minutes; weak claims or flight to safety is the downside path.",
-   "status": "open"
+   "status": "correct",
+   "outcome": "10-year par yield 5.21% on Dec 31.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-30-pm-3",
@@ -11813,7 +11957,10 @@
    "horizon": "2026-12-31",
    "probability": "55-68%",
    "basis": "16.82 Dec 30, curve in contango, holiday trade; another >1% equity drop would lift it.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "VIX closed 17.69 on Dec 31, above 17.50.",
+   "graded": "2027-01-02",
+   "lesson": "Missed by 0.19 on the Iran report."
   },
   {
    "id": "2026-12-30-pm-4",
@@ -11823,7 +11970,10 @@
    "horizon": "2026-12-31",
    "probability": "45-58%",
    "basis": "Strong yuan and reported car subsidies vs weak export orders and chip-law threat.",
-   "status": "open"
+   "status": "partial",
+   "outcome": "NBS December manufacturing PMI 49.5, above 49.4 (as reported).",
+   "graded": "2027-01-02",
+   "lesson": "Happened; 45-58% straddles 50%, partial."
   },
   {
    "id": "2026-12-31-am-1",
@@ -11833,7 +11983,10 @@
    "horizon": "2026-12-31",
    "probability": "62-75%",
    "basis": "WTI $81.06 at 6:04 AM (+6.2%) after NYT report Trump weighing new Iran strikes; against: White House signal no strike imminent; market has faded Gulf headlines all year",
-   "status": "open"
+   "status": "correct",
+   "outcome": "WTI settled Dec 31 at $80.87 (as reported).",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-31-am-2",
@@ -11843,7 +11996,10 @@
    "horizon": "2026-12-31",
    "probability": "62-75%",
    "basis": "FCX $55.30 premarket vs $50.03 Dec 30 close after 15% refined-copper tariff proclamation; against: LME copper gave back much of its jump",
-   "status": "open"
+   "status": "correct",
+   "outcome": "FCX closed Dec 31 at $56.30.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-31-am-3",
@@ -11853,7 +12009,10 @@
    "horizon": "2026-12-31",
    "probability": "60-72%",
    "basis": "181K in each of the prior two weeks; 199K in the comparable 2025 holiday week; against: noisy holiday seasonal adjustment",
-   "status": "open"
+   "status": "correct",
+   "outcome": "Initial claims for the week to Dec 26 were 188,000.",
+   "graded": "2027-01-02",
+   "lesson": "Held."
   },
   {
    "id": "2026-12-31-pm-1",
@@ -11893,7 +12052,10 @@
    "horizon": "2027-01-08",
    "probability": "20-35%",
    "basis": "Trump: no decision yet (Axios Dec 31); January timetable; advisers divided as reported.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "The U.S. and Israel struck Iran on the evening of Fri Jan 1, 2027 (Truth Social post shortly after 6 PM ET; CENTCOM announced major combat operations).",
+   "graded": "2027-01-02",
+   "lesson": "We priced 20-35% on a president who had said for weeks he would decide in January and was reported to be seriously weighing strikes; the stated timetable and the Cuba precedent deserved more weight than his \"nothing imminent\" remark."
   },
   {
    "id": "2027-01-01-am-1",
@@ -11903,7 +12065,10 @@
    "horizon": "2027-01-03",
    "probability": "8-18%",
    "basis": "Trump Dec 31: renewed action not imminent; CENTCOM denied overnight strike reports; against: JPost sources say decision within days; Cuba strikes ordered the week after Christmas.",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "Strikes began the evening of Jan 1, within the window.",
+   "graded": "2027-01-02",
+   "lesson": "Priced 8-18% hours before the strikes, leaning on the president's own \"nothing imminent.\" Public denials before a strike are not evidence against it."
   },
   {
    "id": "2027-01-01-am-2",
@@ -11923,7 +12088,10 @@
    "horizon": "2027-01-03",
    "probability": "12-25%",
    "basis": "NY Post (Jan 1, unnamed sources) reports decision to resume strikes, timing unclear, unconfirmed by White House; against: Trump Dec 31 'nothing imminent'; no order or date reported. Revises 2027-01-01-am-1 (8-18%).",
-   "status": "open"
+   "status": "wrong",
+   "outcome": "Strikes began the evening of Jan 1, within the window.",
+   "graded": "2027-01-02",
+   "lesson": "Revised up to 12-25% on the New York Post report, not far enough; the single-source report proved right."
   },
   {
    "id": "2027-01-01-pm-2",
@@ -11933,6 +12101,56 @@
    "horizon": "2027-01-04",
    "probability": "38-52%",
    "basis": "$47,885 at 16:33 ET Jan 1 (-3.1% 24h), just below the line and falling; weekend moves of a few percent are ordinary. Revises 2027-01-01-am-2 (58-70%).",
+   "status": "open"
+  },
+  {
+   "id": "2027-01-02-sat-1",
+   "date": "2027-01-02",
+   "slot": "sat",
+   "forecast": "WTI front-month futures settle Mon Jan 4, 2027 at or above $85.00.",
+   "horizon": "2027-01-04",
+   "probability": "55-70%",
+   "basis": "US/Israel strikes on Iran began Jan 1 evening; reported IRGC ban on tankers at Gulf terminals and weekend Brent perpetual ~$97; against: ban unconfirmed, a report says no port shut, market faded every Gulf rally since October. WTI settled $80.87 Dec 31.",
+   "status": "open"
+  },
+  {
+   "id": "2027-01-02-sat-2",
+   "date": "2027-01-02",
+   "slot": "sat",
+   "forecast": "S&P 500 closes Mon Jan 4, 2027 below 7,265.61 (Dec 31 close).",
+   "horizon": "2027-01-04",
+   "probability": "60-72%",
+   "basis": "Resumed Iran war unpriced by US markets, four straight losses; against: past war-opening dips faded within days.",
+   "status": "open"
+  },
+  {
+   "id": "2027-01-02-sat-3",
+   "date": "2027-01-02",
+   "slot": "sat",
+   "forecast": "Cboe VIX closes Mon Jan 4, 2027 above 20.",
+   "horizon": "2027-01-04",
+   "probability": "55-70%",
+   "basis": "VIX 17.69 Dec 31 (intraday 19.47) before the strikes; against: VIX curve in contango, first-move relief possible.",
+   "status": "open"
+  },
+  {
+   "id": "2027-01-02-sat-4",
+   "date": "2027-01-02",
+   "slot": "sat",
+   "forecast": "The House passes a bill or joint resolution to end or limit U.S. hostilities against Iran by Fri Jan 8, 2027.",
+   "horizon": "2027-01-08",
+   "probability": "55-70%",
+   "basis": "Jeffries said a vote comes early next week; Democratic majority from Jan 3; against: new House must adopt rules and organize first.",
+   "status": "open"
+  },
+  {
+   "id": "2027-01-02-sat-5",
+   "date": "2027-01-02",
+   "slot": "sat",
+   "forecast": "Bitcoin is above $45,000 on CoinGecko at 4 PM ET Mon Jan 4, 2027.",
+   "horizon": "2027-01-04",
+   "probability": "58-72%",
+   "basis": "$46,741 at 9:10 AM Jan 2 after a 5.3% 24h fall; weekend swings of a few percent are ordinary.",
    "status": "open"
   }
  ]
